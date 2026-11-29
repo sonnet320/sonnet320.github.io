@@ -500,5 +500,28 @@
   "mem-gskill-f5-5600j3636c8gh2-fx5": "DDR5-16",
   "mem-kingston-kf556c40bbak2-32": "DDR5-32",
   "mem-dospara-d5d4800-16g2a": "DDR5-32"
+ },
+ "ssd": {
+  "ssd-acer-predator-gm7-2tb": "Gen4-2TB",
+  "ssd-biwin-nv7200-1tb": "Gen4-1TB",
+  "ssd-ct1000t500ssd8jp": "Gen4-1TB",
+  "ssd-ct2000t500ssd8jp": "Gen4-2TB",
+  "ssd-kioxia-exceria-plus-g3-1tb": "Gen4-1TB",
+  "ssd-snv3s-1000g": "Gen4-1TB",
+  "ssd-msi-spatium-m461-2tb": "Gen4-2TB",
+  "ssd-mz-v9p1t0b-it": "Gen4-1TB",
+  "ssd-mz-v9p2t0b-it": "Gen4-2TB",
+  "ssd-wds100t4x0e": "Gen4-1TB",
+  "ssd-wds200t4x0e": "Gen4-2TB",
+  "ssd-wds100t2x0e": "Gen4-1TB",
+  "ssd-wds200t2x0e": "Gen4-2TB",
+  "ssd-ct1000t705ssd3-jp": "Gen5-1TB",
+  "ssd-ct2000t705ssd3-jp": "Gen5-2TB",
+  "ssd-ct1000t710ssd8-jp": "Gen5-1TB",
+  "ssd-ct2000t710ssd8-jp": "Gen5-2TB",
+  "ssd-mz-vap1t0b-it": "Gen5-1TB",
+  "ssd-mz-vap2t0b-it": "Gen5-2TB",
+  "ssd-zp1000gm3a004": "Gen5-1TB",
+  "ssd-zp2000gm3a004": "Gen5-2TB"
  }
 }

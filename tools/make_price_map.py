@@ -55,7 +55,7 @@ def main():
     for b, se, ch in re.findall(r"\['([^']*)','([^']*)','([a-z0-9]+)',[\d.]+,[\d.]+,[\d.]+,\d,\d+,'[^']*'\]", s):
         cards[(words(f'{b} {se} {CHIP_TEXT.get(ch, ch)}'), ch)] = f"{slug(b) or 'kuro'}-{slug(se)}-{ch}"
 
-    out = {'source': 'data/prices.json', 'cpu': {}, 'gpuChip': {}, 'gpuCard': {}, 'cooler': {}, 'fan': {}, 'case': {}, 'mem': {}}
+    out = {'source': 'data/prices.json', 'cpu': {}, 'gpuChip': {}, 'gpuCard': {}, 'cooler': {}, 'fan': {}, 'case': {}, 'mem': {}, 'ssd': {}}
     miss = {}
     for p in data['products']:
         cat, name, pid = p['category'], p['name'], p['id']
@@ -94,6 +94,12 @@ def main():
             if g in ('DDR4', 'DDR5') and cap and re.search(r'[x×]\s*2\)', name):
                 key = f'{g}-{cap}'
                 out['mem'][pid] = key
+        elif cat == 'SSD':
+            # 規格(Gen3/Gen4/Gen5)と容量で結びつける(例:Gen4-2TB)。シートは同じ規格・容量の最安値を目安にする
+            g, c = p.get('group', ''), (p.get('capacity', '') or '').replace(' ', '').upper()
+            if re.fullmatch(r'Gen[345]', g) and re.fullmatch(r'\d+(?:\.\d+)?TB|\d+GB', c):
+                key = f'{g}-{c}'
+                out['ssd'][pid] = key
         if key is None and cat not in ('SSD', 'メモリ'):
             miss.setdefault(cat, []).append(name)
 

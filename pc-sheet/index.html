@@ -6061,8 +6061,19 @@ const CASE_PRICE={mid:12000,wide:15000,micro:9000,full:25000,itx:13000,custom:12
   haf2500:27091};   // HAF II 500 (H500G2-KGNN-S00): 2026-10-09 lowest in-stock price (Dospara / PC Koubou)
 /* boards priced one by one (checked prices win over the chipset estimate below). [pattern, price, {d: date checked, s: shop}, note] */
 const MB_MODEL_PRICE=[
-  [/B550\s*GAMING\s*PLUS(?![\s-]*WI-?FI)/i,20980,{d:'2026-10-25',s:'ドスパラ'},'MSI B550 GAMING PLUS(確認済み)'],
+  [/B550\s*GAMING\s*PLUS(?![\s-]*WI-?FI)/i,18980,{d:'2026-11-29',s:'ドスパラ'},'MSI B550 GAMING PLUS(確認済み)'],
+  [/B550-?A\s*PRO/i,10000,{d:'2026-11-29',s:'Amazon'},'MSI B550-A PRO(運営者が確認)'],
+  [/B650\s*GAMING\s*PLUS[\s-]*WI-?FI/i,34800,{d:'2026-11-29',s:'Amazon'},'MSI B650 GAMING PLUS WIFI(運営者が確認)'],
+  [/B860\s*GAMING\s*PLUS[\s-]*WI-?FI/i,27980,{d:'2026-11-29',s:'ドスパラ'},'MSI B860 GAMING PLUS WIFI(確認済み)'],
+  [/TUF\s*GAMING\s*B850-?PLUS[\s-]*WI-?FI/i,39560,{d:'2026-11-29',s:'ドスパラ'},'ASUS TUF GAMING B850-PLUS WIFI(確認済み)'],
 ];
+/* power supplies named only by output and grade (as BTO pages list them): a checked price of a typical product of that class
+   (2026-11-29, Dospara: MSI PRO A850PL PCIE5 / PRO A1000PL PCIE5). [grade, watts, price, {d, s}] */
+const PSU_CLASS_PRICE=[
+  ['platinum',850,19578,{d:'2026-11-29',s:'ドスパラ'}],
+  ['platinum',1000,26299,{d:'2026-11-29',s:'ドスパラ'}],
+];
+const psuClass=s=>{const t=tidy(s), w=psuWatt(t), g=/platinum|プラチナ/i.test(t)?'platinum':/gold|ゴールド/i.test(t)?'gold':null;return PSU_CLASS_PRICE.find(([cg,cw])=>cg===g&&cw===w)||null;};
 /* where a reference price came from, when it is a checked shop price: 'table:key' → {d: date, s: shop} (filled from data/prices.json) */
 const PRICE_SRC={};
 const MB_PRICE={A520:9000,B550:13000,A620:13000,B650:18000,B850:25000,X670:38000,X670E:50000,X870:40000,X870E:60000,H610:10000,H810:13000,B760:17000,B860:20000,Z790:35000,Z890:40000};
@@ -6095,6 +6106,11 @@ function memGB(s){   // total capacity: "32GB", or "16GB × 2" when that is all 
 /* memory kits (two modules) by generation and total size, e.g. 'DDR5-32': the lowest in-stock price on the newest day checked
    in data/prices.json (older days are not used when a newer one exists), filled by the live loader below (data/price_map.json "mem"); sizes the data has no price for keep the estimate */
 const MEM_PRICE={};
+/* M.2 SSDs by interface generation and capacity, e.g. 'Gen4-2TB': the lowest in-stock price on the newest day checked
+   in data/prices.json, filled by the live loader below (data/price_map.json "ssd"); sizes the data has no price for keep the estimate */
+const SSD_PRICE={};
+const ssdKey=t=>{const s=tidy(t).toLowerCase(), m=s.match(/(\d+(?:\.\d+)?)\s*(tb|gb)/);if(!m||/hdd|ハードディスク|sata|2\.5/.test(s))return null;
+  const g=/gen\s?5|pcie\s?5/.test(s)?'Gen5':/gen\s?3|pcie\s?3/.test(s)?'Gen3':'Gen4';return g+'-'+m[1]+m[2].toUpperCase();};
 const memKey=t=>{const s=tidy(t), gb=memGB(s);return gb?(/ddr4/i.test(s)?'DDR4':'DDR5')+'-'+gb:null;};
 function memPrice(t){
   const s=tidy(t), ddr4=/ddr4/i.test(s), gb=memGB(s);
@@ -6103,6 +6119,7 @@ function memPrice(t){
   return r100(ddr4?interp({16:13990,32:29980},gb):Math.max(gb*1600,interp({16:39800,32:52990,64:97980},gb)));
 }
 function ssdPrice(t){
+  const k=ssdKey(t);if(k&&SSD_PRICE[k]!=null)return SSD_PRICE[k];
   const s=tidy(t).toLowerCase(), m=s.match(/(\d+(?:\.\d+)?)\s*(tb|gb)/);if(!m)return null;
   const tb=m[2]==='tb'?+m[1]:+m[1]/1000;
   const tab=/hdd|ハードディスク/.test(s)?{1:8000,2:12000,4:16000,8:25000}:/gen\s?5|pcie\s?5/.test(s)?{1:42000,2:72980,4:140000}:/sata|2\.5/.test(s)?{0.5:12000,1:20000,2:38000}:{0.5:15000,1:28000,2:50000,4:100000};
@@ -6120,6 +6137,7 @@ const psuGradeOf=s=>/titanium|チタン/i.test(s)?1.7:/platinum|プラチナ/i.t
 const psuGrade=s=>psuGradeOf(s)||0.85;
 function psuPrice(t){
   const s=tidy(t), w=psuWatt(s);if(!w)return null;
+  const c=psuClass(s);if(c)return c[2];
   return r100(interp({550:6500,650:8000,750:11000,850:14000,1000:20000,1200:30000,1500:45000},w)*psuGrade(s));
 }
 const caseFans=()=>state.fans.filter(f=>f.auto!=='rad');
@@ -6167,6 +6185,8 @@ function refSource(r){
   if(cat==='cooler'){if(r!==state.specs.find(s=>catOf(s.label)==='cooler')||state.coolerBrand==='custom')return null;return PRICE_SRC['cooler:'+state.coolerModel]||null;}
   if(cat==='mb'){const t=tidy(n);for(const [re,,src] of MB_MODEL_PRICE)if(re.test(t))return src||null;return null;}
   if(cat==='mem'){const k=memKey(n+' '+(r.detail||''));return k?PRICE_SRC['mem:'+k]||null:null;}
+  if(cat==='ssd'){const k=ssdKey(n+' '+(r.detail||''));return k?PRICE_SRC['ssd:'+k]||null:null;}
+  if(cat==='psu'){const c=psuClass(n+' '+(r.detail||''));return c?c[3]:null;}
   if(cat==='case'){let k=null;for(const [re,kk] of CASE_WORDS)if(re.test(n)){k=kk;break;}return PRICE_SRC['case:'+(k||state.caseDim.preset)]||null;}
   return null;
 }
@@ -6545,7 +6565,7 @@ pricesReady=true;
         else if(l.d===o.d&&l.p===o.p)for(const s of l.s)if(!o.s.includes(s))o.s.push(s);}
       return low;
     };
-    const tabs={cpu:CPU_PRICE,gpuChip:GPU_CHIP_PRICE,gpuCard:GPU_CARD_PRICE,cooler:COOLER_PRICE,fan:FAN_PRICE,case:CASE_PRICE,mem:MEM_PRICE};
+    const tabs={cpu:CPU_PRICE,gpuChip:GPU_CHIP_PRICE,gpuCard:GPU_CARD_PRICE,cooler:COOLER_PRICE,fan:FAN_PRICE,case:CASE_PRICE,mem:MEM_PRICE,ssd:SSD_PRICE};
     const keep={};for(const [c,t] of Object.entries(tabs))keep[c]={...t};
     const use=low=>{let n=0;for(const [c,t] of Object.entries(tabs)){for(const k of Object.keys(t))delete t[k];Object.assign(t,keep[c]);}
       for(const k of Object.keys(PRICE_SRC))delete PRICE_SRC[k];
@@ -6562,7 +6582,7 @@ pricesReady=true;
     PRICE_LIVE={date:pd.updated,n};
     if(before!=null){b.parts+=partsTotal()-before;b.pv=pd.updated;save();}
     const d=pd.updated, jd=`${+d.slice(0,4)}年${+d.slice(5,7)}月${+d.slice(8,10)}日`, shops=(pd.stores||[]).join('・')||'通販3店';
-    const basis=`CPU・グラフィックボード・CPUクーラー・ケースファン・一部のケース・メモリ(2枚組の容量ごと)は、価格シートの最新データ(${jd}更新)の通販${(pd.stores||[]).length||3}店(${shops})の、在庫ありだったいちばん新しい日の最安値(それより前の日の価格は使いません)`;
+    const basis=`CPU・グラフィックボード・CPUクーラー・ケースファン・一部のケース・メモリ(2枚組の容量ごと)・SSD(規格と容量ごと)は、価格シートの最新データ(${jd}更新)の通販${(pd.stores||[]).length||3}店(${shops})の、在庫ありだったいちばん新しい日の最安値(それより前の日の価格は使いません)、一部のマザーボードと、容量とグレードだけが書かれた電源(850W・1000W のプラチナ)は2026年11月29日に確かめた販売価格`;
     const b1=$('price-basis'), b2=$('price-basis2');
     if(b1)b1.textContent=`目安は、${basis}、そのほかは2026年9月下旬の秋葉原の最安値・実売価格をもとにしています。`;
     if(b2)b2.textContent=`目安の価格は、${basis}、そのほかは2026年9月下旬時点の秋葉原の最安値・実売価格をもとにしており、現在の販売価格とは異なる場合があります。`;
