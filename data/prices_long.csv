@@ -3472,3 +3472,48 @@
 2026-10-31,メモリ,mem-dospara-d4d3200-8g2a2,ドスパラセレクト DDR4-3200 16GB (8GB×2),D4D3200-8G2A2,DDR4,16GB,ドスパラ,15980,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1017/IC594750.html,個別ページで確認。税込の明記なし。ページ表記は「8GB 2枚組」(合計16GBと解釈)。お一人様10個まで
 2026-10-31,メモリ,mem-dospara-d5d4800-16g2a,ドスパラセレクト DDR5-4800 32GB (16GB×2),D5D4800-16G2A,DDR5,32GB,ドスパラ,64980,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1534/IC594755.html,個別ページで確認。税込の明記なし。ページ表記は「16GB 2枚組」(合計32GBと解釈)。数量限定表示あり
 2026-10-31,メモリ,mem-gskill-f5-5600j3636c8gh2-fx5,G.SKILL DDR5-5600 16GB (8GB×2),F5-5600J3636C8GH2-FX5,DDR5,16GB,ドスパラ,35980,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1534/IC582334.html,個別ページで確認。税込の明記なし。ページ表記は「8GB 2枚組」(合計16GBと解釈)。お一人様3個まで
+2026-11-29,CPU,cpu-core-ultra-7-270k-plus,Core Ultra 7 270K Plus,,Core Ultra 7,,Amazon,49280,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,CPU,cpu-core-ultra-7-270k-plus,Core Ultra 7 270K Plus,,Core Ultra 7,,ドスパラ,56480,24時間以内に出荷(数量限定),購入可,https://www.dospara.co.jp/SBR1886/IC615465.html,個別ページで確認。税込の明記なし
+2026-11-29,CPU,cpu-core-ultra-7-270k-plus,Core Ultra 7 270K Plus,,Core Ultra 7,,パソコン工房,56470,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1217284,個別ページで確認。税込の明記なし
+2026-11-29,CPU,cpu-ryzen-7-5700x,Ryzen 7 5700X,,Ryzen 7,,Amazon,29520,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,CPU,cpu-ryzen-7-5700x,Ryzen 7 5700X,,Ryzen 7,,アーク,,アクセス不可,未確認,https://www.ark-pc.co.jp/i/10240205/,WebFetchがclient_errorで失敗(1回のみ試行)
+2026-11-29,CPU,cpu-ryzen-7-5700x,Ryzen 7 5700X,,Ryzen 7,,ドスパラ,34800,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1882/IC479652.html,個別ページで確認。税込の明記なし
+2026-11-29,CPU,cpu-ryzen-7-5700x,Ryzen 7 5700X,,Ryzen 7,,パソコン工房,34800,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=891096,個別ページで確認。税込の明記なし
+2026-11-29,CPU,cpu-ryzen-7-9700x,Ryzen 7 9700X,,Ryzen 7,,Amazon,40630,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,CPU,cpu-ryzen-7-9700x,Ryzen 7 9700X,,Ryzen 7,,アーク,,アクセス不可,未確認,https://www.ark-pc.co.jp/i/10240257/,WebFetchがclient_errorで失敗(1回のみ試行)。2回続けて失敗したためアークは中断
+2026-11-29,CPU,cpu-ryzen-7-9700x,Ryzen 7 9700X,,Ryzen 7,,ドスパラ,51800,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1882/IC509913.html,個別ページで確認。税込の明記なし
+2026-11-29,CPU,cpu-ryzen-7-9700x,Ryzen 7 9700X,,Ryzen 7,,パソコン工房,49800,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1083340,個別ページで確認。税込の明記なし
+2026-11-29,CPU,cpu-ryzen-7-9800x3d,Ryzen 7 9800X3D,,Ryzen 7,,Amazon,59100,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,CPU,cpu-ryzen-7-9800x3d,Ryzen 7 9800X3D,,Ryzen 7,,ドスパラ,71800,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1882/IC516296.html,個別ページで確認。税込の明記なし
+2026-11-29,CPU,cpu-ryzen-7-9800x3d,Ryzen 7 9800X3D,,Ryzen 7,,パソコン工房,71800,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1158746,個別ページで確認。税込の明記なし
+2026-11-29,CPUクーラー,cooler-id-cooling-frozn-a620-pro-xe,ID-COOLING FROZN A620 PRO XE,FROZN A620 PRO XE BLACK,空冷(デュアルタワー),,ドスパラ,5315,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1968/IC645421.html,個別ページで確認。税込の明記なし
+2026-11-29,CPUクーラー,cooler-id-cooling-frozn-a620-pro-xe,ID-COOLING FROZN A620 PRO XE,FROZN A620 PRO XE BLACK,空冷(デュアルタワー),,パソコン工房,6980,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1244132,個別ページで確認。通常価格(会員限定価格は除く)
+2026-11-29,CPUクーラー,cooler-kuroutoshikou-kuro-aiowc240-v2,玄人志向 KURO-AIOWC240/V2,KURO-AIOWC240/V2,簡易水冷 240mm,,ドスパラ,9980,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR321/IC522525.html,個別ページで確認。税込の明記なし
+2026-11-29,CPUクーラー,cooler-pccooler-cps-da360-v2-argb,PCCOOLER CPS DA360 V2 ARGB,DA360-V2-ARGB-BK,簡易水冷 360mm,,ドスパラ,9780,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR321/IC651774.html,個別ページで確認。税込の明記なし
+2026-11-29,CPUクーラー,cooler-pccooler-cps-rt400,PCCOOLER CPS RT400,,空冷(シングルタワー),,パソコン工房,2480,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1103098,個別ページで確認。税込の明記なし
+2026-11-29,GPU,gpu-asrock-challenger-oc-rx-9060-xt-16gb,ASRock Challenger OC RX 9060 XT 16GB,RX9060XT CL 16GO,RX 9060 XT,16GB,ドスパラ,,在庫なし,購入不可,https://www.dospara.co.jp/SBR1891/IC527175.html,個別ページで確認。表示価格99800
+2026-11-29,GPU,gpu-asrock-challenger-oc-rx-9060-xt-16gb,ASRock Challenger OC RX 9060 XT 16GB,RX9060XT CL 16GO,RX 9060 XT,16GB,パソコン工房,,アクセス不可,未確認,https://www.pc-koubou.jp/products/detail.php?product_id=1153448,WebFetchがclient_errorで失敗(1回のみ試行)
+2026-11-29,GPU,gpu-asrock-challenger-rx-9070-gre,ASRock Challenger RX 9070 GRE 12GB,RX9070GRE CL 12G,RX 9070 GRE,12GB,ドスパラ,90710,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1891/IC665797.html,個別ページで確認。税込の明記なし
+2026-11-29,GPU,gpu-asrock-challenger-rx-9070-xt,ASRock Challenger RX 9070 XT,,RX 9070 XT,,ドスパラ,159800,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1891/IC566229.html,個別ページで確認。税込の明記なし
+2026-11-29,GPU,gpu-asus-dual-rx-9060-xt-16gb,ASUS DUAL RX 9060 XT 16GB,DUAL-RX9060XT-16G,RX 9060 XT,16GB,Amazon,95000,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,GPU,gpu-gigabyte-gaming-oc-rx-9070-xt,GIGABYTE GAMING OC RX 9070 XT,,RX 9070 XT,,パソコン工房,199800,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1137078,個別ページで確認。税込の明記なし
+2026-11-29,GPU,gpu-gigabyte-windforce-oc-sff-rtx-5080,GIGABYTE WINDFORCE OC SFF RTX 5080,,RTX 5080,,Amazon,350160,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,GPU,gpu-msi-ventus-2x-oc-rtx-5070,MSI VENTUS 2X OC RTX 5070,,RTX 5070,,ドスパラ,150482,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1892/IC522757.html,個別ページで確認。税込の明記なし
+2026-11-29,GPU,gpu-msi-ventus-2x-oc-rtx-5070,MSI VENTUS 2X OC RTX 5070,,RTX 5070,,パソコン工房,,アクセス不可,未確認,https://www.pc-koubou.jp/products/detail.php?product_id=1268145,WebFetchがclient_errorで失敗(1回のみ試行)
+2026-11-29,GPU,gpu-msi-ventus-3x-oc-rtx-5070-ti,MSI VENTUS 3X OC RTX 5070 Ti,,RTX 5070 Ti,,Amazon,250303,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,GPU,gpu-msi-ventus-3x-oc-rtx-5070-ti,MSI VENTUS 3X OC RTX 5070 Ti,,RTX 5070 Ti,,ドスパラ,,在庫なし,購入不可,https://www.dospara.co.jp/SBR1892/IC521850.html,個別ページで確認。表示価格247800(秋葉原本店のみ在庫)
+2026-11-29,GPU,gpu-msi-ventus-3x-oc-rtx-5070-ti,MSI VENTUS 3X OC RTX 5070 Ti,,RTX 5070 Ti,,パソコン工房,247800,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1130141,個別ページで確認。税込の明記なし
+2026-11-29,GPU,gpu-msi-ventus-3x-oc-rtx-5080,MSI VENTUS 3X OC RTX 5080,,RTX 5080,,ドスパラ,,在庫なし,購入不可,https://www.dospara.co.jp/SBR1892/IC520176.html,個別ページで確認。表示価格339800(秋葉原本店のみ在庫)
+2026-11-29,GPU,gpu-msi-ventus-3x-oc-rtx-5080,MSI VENTUS 3X OC RTX 5080,,RTX 5080,,パソコン工房,339799,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1124264,個別ページで確認。税込の明記なし
+2026-11-29,GPU,gpu-pny-overclocked-triple-fan-rtx-5070-ti,PNY Overclocked Triple Fan RTX 5070 Ti,VCG5070T16TFXPB1-O,RTX 5070 Ti,16GB,Amazon,240202,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,GPU,gpu-powercolor-reaper-rx-9060-xt-16gb,PowerColor Reaper RX 9060 XT 16GB,RX9060XT 16G-A,RX 9060 XT,16GB,ドスパラ,,在庫なし,購入不可,https://www.dospara.co.jp/SBR1891/IC528540.html,個別ページで確認。表示価格81800
+2026-11-29,GPU,gpu-powercolor-reaper-rx-9060-xt-16gb,PowerColor Reaper RX 9060 XT 16GB,RX9060XT 16G-A,RX 9060 XT,16GB,パソコン工房,134800,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1153438,個別ページで確認。税込の明記なし
+2026-11-29,SSD,ssd-acer-predator-gm7-2tb,Acer Predator GM7 2TB,,Gen4,2TB,Amazon,53091,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,SSD,ssd-ct1000t500ssd8jp,Crucial T500 1TB,CT1000T500SSD8JP,Gen4,1TB,ドスパラ,,在庫なし,購入不可,https://www.dospara.co.jp/SBR1144/IC497397.html,個別ページで確認。表示価格32780
+2026-11-29,SSD,ssd-kioxia-exceria-plus-g3-1tb,KIOXIA EXCERIA PLUS G3 1TB,SSD-CK1.0N4PLG3J,Gen4,1TB,パソコン工房,31980,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1027751,個別ページで確認。税込の明記なし
+2026-11-29,SSD,ssd-wds100t4x0e,WD_BLACK SN7100 1TB,WDS100T4X0E,Gen4,1TB,ドスパラ,,在庫なし,購入不可,https://www.dospara.co.jp/SBR1144/IC520427.html,個別ページで確認。表示価格41980
+2026-11-29,SSD,ssd-wds100t4x0e,WD_BLACK SN7100 1TB,WDS100T4X0E,Gen4,1TB,パソコン工房,,アクセス不可,未確認,https://www.pc-koubou.jp/products/detail.php?product_id=1122998,WebFetchがclient_errorで失敗(1回のみ試行)
+2026-11-29,SSD,ssd-wds200t4x0e,WD_BLACK SN7100 2TB,WDS200T4X0E,Gen4,2TB,ドスパラ,,在庫なし,購入不可,https://www.dospara.co.jp/SBR1144/IC520428.html,個別ページで確認。表示価格55430
+2026-11-29,SSD,ssd-wds200t4x0e,WD_BLACK SN7100 2TB,WDS200T4X0E,Gen4,2TB,パソコン工房,,在庫切れ,購入不可,https://www.pc-koubou.jp/products/detail.php?product_id=1122999,個別ページで確認。表示価格49380
+2026-11-29,メモリ,mem-cfd-w4u3200cs-16g,CFD Standard DDR4-3200 32GB (16GB×2),W4U3200CS-16G,DDR4,32GB,パソコン工房,33980,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=918817,個別ページで確認。BTOの型番は不明のため代表製品
+2026-11-29,メモリ,mem-cfd-w5u5600cs-16g,CFD Standard DDR5-5600 32GB (16GB×2),W5U5600CS-16G,DDR5,32GB,パソコン工房,81980,当日出荷,購入可,https://www.pc-koubou.jp/products/detail.php?product_id=1148163,個別ページで確認。BTOの型番は不明のため代表製品

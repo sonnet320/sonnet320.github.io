@@ -1,0 +1,12 @@
+日付,カテゴリ,製品ID,製品名,型番,区分,容量,店舗,購入可能価格(税込),在庫状況,購入可否,商品URL,備考
+2026-11-29,CPU,cpu-ryzen-7-5700x,Ryzen 7 5700X,,Ryzen 7,,Amazon,29520,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,CPU,cpu-ryzen-7-9700x,Ryzen 7 9700X,,Ryzen 7,,Amazon,40630,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,CPU,cpu-ryzen-7-9800x3d,Ryzen 7 9800X3D,,Ryzen 7,,Amazon,59100,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,CPU,cpu-core-ultra-7-270k-plus,Core Ultra 7 270K Plus,,Core Ultra 7,,Amazon,49280,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,GPU,gpu-msi-ventus-3x-oc-rtx-5070-ti,MSI VENTUS 3X OC RTX 5070 Ti,,RTX 5070 Ti,,Amazon,250303,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,GPU,gpu-pny-overclocked-triple-fan-rtx-5070-ti,PNY Overclocked Triple Fan RTX 5070 Ti,VCG5070T16TFXPB1-O,RTX 5070 Ti,16GB,Amazon,240202,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,GPU,gpu-gigabyte-windforce-oc-sff-rtx-5080,GIGABYTE WINDFORCE OC SFF RTX 5080,,RTX 5080,,Amazon,350160,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,GPU,gpu-asus-dual-rx-9060-xt-16gb,ASUS DUAL RX 9060 XT 16GB,DUAL-RX9060XT-16G,RX 9060 XT,16GB,Amazon,95000,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,SSD,ssd-acer-predator-gm7-2tb,Acer Predator GM7 2TB,,Gen4,2TB,Amazon,53091,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-11-29,マザーボード,mb-msi-b650-gaming-plus-wifi,MSI B650 GAMING PLUS WIFI,,AMD B650,ATX,Amazon,34800,在庫あり,購入可,,運営者がAmazonで確認し手入力(記録のみ)
+2026-11-29,マザーボード,mb-msi-b550-a-pro,MSI B550-A PRO,,AMD B550,ATX,Amazon,10000,在庫あり,購入可,,運営者がAmazonで確認し手入力(記録のみ)
