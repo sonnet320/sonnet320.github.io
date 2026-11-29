@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "modelVersion": "sheet-v74-cpucurve",
   "mode": "2d",
-  "computedAt": "2026-11-27T14:09:30.718Z",
+  "computedAt": "2026-11-29T04:39:36.931Z",
   "simulatedSeconds": 8,
   "settled": true,
   "state": {
@@ -37,7 +37,7 @@
       },
       {
         "label": "マザーボード",
-        "name": "MSI製 B860（ATX、Intel B860）",
+        "name": "MSI PRO B860-S01 WIFI（ATX、Intel B860）",
         "detail": "Wi-Fi 6E・Bluetooth 5.3・5GbE・Thunderbolt 4"
       },
       {
@@ -64,8 +64,8 @@
     "gpuSlots": 2.5,
     "gpuLen": 304,
     "gpuCooler": "flow",
-    "coolerBrand": "generic",
-    "coolerModel": "gen-aio360",
+    "coolerBrand": "PCCOOLER",
+    "coolerModel": "pc-da360v2",
     "coolerCustom": {
       "type": "aio",
       "pipes": 4,
@@ -113,8 +113,8 @@
       "other": 0,
       "base": {
         "price": 449800,
-        "parts": 447160,
-        "pv": "2026-10-31"
+        "parts": 464798,
+        "pv": "2026-11-29"
       },
       "show": true,
       "track": {
@@ -144,7 +144,7 @@
     "radFan": {
       "model": null,
       "rpm": null,
-      "for": "gen-aio360"
+      "for": "pc-da360v2"
     },
     "caseDim": {
       "preset": "ghl",
@@ -276,33 +276,33 @@
         "model": "ghl140"
       },
       {
-        "id": "vbfuclw",
+        "id": "2pph72i",
         "x": 132.5,
         "y": 81.5,
         "a": 270,
         "size": 120,
         "rpm": 70,
-        "model": "gen120",
+        "model": "pcdav2f120",
         "auto": "rad"
       },
       {
-        "id": "jo35zqf",
+        "id": "hkbctd6",
         "x": 257.5,
         "y": 81.5,
         "a": 270,
         "size": 120,
         "rpm": 70,
-        "model": "gen120",
+        "model": "pcdav2f120",
         "auto": "rad"
       },
       {
-        "id": "vy3pewy",
+        "id": "j89w6n9",
         "x": 382.5,
         "y": 81.5,
         "a": 270,
         "size": 120,
         "rpm": 70,
-        "model": "gen120",
+        "model": "pcdav2f120",
         "auto": "rad"
       }
     ],
@@ -317,25 +317,25 @@
     "radThick": 27
   },
   "evaluation": {
-    "score": 70,
+    "score": 69,
     "grade": "並",
     "cap": null,
-    "cpu": 69.4,
-    "cpuFan": 69,
-    "cpuFanRpm": 1030,
-    "gpu": 74,
-    "gpuFan": 68,
-    "gpuFanRpm": 2310,
+    "cpu": 66.2,
+    "cpuFan": 62,
+    "cpuFanRpm": 1250,
+    "gpu": 72.9,
+    "gpuFan": 66,
+    "gpuFanRpm": 2230,
     "gpuFanRpmEst": true,
     "gpuFanMode": "curve",
     "noise": {
-      "total": 34.8,
-      "near": 40.8,
+      "total": 34.4,
+      "near": 40.4,
       "example": "普通に聞こえる(テレビやゲームの音で隠れる)",
       "parts": [
         {
           "k": "case",
-          "db": 21.9,
+          "db": 25.5,
           "d": "6台"
         },
         {
@@ -345,8 +345,8 @@
         },
         {
           "k": "gpu",
-          "db": 34.2,
-          "d": "3基・約2,310rpm(目安)"
+          "db": 33.3,
+          "d": "3基・約2,230rpm(目安)"
         },
         {
           "k": "psu",
@@ -354,13 +354,13 @@
           "d": "負荷 約49%"
         }
       ],
-      "max": 44.5,
-      "maxNear": 50.5,
+      "max": 44.9,
+      "maxNear": 50.9,
       "maxExample": "会話の邪魔になり始める",
       "maxParts": [
         {
           "k": "case",
-          "db": 29.9,
+          "db": 35.8,
           "d": "6台"
         },
         {
@@ -380,34 +380,34 @@
         }
       ]
     },
-    "vrm": 70.3,
-    "intake": 6.01,
-    "stag": 8.4,
-    "press": -29.9,
+    "vrm": 69.5,
+    "intake": 4.57,
+    "stag": 11.2,
+    "press": -38.7,
     "rows": {
       "cpu": "良",
       "gpu": "並",
       "vrm": "並",
-      "intake": "良",
-      "stag": "並",
-      "press": "並"
+      "intake": "優",
+      "stag": "要改善",
+      "press": "要改善"
     },
     "air": {
-      "tIn": 5.6,
-      "cpuT": 6.01,
-      "gpuT": 1.53,
-      "vrmT": 12.18,
-      "vrmV": 0.337,
-      "exT": 8.3,
-      "pIn": 0.081,
-      "stag": 0.084,
-      "fanIn": 54.7,
-      "fanOut": 82.1,
-      "leakIn": 37.2,
-      "leakOut": 9.8
+      "tIn": 5.06,
+      "cpuT": 4.57,
+      "gpuT": 1.55,
+      "vrmT": 11.39,
+      "vrmV": 0.388,
+      "exT": 6.97,
+      "pIn": 0.019,
+      "stag": 0.112,
+      "fanIn": 58.1,
+      "fanOut": 100.7,
+      "leakIn": 52.1,
+      "leakOut": 9.4
     },
     "coolQ": null,
-    "gpuQ": 44.1
+    "gpuQ": 46.3
   },
   "conditions": {
     "room": 25,
@@ -426,5 +426,5 @@
   "image": "results/frontier-frghlb860k-ws1024-tcg-20261127.jpg",
   "presetId": "frontier-frghlb860k-ws1024-tcg-20261127",
   "status": "assumed",
-  "note": "仮定による参考計算(2026-11-27):ケースはFRONTIER GHL シリーズ(230×500×465mm、販売ページに記載なし)。ファンはGHLモデルと同じ前面140mm吸気×3/背面排気×1と仮定し、CPS DA360 V2 ARGB(シート未登録のため一般的な360mm簡易水冷)を天面排気と仮定。ラジエーターと重なる前面上のファン1基はシートの判定で外れている。GPUはMSI製(カード型番・寸法は不明)のため汎用3ファン形状。11/22まで載せていた計算(デュアルタワー空冷)から、販売ページの水冷に合わせて計算し直した。2Dのみで計算し、3Dでの確認は未実施。実機の温度を保証しません"
+  "note": "仮定による参考計算(2026-11-29):ケースはFRONTIER GHL シリーズ(230×500×465mm、販売ページに記載なし)。ファンはGHLモデルと同じ前面140mm吸気×3/背面排気×1と仮定し、CPS DA360 V2 ARGB(付属ファンは公称値、ラジエーター厚27mmは仮定)を天面排気と仮定。ラジエーターと重なる前面上のファン1基はシートの判定で外れている。GPUはMSI製(カード型番・寸法は不明)のため汎用3ファン形状。11/22まで載せていた計算(デュアルタワー空冷)から、販売ページの水冷に合わせて計算し直した。2Dのみで計算し、3Dでの確認は未実施。実機の温度を保証しません"
 }
