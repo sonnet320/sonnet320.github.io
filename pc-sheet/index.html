@@ -6068,9 +6068,10 @@ const MB_MODEL_PRICE=[
   [/TUF\s*GAMING\s*B850-?PLUS[\s-]*WI-?FI/i,39560,{d:'2026-11-29',s:'ドスパラ'},'ASUS TUF GAMING B850-PLUS WIFI(確認済み)'],
 ];
 /* power supplies named only by output and grade (as BTO pages list them): a checked price of a typical product of that class
-   (2026-11-29, Dospara: MSI PRO A850PL PCIE5 / PRO A1000PL PCIE5). [grade, watts, price, {d, s}] */
+   (2026-11-29: 600W・850W prices checked and given by the site owner; 1000W Dospara, MSI PRO A1000PL PCIE5). [grade, watts, price, {d, s}] */
 const PSU_CLASS_PRICE=[
-  ['platinum',850,19578,{d:'2026-11-29',s:'ドスパラ'}],
+  ['platinum',600,7000,{d:'2026-11-29',s:'運営者が確認'}],
+  ['platinum',850,10380,{d:'2026-11-29',s:'運営者が確認'}],
   ['platinum',1000,26299,{d:'2026-11-29',s:'ドスパラ'}],
 ];
 const psuClass=s=>{const t=tidy(s), w=psuWatt(t), g=/platinum|プラチナ/i.test(t)?'platinum':/gold|ゴールド/i.test(t)?'gold':null;return PSU_CLASS_PRICE.find(([cg,cw])=>cg===g&&cw===w)||null;};
@@ -6582,7 +6583,7 @@ pricesReady=true;
     PRICE_LIVE={date:pd.updated,n};
     if(before!=null){b.parts+=partsTotal()-before;b.pv=pd.updated;save();}
     const d=pd.updated, jd=`${+d.slice(0,4)}年${+d.slice(5,7)}月${+d.slice(8,10)}日`, shops=(pd.stores||[]).join('・')||'通販3店';
-    const basis=`CPU・グラフィックボード・CPUクーラー・ケースファン・一部のケース・メモリ(2枚組の容量ごと)・SSD(規格と容量ごと)は、価格シートの最新データ(${jd}更新)の通販${(pd.stores||[]).length||3}店(${shops})の、在庫ありだったいちばん新しい日の最安値(それより前の日の価格は使いません)、一部のマザーボードと、容量とグレードだけが書かれた電源(850W・1000W のプラチナ)は2026年11月29日に確かめた販売価格`;
+    const basis=`CPU・グラフィックボード・CPUクーラー・ケースファン・一部のケース・メモリ(2枚組の容量ごと)・SSD(規格と容量ごと)は、価格シートの最新データ(${jd}更新)の通販${(pd.stores||[]).length||3}店(${shops})の、在庫ありだったいちばん新しい日の最安値(それより前の日の価格は使いません)、一部のマザーボードと、容量とグレードだけが書かれた電源(600W・850W・1000W のプラチナ)は2026年11月29日に確かめた販売価格`;
     const b1=$('price-basis'), b2=$('price-basis2');
     if(b1)b1.textContent=`目安は、${basis}、そのほかは2026年9月下旬の秋葉原の最安値・実売価格をもとにしています。`;
     if(b2)b2.textContent=`目安の価格は、${basis}、そのほかは2026年9月下旬時点の秋葉原の最安値・実売価格をもとにしており、現在の販売価格とは異なる場合があります。`;
