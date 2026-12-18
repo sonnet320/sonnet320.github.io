@@ -233,8 +233,10 @@
    "ids": [
     "mb-asrock-b550m-wifi"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "mb-asrock-b550m-wifi"
+   ],
+   "needsResearch": false
   },
   "mb-asrock-b650m-pro-x3d-wifi": {
    "key": "mb-asrock-b650m-pro-x3d-wifi",
@@ -248,8 +250,10 @@
    "ids": [
     "mb-asrock-b650m-pro-x3d-wifi"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "mb-asrock-b650m-pro-x3d-wifi"
+   ],
+   "needsResearch": false
   },
   "mb-asrock-b850-rock-wifi7": {
    "key": "mb-asrock-b850-rock-wifi7",
@@ -283,8 +287,10 @@
    "ids": [
     "mb-asus-prime-b550m-a-wifi-ii"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "mb-asus-prime-b550m-a-wifi-ii"
+   ],
+   "needsResearch": false
   },
   "mb-asus-tuf-gaming-b850-plus-wifi": {
    "key": "mb-asus-tuf-gaming-b850-plus-wifi",
@@ -888,8 +894,10 @@
    "ids": [
     "case-antec-constellation-c2m"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "case-antec-constellation-c2m"
+   ],
+   "needsResearch": false
   },
   "case-antec-flux-m": {
    "key": "case-antec-flux-m",
@@ -903,8 +911,10 @@
    "ids": [
     "case-antec-flux-m"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "case-antec-flux-m"
+   ],
+   "needsResearch": false
   },
   "case-gamdias-aura-gc8": {
    "key": "case-gamdias-aura-gc8",
@@ -982,8 +992,10 @@
    "ids": [
     "os-windows-11-home"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "os-windows-11-home"
+   ],
+   "needsResearch": false
   }
  },
  "btos": [
