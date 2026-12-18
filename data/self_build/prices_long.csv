@@ -1,0 +1,11 @@
+﻿日付,カテゴリ,製品ID,製品名,型番,区分,容量,店舗,購入可能価格(税込),在庫状況,購入可否,商品URL,備考
+2026-11-29,マザーボード,mb-asus-tuf-gaming-b850-plus-wifi,ASUS TUF GAMING B850-PLUS WIFI,,AMD B850,ATX,ドスパラ,39560,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1739/IC517878.html,個別ページで確認。税込の明記なし
+2026-11-29,マザーボード,mb-msi-b550-a-pro,MSI B550-A PRO,,AMD B550,ATX,Amazon,10000,在庫あり,購入可,,運営者がAmazonで確認し手入力(記録のみ)
+2026-11-29,マザーボード,mb-msi-b650-gaming-plus-wifi,MSI B650 GAMING PLUS WIFI,,AMD B650,ATX,Amazon,34800,在庫あり,購入可,,運営者がAmazonで確認し手入力(記録のみ)
+2026-11-29,マザーボード,mb-msi-b650-gaming-plus-wifi,MSI B650 GAMING PLUS WIFI,,AMD B650,ATX,ドスパラ,,在庫なし,購入不可,https://www.dospara.co.jp/SBR1739/IC494637.html,個別ページで確認。表示価格18800
+2026-11-29,マザーボード,mb-msi-b860-gaming-plus-wifi,MSI B860 GAMING PLUS WIFI,,Intel B860,ATX,ドスパラ,27980,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1880/IC518990.html,個別ページで確認。税込の明記なし。BTOの型番は不明のため代表製品
+2026-11-29,マザーボード,mb-msi-mpg-b550-gaming-plus,MSI MPG B550 GAMING PLUS,,AMD B550,ATX,ドスパラ,18980,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR1297/IC467018.html,個別ページで確認。税込の明記なし
+2026-11-29,電源,eq-psu-600w-platinum,600W 80PLUS PLATINUM(製品名の記録なし),,80PLUS PLATINUM,600W,運営者確認,7000,在庫あり,購入可,,運営者が確認(店舗・製品名の記録なし。PC構成シートの目安価格と同じ値。2026-12-19 に移した)
+2026-11-29,電源,psu-asus-prime-750w-gold,ASUS Prime 750W Gold,AP-750G,80PLUS GOLD,750W,ドスパラ,,在庫なし,購入不可,https://www.dospara.co.jp/SBR83/IC497677.html,個別ページで確認。表示価格10980
+2026-11-29,電源,psu-msi-pro-a1000pl,MSI PRO A1000PL PCIE5,PRO A1000PL PCIE5,80PLUS PLATINUM,1000W,ドスパラ,26299,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR83/IC610444.html,個別ページで確認。税込の明記なし。BTOの型番は不明のため代表製品
+2026-11-29,電源,psu-msi-pro-a850pl,MSI PRO A850PL PCIE5,PRO A850PL PCIE5,80PLUS PLATINUM,850W,ドスパラ,19578,24時間以内に出荷,購入可,https://www.dospara.co.jp/SBR83/IC610445.html,個別ページで確認。税込の明記なし。BTOの型番は不明のため代表製品

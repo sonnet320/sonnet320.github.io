@@ -8,6 +8,8 @@
 - 既存の out/prices_long.csv があれば読み込み、(日付, 製品ID, 店舗) が同じ行は新しい入力で置き換えます。
 - グラフに使う価格は「購入できる価格」だけ。在庫なし・取扱終了の参考価格は価格欄に入れません。
 - 出力: prices_long.csv(標準列・追記用) と prices.json(グラフ用)
+- 自作との価格比較だけで使う行(カテゴリがマザーボード・電源・OS か、製品IDが eq- で始まる「相当品」)は、
+  パーツ価格のページには載せず、out/self_build/ の prices_long.csv と prices.json に分けて書き出します(2026-12-19)。
 """
 import argparse, csv, io, json, re, sys
 from pathlib import Path
@@ -21,6 +23,13 @@ STATUSES = ['購入可', '購入不可', '取扱終了', '未確認']
 # アプライド:2026-10-14、ツクモ:2026-10-15
 # GPT の CSV に入っていても、ここで取り除く
 EXCLUDED_STORES = {'アプライド', 'ツクモ'}
+# 自作との価格比較だけで使う行(パーツ価格のページには出さない)
+SELF_DIR = 'self_build'
+SELF_CATEGORIES = {'マザーボード', '電源', 'OS'}
+
+
+def is_self_build(r):
+    return r['category'] in SELF_CATEGORIES or r['id'].startswith('eq-')
 CHIP = re.compile(r'(RTX\s?\d{4}(?:\s?Ti)?(?:\s?SUPER)?|RX\s?\d{4}(?:\s?XT)?(?:\s?GRE)?|Arc\s?[AB]\d{3})', re.I)
 
 
@@ -161,18 +170,45 @@ def main():
     cats = set(a.categories.split(','))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    rows = {}
-    old = out / 'prices_long.csv'
-    if old.exists():
-        for r in read(old):
-            if r['store'] not in EXCLUDED_STORES:
-                rows[(r['date'], r['id'], r['store'])] = r
-    n = 0
+    rows, srows = {}, {}
+    for path, dst in ((out / 'prices_long.csv', rows), (out / SELF_DIR / 'prices_long.csv', srows)):
+        if path.exists():
+            for r in read(path):
+                if r['store'] not in EXCLUDED_STORES:
+                    dst[(r['date'], r['id'], r['store'])] = r
+    n = ns = 0
     for p in a.inputs:
         for r in read(p):
-            if r['category'] in cats and r['date'] and r['store'] not in EXCLUDED_STORES:
+            if not r['date'] or r['store'] in EXCLUDED_STORES:
+                continue
+            if is_self_build(r):
+                srows[(r['date'], r['id'], r['store'])] = r
+                ns += 1
+            elif r['category'] in cats:
                 rows[(r['date'], r['id'], r['store'])] = r
                 n += 1
+    if srows:
+        sdata = write_set(out / SELF_DIR, srows)
+        print(f'自作比較用:入力 {ns} 行 → 合計 {len(sdata)} 行 / 製品 {len({r["id"] for r in sdata})}')
+    data = write_set(out, rows)
+    prods = {r['id'] for r in data}
+    by = {}
+    for r in data:
+        by.setdefault((r['date'], r['category']), []).append(r)
+    print(f'入力 {n} 行 → 合計 {len(data)} 行 / 製品 {len(prods)}')
+    if a.strip_inputs:
+        for p in a.inputs:
+            k = strip_excluded(p)
+            if k:
+                print(f'  {Path(p).name}: 載せない店舗の {k} 行を取り除きました')
+    for (d, c), v in sorted(by.items()):
+        b = sum(1 for r in v if r['status'] == '購入可')
+        print(f'  {d} {c}: {len(v)} 行(購入可 {b})')
+
+
+def write_set(out, rows):
+    """rows(キー→行)を out/prices_long.csv と out/prices.json に書き出し、並べた行を返す"""
+    out.mkdir(parents=True, exist_ok=True)
     data = sorted(rows.values(), key=lambda r: (r['date'], r['category'], r['id'], r['store']))
     for r in data:
         assert r['status'] in STATUSES, r
@@ -186,23 +222,15 @@ def main():
     for r in data:
         prods[r['id']] = {k: r[k] for k in ('id', 'category', 'name', 'model', 'group', 'capacity')}
     obs = [{k: r[k] for k in ('date', 'id', 'store', 'price', 'stock', 'status', 'url', 'note')} for r in data]
+    for o, r in zip(obs, data):   # 相当品(eq-)は店ごとに選んだ製品が違うので、行ごとに製品名を残す
+        if r['id'].startswith('eq-'):
+            o['name'] = r['name']
     js = {'schema': 1, 'updated': max(r['date'] for r in data),
           'stores': sorted({r['store'] for r in data}),
           'products': sorted(prods.values(), key=lambda p: (p['category'], p['group'], p['name'])),
           'observations': obs}
     (out / 'prices.json').write_text(json.dumps(js, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    by = {}
-    for r in data:
-        by.setdefault((r['date'], r['category']), []).append(r)
-    print(f'入力 {n} 行 → 合計 {len(data)} 行 / 製品 {len(prods)}')
-    if a.strip_inputs:
-        for p in a.inputs:
-            k = strip_excluded(p)
-            if k:
-                print(f'  {Path(p).name}: 載せない店舗の {k} 行を取り除きました')
-    for (d, c), v in sorted(by.items()):
-        b = sum(1 for r in v if r['status'] == '購入可')
-        print(f'  {d} {c}: {len(v)} 行(購入可 {b})')
+    return data
 
 
 if __name__ == '__main__':

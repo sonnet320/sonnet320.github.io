@@ -11,6 +11,7 @@ YouTubeチャンネル「そねっとの趣味部屋」の Web ツールです�
 | `/` | ホームページ。PC構成シートと、おすすめBTOのカード・計算済みのエアフロー図 | `index.html`、`assets/` |
 | `/pc-sheet/` | PC構成シート本体(単体でも開けます) | `pc-sheet/index.html` |
 | `/prices/` | パーツ価格(CPU・GPU・SSD などの価格推移) | `prices/`、`price-sheet/` |
+| `/compare/` | BTOと自作の価格比較(おすすめBTOの部品を通販で買った場合の合計) | `compare/`、`compare-sheet/`、`data/self_build/` |
 | `/ranking/` | ファン・CPUクーラーのランキング | `ranking/`、`fan-ranking/` |
 
 `pc-sheet/?preset=構成ID` のように、構成を指定してシートを開くこともできます。
