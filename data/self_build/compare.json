@@ -163,8 +163,10 @@
    "ids": [
     "cooler-jonsbo-cr-1400-evo"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "cooler-jonsbo-cr-1400-evo"
+   ],
+   "needsResearch": false
   },
   "cooler-pccooler-cps-da360-v2-argb": {
    "key": "cooler-pccooler-cps-da360-v2-argb",
@@ -217,8 +219,10 @@
    "ids": [
     "cooler-pccooler-rz620pro-tc"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "cooler-pccooler-rz620pro-tc"
+   ],
+   "needsResearch": false
   },
   "mb-asrock-b550m-wifi": {
    "key": "mb-asrock-b550m-wifi",

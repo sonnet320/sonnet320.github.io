@@ -29,7 +29,8 @@ SELF_CATEGORIES = {'マザーボード', '電源', 'OS'}
 
 
 def is_self_build(r):
-    return r['category'] in SELF_CATEGORIES or r['id'].startswith('eq-')
+    # 店舗の記録がない運営者確認の価格も、パーツ価格のページには出さない
+    return r['category'] in SELF_CATEGORIES or r['id'].startswith('eq-') or r['store'] == '運営者確認'
 CHIP = re.compile(r'(RTX\s?\d{4}(?:\s?Ti)?(?:\s?SUPER)?|RX\s?\d{4}(?:\s?XT)?(?:\s?GRE)?|Arc\s?[AB]\d{3})', re.I)
 
 

@@ -348,3 +348,4 @@ config.json に載せているBTOのケースは、すべてシートの「ケ�
 - 型番指定の電源も調べた(2026-12-19):アプライドの「Cougar CGRVG-750」は Cougar ATLAS 750(CGR VG-750)、アークで 7,980円・在庫あり。アークの「COUGAR GR 850」(CGR GDN-850)はアークでは取扱終了、パソコン工房で 7,980円・当日出荷(閲覧ツールの保存した 12/16 の内容なので日付は 12/16)
 - FRONTIER の ASRock製 B850(AB850 の機種)は ASRock B850 Rock WiFi7、GBF の MSI製 B550 は MSI MPG B550 GAMING PLUS(運営者の確認、2026-12-19)。ほかのマザーボードは販売ページに書かれた型番どおり。B850 Rock WiFi7 はアークで 21,980円、Antec Skeleton 360 ARGB はアークで 9,980円(どちらも 2026-12-19 に商品ページを1回開いて確認)
 - FRONTIER の MSI製のボードは決まりの型番(B650 → MSI B650 GAMING PLUS WIFI、B860 → MSI B860 GAMING PLUS WIFI、B550 → MSI MPG B550 GAMING PLUS)で比べる(運営者の確認、2026-12-19)
+- 店舗の記録がない運営者確認の価格(店舗「運営者確認」)は、カテゴリにかかわらず data/self_build/ に入れる(パーツ価格のページには出さない)。2026-12-19:RZ620Pro TC BK 9,000円・CR-1400 EVO 5,500円(運営者確認)、Windows 11 Home 14,886円(運営者がAmazonで確認し手入力)
