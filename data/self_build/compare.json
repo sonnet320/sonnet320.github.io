@@ -220,24 +220,6 @@
    "priced": [],
    "needsResearch": true
   },
-  "eq-mb-b860-atx-wifi": {
-   "key": "eq-mb-b860-atx-wifi",
-   "usedBy": [
-    "frontier-frghlb860-ws1219-20261218"
-   ],
-   "category": "マザーボード",
-   "label": "B860 ATX(Wi-Fi)",
-   "kind": "equivalent",
-   "condition": "Intel B860 チップセット・ATX・Wi-Fi 6E 以上と Bluetooth 付きのマザーボードで一番安いもの",
-   "ids": [
-    "eq-mb-b860-atx-wifi",
-    "mb-msi-b860-gaming-plus-wifi"
-   ],
-   "priced": [
-    "mb-msi-b860-gaming-plus-wifi"
-   ],
-   "needsResearch": true
-  },
   "mb-asrock-b550m-wifi": {
    "key": "mb-asrock-b550m-wifi",
    "usedBy": [
@@ -336,6 +318,23 @@
    ],
    "priced": [
     "mb-msi-b650-gaming-plus-wifi"
+   ],
+   "needsResearch": false
+  },
+  "mb-msi-b860-gaming-plus-wifi": {
+   "key": "mb-msi-b860-gaming-plus-wifi",
+   "usedBy": [
+    "frontier-frghlb860-ws1219-20261218"
+   ],
+   "category": "マザーボード",
+   "label": "MSI B860 GAMING PLUS WIFI",
+   "kind": "exact",
+   "condition": "",
+   "ids": [
+    "mb-msi-b860-gaming-plus-wifi"
+   ],
+   "priced": [
+    "mb-msi-b860-gaming-plus-wifi"
    ],
    "needsResearch": false
   },
@@ -1446,7 +1445,7 @@
     {
      "category": "マザーボード",
      "written": "MSI製 B860(ATX、Intel B860)",
-     "slot": "eq-mb-b860-atx-wifi"
+     "slot": "mb-msi-b860-gaming-plus-wifi"
     },
     {
      "category": "メモリ",
