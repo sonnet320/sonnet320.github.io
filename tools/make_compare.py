@@ -126,6 +126,14 @@ FIXED = {
 }
 # 電源の 80PLUS のグレードの順(型番のない電源は「ワット数・グレードが同じかそれ以上」の製品の最安)
 PSU_GRADES = ['STANDARD', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'TITANIUM']
+# FRONTIER の空冷CPUクーラー(運営者の確認、2026-12-19):CPUごとに、比べるときのクーラーと、標準構成からの追加料金
+# 5700X の機種は標準のクーラー(型番の記載なし)を RT400-BK(+3,300円)に、9800X3D・7800X3D の機種は RZ620Pro TC BK(+7,700円)に変えて比べる。
+# 9700X の機種は標準で RT400-BK。水冷の機種は変えない
+FRONTIER_COOLER = [
+    (r'5700X', 'CPS RT400-BK(空冷)', 3300),
+    (r'9700X', 'CPS RT400-BK(空冷)', 0),
+    (r'9800X3D|7800X3D', 'CPS RZ620Pro TC BK(空冷)', 7700),
+]
 OS_SLOT = ('os-windows-11-home', 'Windows 11 Home', 'Windows 11 Home 日本語版。DSP版(パーツと同時購入)かパッケージ版の安い方')
 
 
@@ -289,9 +297,28 @@ def main():
             if b['id'] not in s['usedBy']:
                 s['usedBy'].append(b['id'])
             parts.append({'category': cat, 'written': written, 'slot': key})
+        options = []
+        if b.get('shop') == 'FRONTIER':
+            cpu = next((p['written'] for p in parts if p['category'] == 'CPU'), '')
+            cool = next((p for p in parts if p['category'] == 'CPUクーラー'), None)
+            rule = next((r for r in FRONTIER_COOLER if re.search(r[0], cpu)), None)
+            if rule and cool and not re.search(r'水冷|AIO|DA360|360|240', cool['written']):
+                key, body = classify('CPUクーラー', rule[1], prods)
+                if key:
+                    s = add_slot(key, body)
+                    if b['id'] not in s['usedBy']:
+                        s['usedBy'].append(b['id'])
+                    old = slots.get(cool['slot'])
+                    if old and cool['slot'] != key and b['id'] in old['usedBy']:
+                        old['usedBy'].remove(b['id'])
+                    if rule[2]:
+                        options.append({'label': f'CPUクーラーを {rule[1].split("(")[0]} に変更', 'price': rule[2]})
+                        cool['written'] = f'{rule[1].split("(")[0]}(オプション +{rule[2]:,}円。標準は「{cool["written"]}」)'
+                    cool['slot'] = key
         btos.append({k: b.get(k) for k in ('id', 'tier', 'name', 'shop', 'model', 'grade', 'price', 'priceDate', 'url', 'priceNote', 'saleNote')}
-                    | {'parts': parts})
+                    | {'parts': parts, 'options': options})
 
+    slots = {k: v for k, v in slots.items() if v['usedBy']}
     # 候補の製品(ルールで選ぶものは、価格データから当てはまる製品を全部)
     for s in slots.values():
         if 'rule' in s:

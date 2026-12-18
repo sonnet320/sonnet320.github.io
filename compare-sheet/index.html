@@ -34,7 +34,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--soft);text-align:left;verti
 th{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
 td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
 .sum tbody tr{cursor:pointer}.sum tbody tr:hover{background:var(--stage)}.sum tbody tr.on{background:var(--hl)}
-.sum .nm{font-weight:700}.sum .sub{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.sum .nm{font-weight:700}td.n .sub{display:block;font-size:10px;color:var(--muted);font-weight:500}.sum .sub{display:block;font-size:11px;color:var(--muted);font-weight:500}
 .tier{font:700 11px var(--mono);color:var(--muted);background:var(--soft);border-radius:5px;padding:1px 6px;white-space:nowrap}
 .diff{font:700 13px var(--mono);white-space:nowrap}.diff.cheap{color:var(--cheap)}.diff.dear{color:var(--dear)}.diff.tbd{color:var(--muted);font-weight:500}.diff small{display:block;font:500 10px var(--jp);color:var(--muted)}
 .bar{position:relative;height:10px;min-width:120px;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px))}
@@ -103,6 +103,7 @@ html.embedded .head{justify-content:flex-end;padding-bottom:6px;border-bottom-wi
     <li>BTOが型番を書いていない部品(グラボのメーカー、電源、ケースなど)は、条件が同じ製品のうち一番安いものと比べています。GPUは同じチップのカードの最安、メモリ・SSDは同じ規格・容量の最安です。</li>
     <li>自作の合計には、送料・組み立ての手間・保証の違いは入っていません。BTOの価格は販売ページの確認日の値で、送料が別の店があります。</li>
     <li>BTO専用のケース(FRONTIER GHL・G-GEAR など)は単体で買えないため、一律 7,000円で計算しています。</li>
+    <li>FRONTIER の空冷の機種は、CPUに合わせたクーラーで比べています(5700X は RT400-BK に変更 +3,300円、9800X3D・7800X3D は RZ620Pro TC BK に変更 +7,700円。BTOの価格に足しています)。</li>
     <li>型番が書かれていない電源は、ワット数と 80PLUS のグレードが同じかそれ以上の ATX 電源のうち、一番安いものと比べています。</li>
   </ul>
 </div>
@@ -149,6 +150,9 @@ function pick(slot){
   if($('opt-old').checked)for(const id of slot.ids){const p=prod[id];if(p&&p.old&&(!best||p.old.price<best.price))best={...p.old,how:'old',name:p.old.oname||p.name,id};}
   return best;
 }
+/* the BTO price compared: the listed price plus the options the comparison assumes (e.g. a better CPU cooler on FRONTIER) */
+const optSum=b=>(b.options||[]).reduce((a,o)=>a+o.price,0);
+const btoPrice=b=>b.price?b.price+optSum(b):null;
 function total(b){
   let sum=0,miss=[],old=0,man=0;
   for(const pt of b.parts){if(pt.category==='OS'&&!$('opt-os').checked)continue;
@@ -161,18 +165,19 @@ function total(b){
 function renderSum(){
   const tb=$('sum');tb.replaceChildren();
   const rows=C.btos.map(b=>({b,t:total(b)}));
-  const maxAbs=Math.max(1,...rows.filter(r=>r.b.price).map(r=>Math.abs(r.t.sum-r.b.price)));
+  const maxAbs=Math.max(1,...rows.filter(r=>r.b.price).map(r=>Math.abs(r.t.sum-btoPrice(r.b))));
   for(const {b,t} of rows){
     const tr=el('tr',b.id===sel?'on':'');tr.tabIndex=0;tr.setAttribute('aria-label',b.name+'の内訳を見る');
     tr.onclick=()=>{sel=b.id;renderAll();document.getElementById('det-card').scrollIntoView({behavior:'smooth',block:'start'});};
     tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tr.onclick();}};
     const c1=el('td');const nm=el('span','nm',b.shop+' '+b.model);c1.append(nm);
     c1.append(el('span','sub',b.name+(b.tier?'':'')));
-    const c2=el('td','n',b.price?yen(b.price):'価格未登録');
+    const c2=el('td','n',b.price?yen(btoPrice(b)):'価格未登録');
+    if(b.price&&optSum(b)){c2.append(el('span','sub','標準 '+yen(b.price)+'+'+yen(optSum(b))));}
     const c3=el('td','n',yen(t.sum));
     if(t.miss.length){c3.append(document.createElement('br'),el('span','part','一部未調査'));}
     const c4=el('td','n');const c5=el('td','hide-s');
-    if(b.price){const d=t.sum-b.price,cls=d<0?'cheap':'dear';
+    if(b.price){const d=t.sum-btoPrice(b),cls=d<0?'cheap':'dear';
       /* with parts still unpriced the difference is not final: shown pale, with a note */
       const sp=el('span','diff '+(t.miss.length?'tbd':cls),sgn(d));if(t.miss.length)sp.append(el('small',null,'未調査の部品を除く'));c4.append(sp);
       const bar=el('div','bar');const i=el('i',cls+(t.miss.length?' tbd':''));i.style.width=(Math.abs(d)/maxAbs*50).toFixed(1)+'%';bar.append(i);c5.append(bar);}
@@ -213,11 +218,11 @@ function editor(slot,tr){
 function renderDetail(){
   const card=$('det-card'),b=C.btos.find(x=>x.id===sel);card.hidden=!b;if(!b)return;
   $('t-det').textContent=b.shop+' '+b.model;
-  $('det-sub').textContent=b.name+(b.priceNote?' / '+b.priceNote:'');
+  $('det-sub').textContent=b.name+(b.priceNote?' / '+b.priceNote:'')+((b.options||[]).length?' / 比べる構成:'+b.options.map(o=>o.label+'(+'+yen(o.price)+')').join('、'):'');
   const t=total(b),k=$('kpis');k.replaceChildren();
   const kp=(l,v,c)=>{const d=el('div','kpi');d.append(el('span',null,l),el('b',c||null,v));k.append(d);};
-  kp('BTOの価格',b.price?yen(b.price):'未登録');kp('自作の合計',yen(t.sum)+(t.miss.length?'+α':''));
-  if(b.price){const d=t.sum-b.price;kp((d<0?'自作が安い':'BTOが安い')+(t.miss.length?'(未調査を除く)':''),yen(Math.abs(d)),'diff '+(t.miss.length?'tbd':d<0?'cheap':'dear'));}
+  kp(optSum(b)?'BTOの価格(オプション込み)':'BTOの価格',b.price?yen(btoPrice(b)):'未登録');kp('自作の合計',yen(t.sum)+(t.miss.length?'+α':''));
+  if(b.price){const d=t.sum-btoPrice(b);kp((d<0?'自作が安い':'BTOが安い')+(t.miss.length?'(未調査を除く)':''),yen(Math.abs(d)),'diff '+(t.miss.length?'tbd':d<0?'cheap':'dear'));}
   const tb=$('det');tb.replaceChildren();
   for(const pt of b.parts){
     if(pt.category==='OS'&&!$('opt-os').checked)continue;
