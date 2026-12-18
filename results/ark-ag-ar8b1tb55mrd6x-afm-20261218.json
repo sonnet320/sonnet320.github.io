@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "modelVersion": "sheet-v74-cpucurve",
   "mode": "2d",
-  "computedAt": "2026-12-18T07:32:22.404Z",
+  "computedAt": "2026-12-18T07:56:23.369Z",
   "simulatedSeconds": 8,
   "settled": true,
   "state": {
     "title": "アーク arkhive Gaming Custom GC-A7R96M AG-AR8B1TB55MRD6X-AFM",
-    "price": "¥194,800",
-    "note": "税込194,800円(2026-12-18 販売ページ)。納期は注文確定後10〜14日ほど。Wi-Fi 6・Bluetooth 5.3。",
+    "price": "¥223,180",
+    "note": "税込223,180円(2026-12-18 販売ページ。メモリを32GB(CFD DDR4-3200 16GB×2、+28,380円)に変更、標準構成は194,800円。クリスマスフェアの値引き-35,000円込み)。納期は注文確定後10〜14日ほど。Wi-Fi 6・Bluetooth 5.3。",
     "specs": [
       {
         "label": "CPU",
@@ -27,8 +27,8 @@
       },
       {
         "label": "メモリ",
-        "name": "Ark Selection Memory ARD4-U16G48HB-26V-D：16GB（8GB×2）、DDR4-2666 CL19、1.2V、SK hynixチップ",
-        "detail": ""
+        "name": "CFD DDR4-3200 32GB(16GB×2)",
+        "detail": "カスタマイズで変更(+28,380円)。標準は Ark Selection Memory DDR4-2666 16GB(8GB×2)"
       },
       {
         "label": "SSD",
@@ -127,8 +127,8 @@
     "pricing": {
       "other": 0,
       "base": {
-        "price": 194800,
-        "parts": 223900,
+        "price": 223180,
+        "parts": 243880,
         "pv": "2026-11-29"
       },
       "show": true,
@@ -318,7 +318,7 @@
         "model": "afm120"
       },
       {
-        "id": "bmyengw",
+        "id": "xqeiusd",
         "x": 130,
         "y": 81.5,
         "a": 270,
@@ -328,7 +328,7 @@
         "auto": "rad"
       },
       {
-        "id": "vpoemjv",
+        "id": "754ex2q",
         "x": 255,
         "y": 81.5,
         "a": 270,
@@ -338,7 +338,7 @@
         "auto": "rad"
       },
       {
-        "id": "jco3e66",
+        "id": "4zt5336",
         "x": 380,
         "y": 81.5,
         "a": 270,

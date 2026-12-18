@@ -326,3 +326,4 @@ config.json に載せているBTOのケースは、すべてシートの「ケ�
 - アプライドの2台は、カードの型番が分かったので、シート登録の ASUS DUAL OC(RTX 5060 Ti)・ASRock Challenger OC(RX 9060 XT)で計算。アークの RX 9070 GRE は ASRock Challenger(RX 9070 の登録)で計算
 - RX 9070 GRE は引き続きシート未登録(RX 9070 として計算)。CPUクーラー Jonsbo CR-1400 EVO・PCCOOLER CPS RZ620Pro TC・Antec Skeleton 360・CPS DA360 V2 も未登録で、一般的なシングルタワー/デュアルタワー/360mm水冷で計算
 - 計算は 2D(sheet-v74-cpucurve、クラウドの headless Chrome で `PCSheet.importConfig()` → `PCSheet.computeResult()`)。保存済みの WS1028 を同じ手順で計算し直して一致を確認。3D は未実施
+- アーク AG-AR8B1TB55MRD6X-AFM は作者の指定でメモリを32GB(CFD DDR4-3200 16GB×2、+28,380円)に変えた見積もりの 223,180円で掲載(標準構成は194,800円。どちらもクリスマスフェアの値引き-35,000円込み)。カスタマイズ画面で選んで合計を確かめた(注文はしていない)。これで20万円以下の掲載はなくなった
