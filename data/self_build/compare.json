@@ -773,6 +773,7 @@
     "psu-antec-ne850-platinum-atx31",
     "psu-asrock-challenger-cl-750g",
     "psu-asus-prime-750w-gold",
+    "psu-cougar-gr-850",
     "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl",
     "psu-msi-pro-a850pl"
@@ -781,6 +782,7 @@
     "eq-psu-850w-platinum",
     "psu-antec-ne850-platinum-atx31",
     "psu-asrock-challenger-cl-750g",
+    "psu-cougar-gr-850",
     "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl",
     "psu-msi-pro-a850pl"
@@ -830,8 +832,10 @@
    "ids": [
     "psu-cougar-cgrvg-750"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "psu-cougar-cgrvg-750"
+   ],
+   "needsResearch": false
   },
   "psu-cougar-gr-850": {
    "key": "psu-cougar-gr-850",
@@ -846,8 +850,10 @@
    "ids": [
     "psu-cougar-gr-850"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "psu-cougar-gr-850"
+   ],
+   "needsResearch": false
   },
   "case-antec-constellation-c2m": {
    "key": "case-antec-constellation-c2m",
