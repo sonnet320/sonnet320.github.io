@@ -49,6 +49,21 @@
    ],
    "needsResearch": false
   },
+  "cpu-ryzen-7-7800x3d": {
+   "key": "cpu-ryzen-7-7800x3d",
+   "usedBy": [
+    "frontier-frghlab850-ws1220-20261219"
+   ],
+   "category": "CPU",
+   "label": "Ryzen 7 7800X3D",
+   "kind": "exact",
+   "condition": "",
+   "ids": [
+    "cpu-ryzen-7-7800x3d"
+   ],
+   "priced": [],
+   "needsResearch": false
+  },
   "cpu-ryzen-7-9700x": {
    "key": "cpu-ryzen-7-9700x",
    "usedBy": [
@@ -189,6 +204,7 @@
    "key": "cooler-pccooler-rz620pro-tc",
    "usedBy": [
     "frontier-frghlb860-ws1219-20261218",
+    "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlmb650-ws1216-tcg-20261218",
     "frontier-frghlab850-ws1217-20261218"
    ],
@@ -206,6 +222,7 @@
    "key": "eq-mb-b850-atx-wifi7",
    "usedBy": [
     "frontier-frghlab850-ws1219-20261218",
+    "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlab850-ws1217-20261218",
     "frontier-frghlab850-ws1202-20261218"
    ],
@@ -372,6 +389,7 @@
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlmb650-ws1211-tcg-20261218",
+    "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlmb650-ws1216-tcg-20261218",
     "frontier-frghlab850-ws1217-20261218",
     "frontier-frghlab850-ws1202-20261218"
@@ -430,7 +448,8 @@
   "gpu-rtx-5070": {
    "key": "gpu-rtx-5070",
    "usedBy": [
-    "frontier-frghlb860-ws1219-20261218"
+    "frontier-frghlb860-ws1219-20261218",
+    "frontier-frghlab850-ws1220-20261219"
    ],
    "category": "GPU",
    "label": "RTX 5070 12GB",
@@ -657,7 +676,8 @@
     "tsukumo-0409093060012-20261218",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
     "frontier-frghlb860-ws1219-20261218",
-    "frontier-frghlmb650-ws1211-tcg-20261218"
+    "frontier-frghlmb650-ws1211-tcg-20261218",
+    "frontier-frghlab850-ws1220-20261219"
    ],
    "category": "SSD",
    "label": "M.2 NVMe Gen4 1TB",
@@ -795,6 +815,7 @@
     "frontier-frghlab850-ws1219-20261218",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlmb650-ws1211-tcg-20261218",
+    "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlmb650-ws1216-tcg-20261218",
     "frontier-frghlab850-ws1217-20261218"
    ],
@@ -923,6 +944,7 @@
     "tsukumo-0409093060012-20261218",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlmb650-ws1211-tcg-20261218",
+    "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlmb650-ws1216-tcg-20261218",
     "frontier-frghlab850-ws1217-20261218",
     "frontier-frghlab850-ws1202-20261218"
@@ -948,6 +970,7 @@
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlmb650-ws1211-tcg-20261218",
+    "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlmb650-ws1216-tcg-20261218",
     "frontier-frghlab850-ws1217-20261218",
     "frontier-frghlab850-ws1202-20261218"
@@ -1517,6 +1540,72 @@
     }
    ],
    "options": []
+  },
+  {
+   "id": "frontier-frghlab850-ws1220-20261219",
+   "tier": "40",
+   "name": "Ryzen 7 7800X3D＋RTX 5070 12GB",
+   "shop": "FRONTIER",
+   "model": "FRGHLAB850/WS1220",
+   "grade": "標準構成",
+   "price": 359800,
+   "priceDate": "2026-12-19",
+   "url": "https://www.frontier-direct.jp/direct/g/g124863-Dec3/",
+   "priceNote": "税込・2026-12-18 確認",
+   "saleNote": "FRONTIER クリスマス本番セール(12/18 15:00〜12/25 15:00)",
+   "parts": [
+    {
+     "category": "CPU",
+     "written": "Ryzen 7 7800X3D",
+     "slot": "cpu-ryzen-7-7800x3d"
+    },
+    {
+     "category": "CPUクーラー",
+     "written": "CPS RZ620Pro TC BK(オプション +7,700円。標準は「CPS RT400-BK(空冷)」)",
+     "slot": "cooler-pccooler-rz620pro-tc"
+    },
+    {
+     "category": "マザーボード",
+     "written": "ASRock製 B850(ATX、AMD B850)",
+     "slot": "eq-mb-b850-atx-wifi7"
+    },
+    {
+     "category": "メモリ",
+     "written": "DDR5 32GB(32GB×1)",
+     "slot": "mem-ddr5-32gb"
+    },
+    {
+     "category": "GPU",
+     "written": "MSI製 GeForce RTX 5070 12GB",
+     "slot": "gpu-rtx-5070"
+    },
+    {
+     "category": "SSD",
+     "written": "1TB M.2 NVMe SSD Gen4",
+     "slot": "ssd-gen4-1tb"
+    },
+    {
+     "category": "電源",
+     "written": "750W ATX 80PLUS PLATINUM(静音電源)",
+     "slot": "eq-psu-750w-platinum"
+    },
+    {
+     "category": "ケース",
+     "written": "FRONTIER GHL シリーズ(230×500×465mm)",
+     "slot": "fixed-case-bto-only"
+    },
+    {
+     "category": "OS",
+     "written": "Windows 11 Home(どのBTOにも付属)",
+     "slot": "os-windows-11-home"
+    }
+   ],
+   "options": [
+    {
+     "label": "CPUクーラーを CPS RZ620Pro TC BK に変更",
+     "price": 7700
+    }
+   ]
   },
   {
    "id": "frontier-frghlmb650-ws1216-tcg-20261218",
