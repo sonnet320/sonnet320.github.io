@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "id": "ark-ag-ar8b1tb55mrd6x-afm-20261218",
+  "shop": "アーク",
+  "model": "arkhive Gaming Custom GC-A7R96M / AG-AR8B1TB55MRD6X-AFM",
+  "grade": "標準構成",
+  "case": "Antec FLUX M",
+  "sample": false,
+  "state": {
+    "title": "アーク arkhive Gaming Custom GC-A7R96M AG-AR8B1TB55MRD6X-AFM",
+    "price": "¥194,800",
+    "note": "税込194,800円(2026-12-18 販売ページ)。納期は注文確定後10〜14日ほど。Wi-Fi 6・Bluetooth 5.3。",
+    "specs": [
+      {
+        "label": "CPU",
+        "name": "AMD Ryzen 7 5700X（8コア／16スレッド、3.4～4.6GHz、AM4、TDP 65W）",
+        "detail": ""
+      },
+      {
+        "label": "クーラー",
+        "name": "Antec Skeleton 360 ARGB（360mm簡易水冷、120×120×25mm ARGB PWMファン3基、ラジエーター397×120×27mm。実装位置・風向不明）",
+        "detail": ""
+      },
+      {
+        "label": "GPU",
+        "name": "AMD Radeon RX 9060 XT 16GB GDDR6",
+        "detail": ""
+      },
+      {
+        "label": "メモリ",
+        "name": "Ark Selection Memory ARD4-U16G48HB-26V-D：16GB（8GB×2）、DDR4-2666 CL19、1.2V、SK hynixチップ",
+        "detail": ""
+      },
+      {
+        "label": "SSD",
+        "name": "Kingston NV3 1TB／SNV3S/1000G（PCIe 4.0×4 NVMe、最大読込6000MB/s・書込4000MB/s）",
+        "detail": ""
+      },
+      {
+        "label": "マザボ",
+        "name": "ASUS PRIME B550M-A WIFI II（Micro-ATX、AMD B550、AM4、Wi-Fi 6）",
+        "detail": ""
+      },
+      {
+        "label": "電源",
+        "name": "COUGAR GR 850／CGR GDN-850（850W、80 PLUS Gold、ATX 3.1、PCIe 5.1、フルモジュラー。販売ページの一部に860W表記あり）",
+        "detail": ""
+      },
+      {
+        "label": "ケース",
+        "name": "Antec FLUX M",
+        "detail": "幅247×奥行459×高さ365mm（メーカー公称値）／シートのケース「Antec FLUX M」で計算（電源は裏側の別室）"
+      },
+      {
+        "label": "前面ファン",
+        "name": "120mm×2",
+        "detail": "吸気。性能は一般的な付属ファンの値、天面水冷と重ならない下寄りに配置"
+      },
+      {
+        "label": "底面ファン",
+        "name": "120mm×3 リバース",
+        "detail": "GPUへの吸気。性能は一般的な付属ファンの値"
+      },
+      {
+        "label": "背面ファン",
+        "name": "120mm×1",
+        "detail": "排気（レビューで確認）。性能は一般的な付属ファンの値"
+      },
+      {
+        "label": "天面ファン",
+        "name": "計算用：360mm水冷の120mm×3",
+        "detail": "天面排気は仮定、実装位置・方向不明"
+      }
+    ],
+    "board": "matx",
+    "cooler": "aio",
+    "radSize": 360,
+    "radPos": "top",
+    "coolerTdp": 260,
+    "gpuSlots": 2,
+    "gpuLen": 300,
+    "gpuCooler": "flow",
+    "coolerBrand": "generic",
+    "coolerModel": "gen-aio360",
+    "coolerCustom": {
+      "type": "aio",
+      "pipes": 4,
+      "fans": 3,
+      "fs": 120,
+      "h": 155,
+      "rad": 360,
+      "thick": 27,
+      "tdp": null
+    },
+    "gpuBrand": "generic",
+    "gpuModel": "c3",
+    "gpuCustom": {
+      "L": 300,
+      "H": 125,
+      "T": 40.64,
+      "fans": 3,
+      "type": "flow",
+      "power": null,
+      "vc": false
+    },
+    "panels": {
+      "front": "mesh",
+      "top": "mesh",
+      "rear": "vent",
+      "bottom": "mesh"
+    },
+    "psuArea": {
+      "shroud": "solid",
+      "side": "closed",
+      "bottom": "mesh"
+    },
+    "caseType": "dual",
+    "clearance": 25,
+    "fanModel": "gen120",
+    "ver": 5,
+    "pricing": {
+      "other": 0,
+      "base": {
+        "price": 194800,
+        "parts": null,
+        "pending": true
+      },
+      "show": true,
+      "track": {
+        "cats": {
+          "cpu": "daily",
+          "gpu": "daily",
+          "gpucard": "weekly",
+          "mem": "daily",
+          "ssd": "daily",
+          "mb": "weekly",
+          "cooler": "weekly",
+          "psu": "weekly",
+          "fan": "weekly"
+        },
+        "shops": 3
+      }
+    },
+    "card": {
+      "model": "none",
+      "off": 5,
+      "gap": null,
+      "L": 151,
+      "H": 121,
+      "T": 22,
+      "W": null
+    },
+    "radFan": {
+      "model": null,
+      "rpm": 70,
+      "for": null
+    },
+    "caseDim": {
+      "preset": "fluxm",
+      "d": 459,
+      "h": 365,
+      "w": 247
+    },
+    "room": 25,
+    "cpuLoad": 60,
+    "cpuMode": "game",
+    "cpuManualW": null,
+    "gpuLoad": 90,
+    "gpuFan": {
+      "mode": "auto",
+      "pct": 60
+    },
+    "fanRpm": 70,
+    "mirror": true,
+    "noiseT": 25,
+    "noiseSize": "120",
+    "view": {
+      "overlay": "temp",
+      "particles": true,
+      "arrows": true,
+      "cfm": true,
+      "count": 1000,
+      "speed": 0.5,
+      "conf": true,
+      "stage": "spec",
+      "dim": "2d",
+      "panel3d": "real",
+      "flow3d": "smoke"
+    },
+    "criteria": {
+      "cap": true,
+      "v": 3,
+      "cpu": {
+        "t": [
+          60,
+          70,
+          82
+        ],
+        "w": 1
+      },
+      "gpu": {
+        "t": [
+          60,
+          68,
+          78
+        ],
+        "w": 2
+      },
+      "vrm": {
+        "t": [
+          45,
+          60,
+          80
+        ],
+        "w": 1
+      },
+      "intake": {
+        "t": [
+          5.5,
+          7.5,
+          9.5
+        ],
+        "w": 2
+      },
+      "stag": {
+        "t": [
+          3,
+          6,
+          10
+        ],
+        "w": 1
+      },
+      "eff": {
+        "t": [
+          1.6,
+          1.3,
+          1
+        ],
+        "w": 0
+      },
+      "press": {
+        "t": [
+          [
+            0,
+            25
+          ],
+          [
+            -10,
+            50
+          ],
+          [
+            -30,
+            80
+          ]
+        ],
+        "w": 1
+      }
+    },
+    "fans": [
+      {
+        "id": "ark-ag-ar8b1tb55mrd6x-afm-front-1",
+        "x": 52.5,
+        "y": 200,
+        "a": 0,
+        "size": 120,
+        "rpm": 70,
+        "model": "afm120"
+      },
+      {
+        "id": "ark-ag-ar8b1tb55mrd6x-afm-front-2",
+        "x": 52.5,
+        "y": 325,
+        "a": 0,
+        "size": 120,
+        "rpm": 70,
+        "model": "afm120"
+      },
+      {
+        "id": "ark-ag-ar8b1tb55mrd6x-afm-bottom-1",
+        "x": 140,
+        "y": 382.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "afm120r"
+      },
+      {
+        "id": "ark-ag-ar8b1tb55mrd6x-afm-bottom-2",
+        "x": 265,
+        "y": 382.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "afm120r"
+      },
+      {
+        "id": "ark-ag-ar8b1tb55mrd6x-afm-bottom-3",
+        "x": 390,
+        "y": 382.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "afm120r"
+      },
+      {
+        "id": "ark-ag-ar8b1tb55mrd6x-afm-rear-1",
+        "x": 477.5,
+        "y": 174,
+        "a": 0,
+        "size": 120,
+        "rpm": 70,
+        "model": "afm120"
+      },
+      {
+        "id": "ark-ag-ar8b1tb55mrd6x-afm-rad-1",
+        "x": 130,
+        "y": 81.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "gen120",
+        "auto": "rad"
+      },
+      {
+        "id": "ark-ag-ar8b1tb55mrd6x-afm-rad-2",
+        "x": 255,
+        "y": 81.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "gen120",
+        "auto": "rad"
+      },
+      {
+        "id": "ark-ag-ar8b1tb55mrd6x-afm-rad-3",
+        "x": 380,
+        "y": 81.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "gen120",
+        "auto": "rad"
+      }
+    ],
+    "gpuT": 40.64,
+    "gpuH": 125,
+    "gpuFans": 3,
+    "cFans": 3,
+    "cFanSize": 120,
+    "cFanQ": 0,
+    "cFanP": 0,
+    "radThick": 27
+  },
+  "verifiedHardware": {
+    "id": "ark-ag-ar8b1tb55mrd6x-afm-20261218",
+    "shop": "アーク",
+    "model": "arkhive Gaming Custom GC-A7R96M / AG-AR8B1TB55MRD6X-AFM",
+    "grade": "標準構成",
+    "url": "https://www.ark-pc.co.jp/bto/customizer/?pc_id=3493&custom_id=0bc362b1d9d4eff48eefe049da3b9154",
+    "price": 194800,
+    "priceDate": "2026-12-18",
+    "parts": {
+      "CPU": "Ryzen 7 5700X",
+      "CPUクーラー": "Antec Skeleton 360 ARGB(360mm簡易水冷)",
+      "GPU": "Radeon RX 9060 XT 16GB(メーカー指定不可)",
+      "メモリ": "16GB(8GB×2)DDR4-2666",
+      "SSD": "Kingston NV3 1TB(M.2 NVMe Gen4)",
+      "マザーボード": "ASUS PRIME B550M-A WIFI II(MicroATX)",
+      "電源": "COUGAR GR 850(850W 80PLUS GOLD)",
+      "ケース": "Antec FLUX M",
+      "ケースファン": "前面120mm×2・底面120mm×3(リバース)・背面120mm×1"
+    },
+    "note": "納期は注文確定後10〜14日ほど。Wi-Fi 6・Bluetooth 5.3。前面のUSB Type-Cは標準のマザーボードでは使えない(販売ページの記載)。1年センドバック保証。",
+    "informationSource": "2026-12-18 公式販売ページ(カスタマイズ済み構成のURL)で確認(1回だけ開いて確認)",
+    "date": "2026-12-18",
+    "unknown": [
+      "水冷ラジエーターの位置・向き",
+      "付属ファンの性能",
+      "GPUのメーカー・寸法"
+    ],
+    "sources": [
+      "https://www.ark-pc.co.jp/bto/customizer/?pc_id=3493&custom_id=0bc362b1d9d4eff48eefe049da3b9154"
+    ]
+  },
+  "simulation": {
+    "status": "assumed",
+    "note": "仮定による参考計算(2026-12-18):ケースはAntec FLUX M(電源は裏側の別室)。前面120mm×2吸気・底面120mm×3吸気(リバース)・背面120mm×1排気、360mm水冷(Antec Skeleton 360 ARGB、シート未登録のため一般的な360mm簡易水冷)は天面排気と仮定。付属ファンの性能は一般的な付属ファンの値。GPUはメーカー指定不可のため汎用3ファン形状。2Dのみで計算し、3Dでの確認は未実施。実機の温度を保証しません",
+    "computedAt": "2026-12-18T07:32:22.404Z"
+  },
+  "buildReady": true
+}

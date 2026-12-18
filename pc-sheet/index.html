@@ -544,7 +544,7 @@ body.present .row{grid-template-columns:clamp(66px,7.4cqw,100px) minmax(0,1fr) a
       </label>
       <p class="msg" id="openframe-note" hidden>オープンフレーム:ケース内の空気の流れは計算せず、CPUクーラー・グラボ・マザーボードは室温に近い空気を吸い、クーラーは自分のファンの風をそのまま受けるとして温度を出します(2D・3Dとも同じ)。図のケースと風の流れは参考表示です。パーツの吸気温度以外のエアフロー評価(よどみ・圧力など)は行いません。</p>
       <label class="inline">ケースの大きさ
-        <select id="casesize"><option value="itx">小型(Mini-ITX)</option><option value="micro">ミニタワー(Micro-ATX)</option><option value="mid">ミドルタワー</option><option value="full">フルタワー</option><option value="wide">ピラーレス(幅広)</option><option value="h5flow24">NZXT H5 Flow (2024)</option><option value="ghl">FRONTIER GHL シリーズ</option><option value="s100tg">Thermaltake S100 TG</option><option value="levelth">パソコン工房 LEVELθ(S100 TG)</option><option value="nghd">マウス NEXTGEAR フルタワー(HD)</option><option value="ngjg">マウス NEXTGEAR ミニタワー(JG)</option><option value="haf2500">Cooler Master HAF II 500</option><option value="gg66jd">ツクモ G-GEAR プレミアムミドルタワー(66JD)</option><option value="aorusp3">GIGABYTE AORUS PRIME 3(専用ケース)</option><option value="fluxm">Antec FLUX M</option><option value="sgvt">駿河屋 SURUGA VTケース</option><option value="x3wh">ドスパラ X3-03 ミニタワー</option><option value="geg">ドスパラ GALLERIA GE-G ケース</option><option value="gka620">FRONTIER GK-A620 ミニタワー</option><option value="ggatm499">ツクモ G-GEAR ピラーレスミドルタワー(GCS-ATM499)</option><option value="velox100r">MSI MPG VELOX 100R</option><option value="gungnir300r">MSI MPG GUNGNIR 300R AIRFLOW</option><option value="luxs">Segotep LUX S</option><option value="t3plus">ZALMAN T3 PLUS</option><option value="custom">カスタム</option></select>
+        <select id="casesize"><option value="itx">小型(Mini-ITX)</option><option value="micro">ミニタワー(Micro-ATX)</option><option value="mid">ミドルタワー</option><option value="full">フルタワー</option><option value="wide">ピラーレス(幅広)</option><option value="h5flow24">NZXT H5 Flow (2024)</option><option value="ghl">FRONTIER GHL シリーズ</option><option value="s100tg">Thermaltake S100 TG</option><option value="levelth">パソコン工房 LEVELθ(S100 TG)</option><option value="nghd">マウス NEXTGEAR フルタワー(HD)</option><option value="ngjg">マウス NEXTGEAR ミニタワー(JG)</option><option value="haf2500">Cooler Master HAF II 500</option><option value="gg66jd">ツクモ G-GEAR プレミアムミドルタワー(66JD)</option><option value="aorusp3">GIGABYTE AORUS PRIME 3(専用ケース)</option><option value="fluxm">Antec FLUX M</option><option value="sgvt">駿河屋 SURUGA VTケース</option><option value="x3wh">ドスパラ X3-03 ミニタワー</option><option value="geg">ドスパラ GALLERIA GE-G ケース</option><option value="gka620">FRONTIER GK-A620 ミニタワー</option><option value="ggatm499">ツクモ G-GEAR ピラーレスミドルタワー(GCS-ATM499)</option><option value="velox100r">MSI MPG VELOX 100R</option><option value="gungnir300r">MSI MPG GUNGNIR 300R AIRFLOW</option><option value="luxs">Segotep LUX S</option><option value="gc8">GAMDIAS AURA GC8</option><option value="marse2">GAMDIAS MARS E2</option><option value="t3plus">ZALMAN T3 PLUS</option><option value="custom">カスタム</option></select>
       </label>
       <div class="grid3">
         <label class="stack">奥行き(mm)<input class="numin" type="number" id="cd-d" min="300" max="700" step="5"></label>
@@ -1298,6 +1298,8 @@ const CASE_PRESETS={
   gungnir300r:{name:'MSI MPG GUNGNIR 300R AIRFLOW',d:505,h:510,w:235,model:'gungnir300r'},   // W235 × D505 × H510 mm (ark-pc.co.jp product page 15201850, 2026-10-25)
   luxs:{name:'Segotep LUX S',d:360,h:405,w:210,model:'luxs'},   // 360 × 210 × 405 mm (shop.applied-net.co.jp Katamen-449134, 2026-10-25); the axes are not stated: taken as D × W × H
   t3plus:{name:'ZALMAN T3 PLUS',d:355,h:422,w:206,model:'t3plus'},   // W206 × D355 × H422 mm (the owner, 2026-10-25)
+  gc8:{name:'GAMDIAS AURA GC8',d:350,h:430,w:188,model:'gc8'},   // 350 × 188 × 430 mm (shop.applied-net.co.jp Katamen-453411, 2026-12-18); the axes are not stated: taken as D × W × H
+  marse2:{name:'GAMDIAS MARS E2',d:397,h:425,w:210,model:'marse2'},   // 397 × 210 × 425 mm (shop.applied-net.co.jp Katamen-453409, 2026-12-18); the axes are not stated: taken as D × W × H
 };
 /* Real case models. Official values from the maker's spec page (2026-10): outer size, clearances, mounts, included fans.
    Values marked "est" are not published and are estimated from the published limits:
@@ -1630,6 +1632,38 @@ CASE_MODELS.t3plus={
   note:'外寸・前面の両脇のスリット吸気・付属ファン(前面120mm×1・背面120mm×1)は、確認(2026-10-25)です。天面、電源カバー、水冷の対応、各部のクリアランス、付属ファンの向き・性能は仮定です',
   stock:[{pos:'front',model:'t3p120',dir:'in'},{pos:'rear',model:'t3p120',dir:'out'}],
 };
+/* GAMDIAS AURA GC8 and MARS E2 (Applied Katamen-453411 / 453409, 2026-12-18). The shop pages give only the outer size (axes not
+   stated, taken as D × W × H) and the fitted fans: front 120 mm ×1 and rear 120 mm ×1. Both BTOs use a full ATX unit (Cougar 750 W),
+   so psuForm keeps the sheet from swapping in an SFX unit for these shallow cases. Panels, PSU cover, radiator support and
+   clearances are assumed. */
+CASE_MODELS.gc8={
+  name:'GAMDIAS AURA GC8', code:'AURA GC8', detail:'ミニタワー・前120×1/背120×1(仕様の多くは非公表)',
+  d:350,h:430,w:188, dimText:'外寸 350×188×430mm(向きの記載なし・奥行×幅×高さと仮定)', psuForm:'atx',
+  srcLabel:'仕様',
+  maxBoard:'matx', gpuMax:300, coolerMax:155, psuMax:150, cable:20,
+  est:['gpuMax','coolerMax','psuMax','cable'],
+  rad:{front:0,top:0,topLowRam:0,topStack:55},
+  mounts:'前面 120×1(付属)・背面 120×1(付属)・最大 前120×3/天面120×2(販売ページの記載)',
+  panels:{front:'mesh',top:'mesh',rear:'vent',bottom:'fanonly'},    // est
+  psuArea:{shroud:'solid',side:'closed',bottom:'mesh'},             // est
+  shroud:{front:35,h:90,fanX:[]},                                   // est
+  note:'外寸と付属ファン(前面12cm×1・背面12cm×1)はアプライドの販売ページの記載です。外寸の向き、パネルの種類、電源の位置、水冷の対応、クリアランス、付属ファンの向き・性能は仮定です',
+  stock:[{pos:'front',model:'gd120',dir:'in'},{pos:'rear',model:'gd120',dir:'out'}],
+};
+CASE_MODELS.marse2={
+  name:'GAMDIAS MARS E2', code:'MARS E2', detail:'ミニタワー・前120×1/背120×1(仕様の多くは非公表)',
+  d:397,h:425,w:210, dimText:'外寸 397×210×425mm(向きの記載なし・奥行×幅×高さと仮定)', psuForm:'atx',
+  srcLabel:'仕様',
+  maxBoard:'matx', gpuMax:320, coolerMax:160, psuMax:150, cable:20,
+  est:['gpuMax','coolerMax','psuMax','cable'],
+  rad:{front:0,top:0,topLowRam:0,topStack:55},
+  mounts:'前面 120×1(付属)・背面 120×1(付属)・水冷の対応は非公表',
+  panels:{front:'mesh',top:'mesh',rear:'vent',bottom:'fanonly'},    // est
+  psuArea:{shroud:'solid',side:'closed',bottom:'mesh'},             // est
+  shroud:{front:35,h:90,fanX:[]},                                   // est
+  note:'外寸と付属ファン(前面12cm×1・背面12cm×1)はアプライドの販売ページの記載です。外寸の向き、パネルの種類、電源の位置、水冷の対応、クリアランス、付属ファンの向き・性能は仮定です',
+  stock:[{pos:'front',model:'gd120',dir:'in'},{pos:'rear',model:'gd120',dir:'out'}],
+};
 let CASE_MODEL=null;
 function caseModelOf(k){const p=CASE_PRESETS[k];return p&&p.model?CASE_MODELS[p.model]||null:null;}
 /* fans that mount on top of the PSU cover (blowing up at the graphics card) instead of on the case floor */
@@ -1704,6 +1738,7 @@ const FAN_DB=[
   {id:'gun120',name:'MSI MPG GUNGNIR 300R AIRFLOW 付属 120mm ARGBファン',size:120,rpm:1200,cfm:40,mm:1.0,typ:true,bundled:true},   // specs not published: same typical values as case120
   {id:'luxs120',name:'Segotep LUX S 付属 120mmファン',size:120,rpm:1200,cfm:40,mm:1.0,typ:true,bundled:true},   // specs not published: same typical values as case120
   {id:'t3p120',name:'ZALMAN T3 PLUS 付属 120mmファン',size:120,rpm:1200,cfm:40,mm:1.0,typ:true,bundled:true},   // specs not published: same typical values as case120
+  {id:'gd120',name:'GAMDIAS ケース付属 120mmファン',size:120,rpm:1200,cfm:40,mm:1.0,typ:true,bundled:true},   // specs not published: same typical values as case120
   {id:'gen140',name:'一般的な140mmファン',size:140,rpm:1200,cfm:65,mm:1.5,typ:true},
   {id:'p14',name:'ARCTIC P14 PWM PST',size:140,rpm:1700,cfm:72.8,mm:2.40},
   {id:'nfa14',name:'Noctua NF-A14 PWM',size:140,rpm:1500,cfm:82.52,mm:2.08},
@@ -4511,7 +4546,7 @@ const CAT={
     ['サイズ(フォームファクター)',[['E-ATX','',{ff:'eatx'}],['ATX','',{ff:'atx'}],['Micro-ATX','',{ff:'matx'}],['Mini-ITX','',{ff:'itx'}]]],
   ],
   psu:[['',[['650W','80PLUS Bronze'],['750W','80PLUS Gold'],['850W','80PLUS Gold'],['1000W','80PLUS Gold'],['1200W','80PLUS Platinum']]]],
-  case:[['',[['ミドルタワー','強化ガラスサイドパネル',{casePreset:'mid'}],['ピラーレス ミドルタワー','前面・側面ガラス',{casePreset:'wide'}],['ミニタワー','Micro-ATX 対応',{casePreset:'micro'}],['フルタワー','E-ATX 対応',{casePreset:'full'}],['小型ケース','Mini-ITX 対応',{casePreset:'itx'}]]],['製品(形を実機に合わせる)',[['NZXT H5 Flow (2024)','ミドルタワー・前面/天面メッシュ',{casePreset:'h5flow24'}],['FRONTIER GHL シリーズ','ミドルタワー・前面/天面メッシュ(BTO専用)',{casePreset:'ghl'}],['Thermaltake S100 TG','ミニタワー・前面は両側面から吸気',{casePreset:'s100tg'}],['パソコン工房 LEVELθ(S100 TG)','ミニタワー(S100 TG)・天面ファン2基',{casePreset:'levelth'}],['マウス NEXTGEAR フルタワー(HD)','フルタワー・前面メッシュ(BTO専用)',{casePreset:'nghd'}],['マウス NEXTGEAR ミニタワー(JG)','ミニタワー・前面/天面メッシュ(BTO専用)',{casePreset:'ngjg'}],['Cooler Master HAF II 500','フルタワー・前面220mm×2/背面180mm',{casePreset:'haf2500'}],['ツクモ G-GEAR プレミアムミドルタワー(66JD)','ミドルタワー・前面/天面メッシュ(BTO専用)',{casePreset:'gg66jd'}],['GIGABYTE AORUS PRIME 3(専用ケース)','ミニタワー・前面メッシュ(メーカー完成品専用)',{casePreset:'aorusp3'}],['Antec FLUX M','ミニタワー・電源は前方の裏側・底面ファン3基',{casePreset:'fluxm'}],['駿河屋 SURUGA VTケース','ピラーレス風・側面/底面ファン(BTO専用)',{casePreset:'sgvt'}],['ドスパラ X3-03 ミニタワー','ミニタワー・前面スリット吸気・天面ファン2基(BTO専用)',{casePreset:'x3wh'}],['ドスパラ GALLERIA GE-G ケース','ミドルタワー・前面スリット吸気・前140×2(GALLERIA専用)',{casePreset:'geg'}],['ツクモ G-GEAR ピラーレスミドルタワー(GCS-ATM499)','ピラーレス・天面3/底面3/背面1ファン(BTO専用)',{casePreset:'ggatm499'}],['FRONTIER GK-A620 ミニタワー','ミニタワー・底面吸気/上面・背面排気・電源は前方上側(BTO専用)',{casePreset:'gka620'}],['MSI MPG VELOX 100R','ミドルタワー・前面ガラス/側面スリット吸気・前120×3',{casePreset:'velox100r'}],['MSI MPG GUNGNIR 300R AIRFLOW','ミドルタワー・前面/天面メッシュ・前120×3',{casePreset:'gungnir300r'}],['Segotep LUX S','ミニタワー・前120×3・背120×1(仕様の多くは非公表)',{casePreset:'luxs'}],['ZALMAN T3 PLUS','ミニタワー・前面は両脇の縦長スリットから吸気・前120×1/背120×1',{casePreset:'t3plus'}]]]],
+  case:[['',[['ミドルタワー','強化ガラスサイドパネル',{casePreset:'mid'}],['ピラーレス ミドルタワー','前面・側面ガラス',{casePreset:'wide'}],['ミニタワー','Micro-ATX 対応',{casePreset:'micro'}],['フルタワー','E-ATX 対応',{casePreset:'full'}],['小型ケース','Mini-ITX 対応',{casePreset:'itx'}]]],['製品(形を実機に合わせる)',[['NZXT H5 Flow (2024)','ミドルタワー・前面/天面メッシュ',{casePreset:'h5flow24'}],['FRONTIER GHL シリーズ','ミドルタワー・前面/天面メッシュ(BTO専用)',{casePreset:'ghl'}],['Thermaltake S100 TG','ミニタワー・前面は両側面から吸気',{casePreset:'s100tg'}],['パソコン工房 LEVELθ(S100 TG)','ミニタワー(S100 TG)・天面ファン2基',{casePreset:'levelth'}],['マウス NEXTGEAR フルタワー(HD)','フルタワー・前面メッシュ(BTO専用)',{casePreset:'nghd'}],['マウス NEXTGEAR ミニタワー(JG)','ミニタワー・前面/天面メッシュ(BTO専用)',{casePreset:'ngjg'}],['Cooler Master HAF II 500','フルタワー・前面220mm×2/背面180mm',{casePreset:'haf2500'}],['ツクモ G-GEAR プレミアムミドルタワー(66JD)','ミドルタワー・前面/天面メッシュ(BTO専用)',{casePreset:'gg66jd'}],['GIGABYTE AORUS PRIME 3(専用ケース)','ミニタワー・前面メッシュ(メーカー完成品専用)',{casePreset:'aorusp3'}],['Antec FLUX M','ミニタワー・電源は前方の裏側・底面ファン3基',{casePreset:'fluxm'}],['駿河屋 SURUGA VTケース','ピラーレス風・側面/底面ファン(BTO専用)',{casePreset:'sgvt'}],['ドスパラ X3-03 ミニタワー','ミニタワー・前面スリット吸気・天面ファン2基(BTO専用)',{casePreset:'x3wh'}],['ドスパラ GALLERIA GE-G ケース','ミドルタワー・前面スリット吸気・前140×2(GALLERIA専用)',{casePreset:'geg'}],['ツクモ G-GEAR ピラーレスミドルタワー(GCS-ATM499)','ピラーレス・天面3/底面3/背面1ファン(BTO専用)',{casePreset:'ggatm499'}],['FRONTIER GK-A620 ミニタワー','ミニタワー・底面吸気/上面・背面排気・電源は前方上側(BTO専用)',{casePreset:'gka620'}],['MSI MPG VELOX 100R','ミドルタワー・前面ガラス/側面スリット吸気・前120×3',{casePreset:'velox100r'}],['MSI MPG GUNGNIR 300R AIRFLOW','ミドルタワー・前面/天面メッシュ・前120×3',{casePreset:'gungnir300r'}],['Segotep LUX S','ミニタワー・前120×3・背120×1(仕様の多くは非公表)',{casePreset:'luxs'}],['ZALMAN T3 PLUS','ミニタワー・前面は両脇の縦長スリットから吸気・前120×1/背120×1',{casePreset:'t3plus'}],['GAMDIAS AURA GC8','ミニタワー・前120×1/背120×1(仕様の多くは非公表)',{casePreset:'gc8'}],['GAMDIAS MARS E2','ミニタワー・前120×1/背120×1(仕様の多くは非公表)',{casePreset:'marse2'}]]]],
   fan:[
     ...FAN_GROUPS().map(([sz,rv,ms])=>[`${sz}mmファン${rv||'(全ファンの種類)'}`,ms.map(m=>[m.name+(m.typ?'(目安)':''),'',{fanModel:m.id}])]),
     ['配置',[['標準(前面3・上面2・背面1)','',{fanPreset:'std'}],['正圧寄り(底面吸気を追加)','',{fanPreset:'pos'}],['負圧寄り(排気を多めに)','',{fanPreset:'neg'}],['底面吸気・上面排気','',{fanPreset:'chim'}],['ピラーレス(側面吸気)','',{fanPreset:'pillar'}],['ピラーレス(側面排気)','',{fanPreset:'pillarout'}],['ケースファンなし','',{fanPreset:'clear'}],['ケース付属のファン(製品のケースを選んだとき)','',{fanPreset:'stock'}]]],
@@ -4859,9 +4894,9 @@ function renderPartsUI(){
 /* ---------- spec sheet → settings: choices and typed names drive the panels below ---------- */
 const normN=t=>String(t||'').toUpperCase().replace(/[（(][^)）]*[)）]/g,'').replace(/[\s\-_・]/g,'');
 const FF_WORDS=[[/E-?ATX/i,'eatx'],[/MICRO-?ATX|\bMATX\b|\bM-ATX\b/i,'matx'],[/MINI-?ITX|\bITX\b/i,'itx'],[/\bATX\b/i,'atx']];
-const CASE_NAMES={h5flow24:['NZXT H5 Flow (2024)','ミドルタワー・前面/天面メッシュ'],ghl:['FRONTIER GHL シリーズ','ミドルタワー・前面/天面メッシュ(BTO専用)'],haf2500:['Cooler Master HAF II 500','フルタワー・前面220mm×2/背面180mm'],s100tg:['Thermaltake S100 TG','ミニタワー・前面は両側面から吸気'],levelth:['パソコン工房 LEVELθ(S100 TG)','ミニタワー(S100 TG)・天面ファン2基'],nghd:['マウス NEXTGEAR フルタワー(HD)','フルタワー・前面メッシュ(BTO専用)'],ngjg:['マウス NEXTGEAR ミニタワー(JG)','ミニタワー・前面/天面メッシュ(BTO専用)'],gg66jd:['ツクモ G-GEAR プレミアムミドルタワー(66JD)','ミドルタワー・前面/天面メッシュ(BTO専用)'],aorusp3:['GIGABYTE AORUS PRIME 3(専用ケース)','ミニタワー・前面メッシュ(メーカー完成品専用)'],fluxm:['Antec FLUX M','ミニタワー・電源は前方の裏側・底面ファン3基'],sgvt:['駿河屋 SURUGA VTケース','ピラーレス風・側面/底面ファン(BTO専用)'],x3wh:['ドスパラ X3-03 ミニタワー','ミニタワー・前面スリット吸気・天面ファン2基(BTO専用)'],geg:['ドスパラ GALLERIA GE-G ケース','ミドルタワー・前面スリット吸気・前140×2(GALLERIA専用)'],ggatm499:['ツクモ G-GEAR ピラーレスミドルタワー(GCS-ATM499)','ピラーレス・天面3/底面3/背面1ファン(BTO専用)'],gka620:['FRONTIER GK-A620 ミニタワー','ミニタワー・底面吸気/上面・背面排気・電源は前方上側(BTO専用)'],velox100r:['MSI MPG VELOX 100R','ミドルタワー・前面ガラス/側面スリット吸気・前120×3'],gungnir300r:['MSI MPG GUNGNIR 300R AIRFLOW','ミドルタワー・前面/天面メッシュ・前120×3'],luxs:['Segotep LUX S','ミニタワー・前120×3・背120×1(仕様の多くは非公表)'],t3plus:['ZALMAN T3 PLUS','ミニタワー・前面は両脇の縦長スリットから吸気・前120×1/背120×1'],mid:['ミドルタワー','強化ガラスサイドパネル'],wide:['ピラーレス ミドルタワー','前面・側面ガラス'],micro:['ミニタワー','Micro-ATX 対応'],full:['フルタワー','E-ATX 対応'],itx:['小型ケース','Mini-ITX 対応']};
-const CASE_WORDS=[[/H5\s*FLOW/i,'h5flow24'],[/GHL/i,'ghl'],[/66JD|プレミアム\s*ミドル\s*タワー/i,'gg66jd'],[/ATM-?499/i,'ggatm499'],[/\bGK-?A620|FRGKA620/i,'gka620'],[/VELOX\s*100R/i,'velox100r'],[/GUNGNIR\s*300R/i,'gungnir300r'],[/\bLUX\s*S\b/i,'luxs'],[/\bT3\s*PLUS\b/i,'t3plus'],[/AORUS\s*PRIME\s*3|\bAP3A\d|\bAP351\b/i,'aorusp3'],[/\bFLUX\s*M(?![A-Z0-9])/i,'fluxm'],[/SURUGA\s*VT|\bSGVT/i,'sgvt'],[/\bX3-?03\b/i,'x3wh'],[/\bGE-G\b|GALLERIA|ガレリア/i,'geg'],[/THIRD\s*WAVE|サードウェーブ/i,'x3wh'],[/HAF\s*II\s*500|HAF\s*2\s*500|H500G2/i,'haf2500'],[/NEXTGEAR\s*JG|NEXTGEAR\s*ミニ\s*タワー|\bJG-?[AI]\d[AG][0-9A-Z]{1,3}/i,'ngjg'],[/NEXTGEAR\s*HD|NEXTGEAR\s*フル\s*タワー|\bHD-?[AI]\d[AG][0-9A-Z]{2}/i,'nghd'],[/LEVEL\s*[θΘ]|レベル\s*[θΘ]|レベルシータ|LEVEL\s*THETA/i,'levelth'],[/S100\s*TG|\bS100\b/i,'s100tg'],[/ピラーレス|PILLARLESS/i,'wide'],[/フルタワー|FULL\s*TOWER/i,'full'],[/ミニタワー|MINI\s*TOWER/i,'micro'],[/小型|MINI-?ITX|\bITX\b|\bSFF\b/i,'itx'],[/ミドルタワー|MID\s*TOWER/i,'mid']];
-const CASE_MAXBOARD={h5flow24:'eatx',ghl:'atx',s100tg:'matx',levelth:'matx',nghd:'matx',ngjg:'matx',haf2500:'eatx',gg66jd:'eatx',aorusp3:'matx',fluxm:'matx',sgvt:'matx',x3wh:'matx',geg:'atx',ggatm499:'atx',gka620:'matx',velox100r:'atx',gungnir300r:'eatx',luxs:'matx',t3plus:'matx',itx:'itx',micro:'matx',mid:'atx',wide:'atx',full:'eatx'};
+const CASE_NAMES={h5flow24:['NZXT H5 Flow (2024)','ミドルタワー・前面/天面メッシュ'],ghl:['FRONTIER GHL シリーズ','ミドルタワー・前面/天面メッシュ(BTO専用)'],haf2500:['Cooler Master HAF II 500','フルタワー・前面220mm×2/背面180mm'],s100tg:['Thermaltake S100 TG','ミニタワー・前面は両側面から吸気'],levelth:['パソコン工房 LEVELθ(S100 TG)','ミニタワー(S100 TG)・天面ファン2基'],nghd:['マウス NEXTGEAR フルタワー(HD)','フルタワー・前面メッシュ(BTO専用)'],ngjg:['マウス NEXTGEAR ミニタワー(JG)','ミニタワー・前面/天面メッシュ(BTO専用)'],gg66jd:['ツクモ G-GEAR プレミアムミドルタワー(66JD)','ミドルタワー・前面/天面メッシュ(BTO専用)'],aorusp3:['GIGABYTE AORUS PRIME 3(専用ケース)','ミニタワー・前面メッシュ(メーカー完成品専用)'],fluxm:['Antec FLUX M','ミニタワー・電源は前方の裏側・底面ファン3基'],sgvt:['駿河屋 SURUGA VTケース','ピラーレス風・側面/底面ファン(BTO専用)'],x3wh:['ドスパラ X3-03 ミニタワー','ミニタワー・前面スリット吸気・天面ファン2基(BTO専用)'],geg:['ドスパラ GALLERIA GE-G ケース','ミドルタワー・前面スリット吸気・前140×2(GALLERIA専用)'],ggatm499:['ツクモ G-GEAR ピラーレスミドルタワー(GCS-ATM499)','ピラーレス・天面3/底面3/背面1ファン(BTO専用)'],gka620:['FRONTIER GK-A620 ミニタワー','ミニタワー・底面吸気/上面・背面排気・電源は前方上側(BTO専用)'],velox100r:['MSI MPG VELOX 100R','ミドルタワー・前面ガラス/側面スリット吸気・前120×3'],gungnir300r:['MSI MPG GUNGNIR 300R AIRFLOW','ミドルタワー・前面/天面メッシュ・前120×3'],luxs:['Segotep LUX S','ミニタワー・前120×3・背120×1(仕様の多くは非公表)'],gc8:['GAMDIAS AURA GC8','ミニタワー・前120×1・背120×1(仕様の多くは非公表)'],marse2:['GAMDIAS MARS E2','ミニタワー・前120×1・背120×1(仕様の多くは非公表)'],t3plus:['ZALMAN T3 PLUS','ミニタワー・前面は両脇の縦長スリットから吸気・前120×1/背120×1'],mid:['ミドルタワー','強化ガラスサイドパネル'],wide:['ピラーレス ミドルタワー','前面・側面ガラス'],micro:['ミニタワー','Micro-ATX 対応'],full:['フルタワー','E-ATX 対応'],itx:['小型ケース','Mini-ITX 対応']};
+const CASE_WORDS=[[/H5\s*FLOW/i,'h5flow24'],[/GHL/i,'ghl'],[/66JD|プレミアム\s*ミドル\s*タワー/i,'gg66jd'],[/ATM-?499/i,'ggatm499'],[/\bGK-?A620|FRGKA620/i,'gka620'],[/VELOX\s*100R/i,'velox100r'],[/GUNGNIR\s*300R/i,'gungnir300r'],[/\bLUX\s*S\b/i,'luxs'],[/AURA\s*GC-?8/i,'gc8'],[/MARS\s*E2/i,'marse2'],[/\bT3\s*PLUS\b/i,'t3plus'],[/AORUS\s*PRIME\s*3|\bAP3A\d|\bAP351\b/i,'aorusp3'],[/\bFLUX\s*M(?![A-Z0-9])/i,'fluxm'],[/SURUGA\s*VT|\bSGVT/i,'sgvt'],[/\bX3-?03\b/i,'x3wh'],[/\bGE-G\b|GALLERIA|ガレリア/i,'geg'],[/THIRD\s*WAVE|サードウェーブ/i,'x3wh'],[/HAF\s*II\s*500|HAF\s*2\s*500|H500G2/i,'haf2500'],[/NEXTGEAR\s*JG|NEXTGEAR\s*ミニ\s*タワー|\bJG-?[AI]\d[AG][0-9A-Z]{1,3}/i,'ngjg'],[/NEXTGEAR\s*HD|NEXTGEAR\s*フル\s*タワー|\bHD-?[AI]\d[AG][0-9A-Z]{2}/i,'nghd'],[/LEVEL\s*[θΘ]|レベル\s*[θΘ]|レベルシータ|LEVEL\s*THETA/i,'levelth'],[/S100\s*TG|\bS100\b/i,'s100tg'],[/ピラーレス|PILLARLESS/i,'wide'],[/フルタワー|FULL\s*TOWER/i,'full'],[/ミニタワー|MINI\s*TOWER/i,'micro'],[/小型|MINI-?ITX|\bITX\b|\bSFF\b/i,'itx'],[/ミドルタワー|MID\s*TOWER/i,'mid']];
+const CASE_MAXBOARD={h5flow24:'eatx',ghl:'atx',s100tg:'matx',levelth:'matx',nghd:'matx',ngjg:'matx',haf2500:'eatx',gg66jd:'eatx',aorusp3:'matx',fluxm:'matx',sgvt:'matx',x3wh:'matx',geg:'atx',ggatm499:'atx',gka620:'matx',velox100r:'atx',gungnir300r:'eatx',luxs:'matx',gc8:'matx',marse2:'matx',t3plus:'matx',itx:'itx',micro:'matx',mid:'atx',wide:'atx',full:'eatx'};
 function setBoard(ff,rename){
   if(!BOARDS[ff])return;
   $('fanmsg').textContent='';
@@ -7595,6 +7630,8 @@ const DIAG_CFG=[
   {k:'gungnir300r',t:'MSI MPG GUNGNIR 300R AIRFLOW・付属ファン(前3・背1)+MAG CORELIQUID A13 360(天面)',fn:()=>{applyCaseChoice('gungnir300r',{rename:true});state.coolerBrand='MSI';state.coolerModel='msi-a13-360';state.radPos='top';applyPreset('stock');}},
   {k:'luxs',t:'Segotep LUX S・付属ファン(前3・背1)',fn:()=>{applyCaseChoice('luxs',{rename:true});applyPreset('stock');}},
   {k:'t3plus',t:'ZALMAN T3 PLUS・付属ファン(前1・背1)・ATX電源',fn:()=>{applyCaseChoice('t3plus',{rename:true});applyPreset('stock');}},
+  {k:'gc8',t:'GAMDIAS AURA GC8・付属ファン(前1・背1)・ATX電源',fn:()=>{applyCaseChoice('gc8',{rename:true});applyPreset('stock');}},
+  {k:'marse2',t:'GAMDIAS MARS E2・付属ファン(前1・背1)・ATX電源',fn:()=>{applyCaseChoice('marse2',{rename:true});applyPreset('stock');}},
   {k:'heavy',t:'RTX 5090 + Ryzen 9 9950X',fn:()=>{const c=cpuRow(),g=gpuRow();if(c)c.name='Ryzen 9 9950X';if(g)g.name='GeForce RTX 5090';}},
 ];
 let diagAbort=false, diagLive=null;
