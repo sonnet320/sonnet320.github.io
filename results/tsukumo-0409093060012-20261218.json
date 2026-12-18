@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "modelVersion": "sheet-v74-cpucurve",
   "mode": "2d",
-  "computedAt": "2026-12-18T07:32:30.730Z",
+  "computedAt": "2026-12-18T07:42:28.385Z",
   "simulatedSeconds": 8,
   "settled": true,
   "state": {
     "title": "ツクモ G-GEAR GE7A-K261BH/NT1",
-    "price": "¥322,070",
-    "note": "価格は未登録(提供情報に価格がないため)。ツクモのページは開いていない。",
+    "price": "¥309,980",
+    "note": "税込309,980円(作者の確認、2026-12-18。ツクモのページは開いていない)。Wi-Fi 7・Bluetooth 5.4・2.5GbE。",
     "specs": [
       {
         "label": "CPU",
@@ -116,7 +116,11 @@
     "ver": 5,
     "pricing": {
       "other": 0,
-      "base": null,
+      "base": {
+        "price": 309980,
+        "parts": 322070,
+        "pv": "2026-11-29"
+      },
       "show": true,
       "track": {
         "cats": {

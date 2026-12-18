@@ -4,7 +4,7 @@
   "shop": "アーク",
   "model": "arkhive Gaming Limited GL-A7R97M / AG-AG8C1TB65MRD7G-AC2",
   "grade": "標準構成",
-  "case": "Antec Constellation C2M(ピラーレス・ミニタワー)",
+  "case": "Antec Constellation C2M(222×440×440mm)",
   "sample": false,
   "state": {
     "title": "アーク arkhive Gaming Limited GL-A7R97M AG-AG8C1TB65MRD7G-AC2",
@@ -19,7 +19,7 @@
       {
         "label": "クーラー",
         "name": "Antec Skeleton 360 ARGB(360mm簡易水冷)",
-        "detail": "ARGBファン3基"
+        "detail": "ARGBファン3基。シート未登録のため一般的な360mm簡易水冷で計算。ラジエーターは天面排気と仮定"
       },
       {
         "label": "GPU",
@@ -49,12 +49,12 @@
       {
         "label": "ケース",
         "name": "Antec Constellation C2M",
-        "detail": "ピラーレスのミニタワー。外寸は販売ページに記載なし"
+        "detail": "幅222×奥行440×高さ440mm(発売時の発表・販売店の仕様)/ シートのケース「Antec Constellation C2M」で計算(二室構造は仮定)"
       },
       {
         "label": "ケースファン",
-        "name": "ARGBファン3基",
-        "detail": "位置・サイズは記載なし"
+        "name": "側面240mm(120mm×2一体・リバース)・背面120mm",
+        "detail": "ケースの付属ファン(ARGB 3基)。側面吸気・背面排気と仮定、性能は一般的な付属ファンの値"
       }
     ],
     "board": "matx",
@@ -89,10 +89,10 @@
       "vc": false
     },
     "panels": {
-      "front": "mesh",
+      "front": "glass",
       "top": "mesh",
       "rear": "vent",
-      "bottom": "fanonly",
+      "bottom": "mesh",
       "side": "closed"
     },
     "psuArea": {
@@ -100,7 +100,7 @@
       "side": "closed",
       "bottom": "mesh"
     },
-    "caseType": "standard",
+    "caseType": "dual",
     "clearance": 25,
     "fanModel": "gen120",
     "ver": 5,
@@ -142,10 +142,10 @@
       "for": null
     },
     "caseDim": {
-      "preset": "micro",
-      "d": 400,
-      "h": 400,
-      "w": 220
+      "preset": "c2m",
+      "d": 440,
+      "h": 440,
+      "w": 222
     },
     "room": 25,
     "cpuLoad": 60,
@@ -242,7 +242,69 @@
         "w": 1
       }
     },
-    "fans": [],
+    "fans": [
+      {
+        "id": "42d2dfw",
+        "x": 115,
+        "y": 192.5,
+        "a": 0,
+        "size": 120,
+        "rpm": 70,
+        "model": "c2m120",
+        "side": true,
+        "dir": "in"
+      },
+      {
+        "id": "2ow6kmw",
+        "x": 115,
+        "y": 317.5,
+        "a": 0,
+        "size": 120,
+        "rpm": 70,
+        "model": "c2m120",
+        "side": true,
+        "dir": "in"
+      },
+      {
+        "id": "env50wo",
+        "x": 457.5,
+        "y": 174,
+        "a": 0,
+        "size": 120,
+        "rpm": 70,
+        "model": "c2m120"
+      },
+      {
+        "id": "kf0d2b9",
+        "x": 120,
+        "y": 81.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "gen120",
+        "auto": "rad"
+      },
+      {
+        "id": "91j2zpk",
+        "x": 245,
+        "y": 81.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "gen120",
+        "auto": "rad"
+      },
+      {
+        "id": "sbqfbtk",
+        "x": 370,
+        "y": 81.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "gen120",
+        "auto": "rad"
+      }
+    ],
     "gpuT": 40.64,
     "gpuH": 125,
     "gpuFans": 3,
@@ -268,24 +330,30 @@
       "SSD": "Kingston NV3 1TB(M.2 NVMe Gen4)",
       "マザーボード": "ASRock B650M Pro X3D WiFi(MicroATX)",
       "電源": "COUGAR GR 850(850W 80PLUS GOLD)",
-      "ケース": "Antec Constellation C2M(ピラーレス・ミニタワー)",
-      "ケースファン": "ARGBファン3基(位置・サイズは記載なし)"
+      "ケース": "Antec Constellation C2M(222×440×440mm)",
+      "ケースファン": "側面240mm(リバース)・背面120mm(ケースの付属ファン)"
     },
     "note": "納期は注文確定後10〜14日ほど。Wi-Fi 6E・Bluetooth 5.2・2.5GbE。1年センドバック保証。確認時(2026-12-18)、販売ページに「現在の構成内にお選びいただけない商品がございます」の表示があり、見積もりの内訳は表示されなかった。",
     "informationSource": "2026-12-18 公式販売ページ(カスタマイズ済み構成のURL)で確認(1回だけ開いて確認)",
     "date": "2026-12-18",
     "unknown": [
-      "ケースの外寸・パネル・ファンの位置(販売ページに記載なし)",
+      "ケースの内部構造(二室構造と仮定)",
+      "付属ファンの性能",
+      "水冷ラジエーターの位置・向き",
       "選べない部品がどれか"
     ],
     "sources": [
       "https://www.ark-pc.co.jp/bto/customizer/?pc_id=3800&custom_id=9ed8ffe399a2527bad576a7bd86045c3"
+    ],
+    "caseSources": [
+      "https://www.gdm.or.jp/pressrelease/2026/0511/633975",
+      "https://www.pc-koubou.jp/products/detail.php?product_id=1234083"
     ]
   },
   "simulation": {
-    "status": "not_computed",
-    "note": "冷却結果は未計算:ケース Antec Constellation C2M はシート未登録で、外寸とファン3基の位置が販売ページに書かれていないため計算していません。構成表と価格はシートに読み込めます(ケースは仮に汎用のミニタワー)。",
-    "computedAt": null
+    "status": "assumed",
+    "computedAt": "2026-12-18T07:41:46.637Z",
+    "note": "仮定による参考計算(2026-12-18):ケースは新しく登録したAntec Constellation C2M(外寸・付属ファン・天面360mm水冷対応は発売時の発表と販売店の仕様)。二室構造(電源は裏側)、側面240mmファンの吸気・背面120mmの排気、付属ファンの性能は仮定。Antec Skeleton 360 ARGB(シート未登録のため一般的な360mm簡易水冷)は天面排気と仮定。GPUのRX 9070 GREはシート未登録のため、同じチップ(Navi 48)・同じ消費電力(220W)のRX 9070として、ASRock Challenger(RX 9070)の寸法で計算。2Dのみで計算し、3Dでの確認は未実施。実機の温度を保証しません"
   },
   "buildReady": true
 }

@@ -10,7 +10,7 @@
   "state": {
     "title": "アプライド Katamen-453411",
     "price": "¥269,800",
-    "note": "税込269,800円(2026-12-18 販売ページ。12月下旬出荷予定)。Wi-Fi 6E・Bluetooth 5.2・1GbE。",
+    "note": "税込269,800円(2026-12-18 販売ページ。メモリは32GB(16GB×2、差額なし)。12月下旬出荷予定)。Wi-Fi 6E・Bluetooth 5.2・1GbE。",
     "specs": [
       {
         "label": "CPU",
@@ -29,8 +29,8 @@
       },
       {
         "label": "メモリ",
-        "name": "Team DDR4-3200 16GB(16GB×1)",
-        "detail": ""
+        "name": "DDR4 32GB(16GB×2)",
+        "detail": "販売ページの選択肢「今だけメモリが倍 32GB(16GB×2)」(差額なし)。構成表の記載は Team DDR4-3200 16GB×1"
       },
       {
         "label": "SSD",
@@ -291,14 +291,14 @@
       "CPU": "Ryzen 7 5700X",
       "CPUクーラー": "DeepCool AK400(空冷)",
       "GPU": "ASUS DUALRTX5060TIO16G(RTX 5060 Ti 16GB)",
-      "メモリ": "16GB(16GB×1)Team DDR4-3200",
+      "メモリ": "32GB(16GB×2)DDR4(「今だけメモリが倍」の選択肢、差額なし)",
       "SSD": "WD WDS100T5B0E 1TB M.2 NVMe Gen4",
       "マザーボード": "ASRock B550M WiFi(MicroATX)",
       "電源": "Cougar CGRVG-750(750W 80PLUS BRONZE)",
       "ケース": "GAMDIAS AURA GC8(350×188×430mm)",
       "ケースファン": "前面120mm×1・背面120mm×1"
     },
-    "note": "在庫あり(2026-12-18 確認時点であと6個)。12月下旬より順次出荷。代引不可。Wi-Fi 6E・Bluetooth 5.2・1GbE。Windows 11 Home。1年センドバック保証。",
+    "note": "在庫あり(2026-12-18 確認時点であと6個)。12月下旬より順次出荷。代引不可。Wi-Fi 6E・Bluetooth 5.2・1GbE。Windows 11 Home。1年センドバック保証。 メモリは選択肢「今だけメモリが倍 32GB(16GB×2)」で差額なし(2026-12-18 確認)。",
     "informationSource": "2026-12-18 公式販売ページで確認(1回だけ開いて確認)",
     "date": "2026-12-18",
     "unknown": [
@@ -313,6 +313,6 @@
   "simulation": {
     "status": "assumed",
     "note": "仮定による参考計算(2026-12-18):ケースは新しく登録したGAMDIAS AURA GC8(外寸と付属ファンはアプライドの販売ページ)。外寸の向き、パネルの種類、電源の位置、ファンの向き(前面吸気・背面排気と仮定)と性能は仮定。GPUはシート登録の ASUS DUAL OC(RTX 5060 Ti)。奥行が400mm未満でも、販売ページの電源がATXのためATX電源で計算。2Dのみで計算し、3Dでの確認は未実施。実機の温度を保証しません",
-    "computedAt": "2026-12-18T07:32:07.157Z"
+    "computedAt": "2026-12-18T07:42:11.354Z"
   }
 }

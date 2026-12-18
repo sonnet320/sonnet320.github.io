@@ -8,8 +8,8 @@
   "sample": false,
   "state": {
     "title": "ツクモ G-GEAR GE7A-K261BH/NT1",
-    "price": "",
-    "note": "価格は未登録(提供情報に価格がないため)。ツクモのページは開いていない。",
+    "price": "¥309,980",
+    "note": "税込309,980円(作者の確認、2026-12-18。ツクモのページは開いていない)。Wi-Fi 7・Bluetooth 5.4・2.5GbE。",
     "specs": [
       {
         "label": "CPU",
@@ -117,7 +117,11 @@
     "ver": 5,
     "pricing": {
       "other": 0,
-      "base": null,
+      "base": {
+        "price": 309980,
+        "parts": null,
+        "pending": true
+      },
       "show": true,
       "track": {
         "cats": {
@@ -285,8 +289,8 @@
     "model": "G-GEAR GE7A-K261BH/NT1",
     "grade": "標準構成",
     "url": "https://shop.tsukumo.co.jp/goods/0409093060012/",
-    "price": null,
-    "priceDate": null,
+    "price": 309980,
+    "priceDate": "2026-12-18",
     "parts": {
       "CPU": "Ryzen 7 9700X",
       "CPUクーラー": "CoolerMaster Hyper 212 3DHP Black(空冷)",
@@ -298,11 +302,10 @@
       "ケース": "G-GEAR プレミアムミドルタワーケース(66JD)",
       "ケースファン": "前面120mm×1・背面120mm×1"
     },
-    "note": "Windows 11 Home。Wi-Fi 7・Bluetooth 5.4・2.5GbE。価格は未登録。",
+    "note": "Windows 11 Home。Wi-Fi 7・Bluetooth 5.4・2.5GbE。税込309,980円(作者の確認)。",
     "informationSource": "2026-12-18 作者の提供情報(ツクモのページは開いていない)",
     "date": "2026-12-18",
     "unknown": [
-      "価格",
       "GPUのメーカー・寸法",
       "ファンの向き・性能"
     ],
@@ -311,7 +314,7 @@
   "simulation": {
     "status": "assumed",
     "note": "仮定による参考計算(2026-12-18):ケースはツクモ G-GEAR プレミアムミドルタワー(66JD)。ファンは提供情報の構成(前面120mm×1・背面120mm×1)で、前面吸気・背面排気と仮定(型番・回転数は仮定)。CPUクーラーはCooler Master Hyper 212 3DHP。GPUのRX 9070 GREはシート未登録のため、同じチップ(Navi 48)・同じ消費電力(220W)のRX 9070として計算し、メーカー・型番不明・3スロット厚のため汎用「3連ファン・大型」形状。2Dのみで計算し、3Dでの確認は未実施。実機の温度を保証しません",
-    "computedAt": "2026-12-18T07:32:30.730Z"
+    "computedAt": "2026-12-18T07:42:28.385Z"
   },
   "buildReady": true
 }
