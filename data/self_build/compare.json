@@ -116,8 +116,10 @@
    "ids": [
     "cooler-antec-skeleton-360-argb"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "cooler-antec-skeleton-360-argb"
+   ],
+   "needsResearch": false
   },
   "cooler-cooler-master-hyper-212-3dhp": {
    "key": "cooler-cooler-master-hyper-212-3dhp",
@@ -218,27 +220,6 @@
    "priced": [],
    "needsResearch": true
   },
-  "eq-mb-b850-atx-wifi7": {
-   "key": "eq-mb-b850-atx-wifi7",
-   "usedBy": [
-    "frontier-frghlab850-ws1219-20261218",
-    "frontier-frghlab850-ws1220-20261219",
-    "frontier-frghlab850-ws1217-20261218",
-    "frontier-frghlab850-ws1202-20261218"
-   ],
-   "category": "マザーボード",
-   "label": "B850 ATX(Wi-Fi 7)",
-   "kind": "equivalent",
-   "condition": "AMD B850 チップセット・ATX・Wi-Fi 7 と Bluetooth・2.5GbE 付きのマザーボードで一番安いもの",
-   "ids": [
-    "eq-mb-b850-atx-wifi7",
-    "mb-asus-tuf-gaming-b850-plus-wifi"
-   ],
-   "priced": [
-    "mb-asus-tuf-gaming-b850-plus-wifi"
-   ],
-   "needsResearch": true
-  },
   "eq-mb-b860-atx-wifi": {
    "key": "eq-mb-b860-atx-wifi",
    "usedBy": [
@@ -287,6 +268,26 @@
    ],
    "priced": [],
    "needsResearch": true
+  },
+  "mb-asrock-b850-rock-wifi7": {
+   "key": "mb-asrock-b850-rock-wifi7",
+   "usedBy": [
+    "frontier-frghlab850-ws1219-20261218",
+    "frontier-frghlab850-ws1220-20261219",
+    "frontier-frghlab850-ws1217-20261218",
+    "frontier-frghlab850-ws1202-20261218"
+   ],
+   "category": "マザーボード",
+   "label": "ASRock B850 Rock WiFi7",
+   "kind": "exact",
+   "condition": "",
+   "ids": [
+    "mb-asrock-b850-rock-wifi7"
+   ],
+   "priced": [
+    "mb-asrock-b850-rock-wifi7"
+   ],
+   "needsResearch": false
   },
   "mb-asus-prime-b550m-a-wifi-ii": {
    "key": "mb-asus-prime-b550m-a-wifi-ii",
@@ -1262,7 +1263,7 @@
     {
      "category": "マザーボード",
      "written": "ASRock製 B850(ATX、AMD B850)",
-     "slot": "eq-mb-b850-atx-wifi7"
+     "slot": "mb-asrock-b850-rock-wifi7"
     },
     {
      "category": "メモリ",
@@ -1567,7 +1568,7 @@
     {
      "category": "マザーボード",
      "written": "ASRock製 B850(ATX、AMD B850)",
-     "slot": "eq-mb-b850-atx-wifi7"
+     "slot": "mb-asrock-b850-rock-wifi7"
     },
     {
      "category": "メモリ",
@@ -1699,7 +1700,7 @@
     {
      "category": "マザーボード",
      "written": "ASRock製 B850(ATX、AMD B850)",
-     "slot": "eq-mb-b850-atx-wifi7"
+     "slot": "mb-asrock-b850-rock-wifi7"
     },
     {
      "category": "メモリ",
@@ -1765,7 +1766,7 @@
     {
      "category": "マザーボード",
      "written": "ASRock製 B850(ATX、AMD B850)",
-     "slot": "eq-mb-b850-atx-wifi7"
+     "slot": "mb-asrock-b850-rock-wifi7"
     },
     {
      "category": "メモリ",
