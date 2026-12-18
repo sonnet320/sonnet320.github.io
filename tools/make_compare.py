@@ -117,10 +117,15 @@ EQUIV = {
     'eq-psu-1000w-platinum': ('電源', '1000W 80PLUS PLATINUM', '1000W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応)',
                               ['psu-msi-pro-a1000pl']),
     'eq-psu-750w-gold': ('電源', '750W 80PLUS GOLD', '750W 以上・80PLUS GOLD・ATX3.x・12V-2x6 対応の電源で一番安いもの', []),
-    'eq-case-atx-mid-4fan': ('ケース', 'ATX ミドルタワー(ファン4基付き)', 'ATX 対応のミドルタワーで、強化ガラスの側面と、ファン4基(前面3・背面1)が付属するもののうち一番安いもの', []),
-    'eq-case-atx-mid-2fan': ('ケース', 'ATX ミドルタワー(ファン2基付き)', 'ATX 対応のミドルタワーで、ファン2基(前面1・背面1)以上が付属するもののうち一番安いもの', []),
     'eq-cooler-air-basic': ('CPUクーラー', '120mm シングルタワー空冷', 'ファン1基・ヒートパイプ4本程度のサイドフロー空冷(価格データの候補の最安)', None),
 }
+# 決まった価格で比べる部品(運営者の決め)
+FIXED = {
+    'fixed-case-bto-only': ('ケース', 'BTO専用ケース(一律 7,000円)', 7000,
+                            'BTO専用のケースは単体で買えないため、一律 7,000円で計算する(運営者の決め、2026-12-19)'),
+}
+# 電源の 80PLUS のグレードの順(型番のない電源は「ワット数・グレードが同じかそれ以上」の製品の最安)
+PSU_GRADES = ['STANDARD', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'TITANIUM']
 OS_SLOT = ('os-windows-11-home', 'Windows 11 Home', 'Windows 11 Home 日本語版。DSP版(パーツと同時購入)かパッケージ版の安い方')
 
 
@@ -196,10 +201,8 @@ def classify(cat, text, prods):
             return k, None
         return None, '電源が決められない(EQUIV か overrides に足す)'
     if cat == 'ケース':
-        if re.search(r'GHL', t):
-            return 'eq-case-atx-mid-4fan', None
-        if re.search(r'66JD|G-GEAR', t):
-            return 'eq-case-atx-mid-2fan', None
+        if re.search(r'GHL|66JD|G-GEAR', t):   # BTO専用のケース
+            return 'fixed-case-bto-only', None
         return None, 'ケースが決められない(EXACT か overrides に足す)'
     return None, '種類が分からない'
 
@@ -243,6 +246,9 @@ def main():
                         names = {p['name']: p['id'] for p in prods.values()}
                         ids = [names[n] for n in AIR_BASIC if n in names]
                     body = dict(category=c, label=nm, kind='equivalent', condition=cond, ids=[key] + list(ids))
+                elif key in FIXED:
+                    c, nm, price, note = FIXED[key]
+                    body = dict(category=c, label=nm, kind='fixed', condition=note, ids=[], fixed=price)
                 elif key == OS_SLOT[0]:
                     body = dict(category='OS', label=OS_SLOT[1], kind='exact', condition=OS_SLOT[2], ids=[key])
                 else:
@@ -293,10 +299,21 @@ def main():
             s['ids'] = sorted(p['id'] for p in prods.values()
                               if p['category'] == r['category'] and p.get('group') == r['group']
                               and (not r['capacity'] or p.get('capacity') == r['capacity']))
+        m = re.fullmatch(r'eq-psu-(\d+)w-([a-z]+)', s['key'])
+        if m:   # 型番のない電源:ワット数・グレードが同じかそれ以上の電源の最安(運営者の決め、2026-12-19)
+            w, g = int(m.group(1)), PSU_GRADES.index(m.group(2).upper())
+            def ok(p):
+                pw = re.search(r'(\d+)\s*W', p.get('capacity') or '')
+                pg = next((i for i, x in enumerate(PSU_GRADES) if x in (p.get('group') or '').upper()), -1)
+                return p['category'] == '電源' and pw and int(pw.group(1)) >= w and pg >= g
+            s['ids'] = [s['key']] + sorted(p['id'] for p in prods.values() if p['id'] != s['key'] and ok(p))
+            s['condition'] = f'{w}W 以上・80PLUS {m.group(2).upper()} 以上の ATX 電源で一番安いもの'
         s['priced'] = [i for i in s['ids'] if i in now]
         # 調査が要る枠:相当品は「その枠として調べた行」がまだない、指定品は価格データにその製品がない(CPU・GPU・メモリ・SSD はふだんの価格調査)
-        if 'rule' in s:
+        if 'rule' in s or s['kind'] == 'fixed':
             s['needsResearch'] = False
+        elif s['key'].startswith('eq-psu-'):
+            s['needsResearch'] = not s['priced']
         elif s['key'].startswith('eq-'):
             # 価格データの候補だけで決める相当品(型番の書いていない空冷)は調べない
             s['needsResearch'] = s['key'] not in prods and EQUIV.get(s['key'], (0, 0, 0, []))[3] is not None

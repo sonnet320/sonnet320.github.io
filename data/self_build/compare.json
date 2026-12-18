@@ -739,15 +739,17 @@
    "category": "電源",
    "label": "1000W 80PLUS PLATINUM",
    "kind": "equivalent",
-   "condition": "1000W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応)",
+   "condition": "1000W 以上・80PLUS PLATINUM 以上の ATX 電源で一番安いもの",
    "ids": [
     "eq-psu-1000w-platinum",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl"
    ],
    "priced": [
+    "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl"
    ],
-   "needsResearch": true
+   "needsResearch": false
   },
   "eq-psu-600w-platinum": {
    "key": "eq-psu-600w-platinum",
@@ -757,12 +759,22 @@
    "category": "電源",
    "label": "600W 80PLUS PLATINUM",
    "kind": "equivalent",
-   "condition": "600W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応が望ましい)",
+   "condition": "600W 以上・80PLUS PLATINUM 以上の ATX 電源で一番安いもの",
    "ids": [
-    "eq-psu-600w-platinum"
+    "eq-psu-600w-platinum",
+    "eq-psu-850w-platinum",
+    "psu-antec-ne850-platinum-atx31",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
+    "psu-msi-pro-a1000pl",
+    "psu-msi-pro-a850pl"
    ],
    "priced": [
-    "eq-psu-600w-platinum"
+    "eq-psu-600w-platinum",
+    "eq-psu-850w-platinum",
+    "psu-antec-ne850-platinum-atx31",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
+    "psu-msi-pro-a1000pl",
+    "psu-msi-pro-a850pl"
    ],
    "needsResearch": false
   },
@@ -774,12 +786,26 @@
    "category": "電源",
    "label": "750W 80PLUS GOLD",
    "kind": "equivalent",
-   "condition": "750W 以上・80PLUS GOLD・ATX3.x・12V-2x6 対応の電源で一番安いもの",
+   "condition": "750W 以上・80PLUS GOLD 以上の ATX 電源で一番安いもの",
    "ids": [
-    "eq-psu-750w-gold"
+    "eq-psu-750w-gold",
+    "eq-psu-850w-platinum",
+    "psu-antec-ne850-platinum-atx31",
+    "psu-asrock-challenger-cl-750g",
+    "psu-asus-prime-750w-gold",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
+    "psu-msi-pro-a1000pl",
+    "psu-msi-pro-a850pl"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "eq-psu-850w-platinum",
+    "psu-antec-ne850-platinum-atx31",
+    "psu-asrock-challenger-cl-750g",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
+    "psu-msi-pro-a1000pl",
+    "psu-msi-pro-a850pl"
+   ],
+   "needsResearch": false
   },
   "eq-psu-750w-platinum": {
    "key": "eq-psu-750w-platinum",
@@ -793,12 +819,23 @@
    "category": "電源",
    "label": "750W 80PLUS PLATINUM",
    "kind": "equivalent",
-   "condition": "750W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応が望ましい)",
+   "condition": "750W 以上・80PLUS PLATINUM 以上の ATX 電源で一番安いもの",
    "ids": [
-    "eq-psu-750w-platinum"
+    "eq-psu-750w-platinum",
+    "eq-psu-850w-platinum",
+    "psu-antec-ne850-platinum-atx31",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
+    "psu-msi-pro-a1000pl",
+    "psu-msi-pro-a850pl"
    ],
-   "priced": [],
-   "needsResearch": true
+   "priced": [
+    "eq-psu-850w-platinum",
+    "psu-antec-ne850-platinum-atx31",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
+    "psu-msi-pro-a1000pl",
+    "psu-msi-pro-a850pl"
+   ],
+   "needsResearch": false
   },
   "psu-cougar-cgrvg-750": {
    "key": "psu-cougar-cgrvg-750",
@@ -892,26 +929,12 @@
    "priced": [],
    "needsResearch": true
   },
-  "eq-case-atx-mid-2fan": {
-   "key": "eq-case-atx-mid-2fan",
-   "usedBy": [
-    "tsukumo-0409093060012-20261218"
-   ],
-   "category": "ケース",
-   "label": "ATX ミドルタワー(ファン2基付き)",
-   "kind": "equivalent",
-   "condition": "ATX 対応のミドルタワーで、ファン2基(前面1・背面1)以上が付属するもののうち一番安いもの",
-   "ids": [
-    "eq-case-atx-mid-2fan"
-   ],
-   "priced": [],
-   "needsResearch": true
-  },
-  "eq-case-atx-mid-4fan": {
-   "key": "eq-case-atx-mid-4fan",
+  "fixed-case-bto-only": {
+   "key": "fixed-case-bto-only",
    "usedBy": [
     "frontier-frghlb550-gbf-20261123",
     "frontier-frghlab850-ws1219-20261218",
+    "tsukumo-0409093060012-20261218",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlmb650-ws1211-tcg-20261218",
     "frontier-frghlmb650-ws1216-tcg-20261218",
@@ -919,14 +942,13 @@
     "frontier-frghlab850-ws1202-20261218"
    ],
    "category": "ケース",
-   "label": "ATX ミドルタワー(ファン4基付き)",
-   "kind": "equivalent",
-   "condition": "ATX 対応のミドルタワーで、強化ガラスの側面と、ファン4基(前面3・背面1)が付属するもののうち一番安いもの",
-   "ids": [
-    "eq-case-atx-mid-4fan"
-   ],
+   "label": "BTO専用ケース(一律 7,000円)",
+   "kind": "fixed",
+   "condition": "BTO専用のケースは単体で買えないため、一律 7,000円で計算する(運営者の決め、2026-12-19)",
+   "ids": [],
+   "fixed": 7000,
    "priced": [],
-   "needsResearch": true
+   "needsResearch": false
   },
   "os-windows-11-home": {
    "key": "os-windows-11-home",
@@ -1127,7 +1149,7 @@
     {
      "category": "ケース",
      "written": "FRONTIER GHL シリーズ(230×500×465mm)",
-     "slot": "eq-case-atx-mid-4fan"
+     "slot": "fixed-case-bto-only"
     },
     {
      "category": "OS",
@@ -1247,7 +1269,7 @@
     {
      "category": "ケース",
      "written": "FRONTIER GHL シリーズ(230×500×465mm)",
-     "slot": "eq-case-atx-mid-4fan"
+     "slot": "fixed-case-bto-only"
     },
     {
      "category": "OS",
@@ -1307,7 +1329,7 @@
     {
      "category": "ケース",
      "written": "G-GEAR プレミアムミドルタワーケース(66JD)",
-     "slot": "eq-case-atx-mid-2fan"
+     "slot": "fixed-case-bto-only"
     },
     {
      "category": "OS",
@@ -1427,7 +1449,7 @@
     {
      "category": "ケース",
      "written": "FRONTIER GHL シリーズ(230×500×465mm)",
-     "slot": "eq-case-atx-mid-4fan"
+     "slot": "fixed-case-bto-only"
     },
     {
      "category": "OS",
@@ -1487,7 +1509,7 @@
     {
      "category": "ケース",
      "written": "FRONTIER GHL シリーズ(230×500×465mm)",
-     "slot": "eq-case-atx-mid-4fan"
+     "slot": "fixed-case-bto-only"
     },
     {
      "category": "OS",
@@ -1547,7 +1569,7 @@
     {
      "category": "ケース",
      "written": "FRONTIER GHL シリーズ(230×500×465mm)",
-     "slot": "eq-case-atx-mid-4fan"
+     "slot": "fixed-case-bto-only"
     },
     {
      "category": "OS",
@@ -1607,7 +1629,7 @@
     {
      "category": "ケース",
      "written": "FRONTIER GHL シリーズ(230×500×465mm)",
-     "slot": "eq-case-atx-mid-4fan"
+     "slot": "fixed-case-bto-only"
     },
     {
      "category": "OS",
@@ -1667,7 +1689,7 @@
     {
      "category": "ケース",
      "written": "FRONTIER GHL シリーズ(230×500×465mm)",
-     "slot": "eq-case-atx-mid-4fan"
+     "slot": "fixed-case-bto-only"
     },
     {
      "category": "OS",

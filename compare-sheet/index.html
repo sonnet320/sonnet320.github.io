@@ -102,7 +102,8 @@ html.embedded .head{justify-content:flex-end;padding-bottom:6px;border-bottom-wi
     <li>部品の価格は、パーツ価格のページと同じデータ(アーク・ドスパラ・パソコン工房と、運営者が確認して手入力した価格)です。製品ごとに、在庫の有無がはっきりした最新の日の最安値を使います(全体の最新日から21日以内)。</li>
     <li>BTOが型番を書いていない部品(グラボのメーカー、電源、ケースなど)は、条件が同じ製品のうち一番安いものと比べています。GPUは同じチップのカードの最安、メモリ・SSDは同じ規格・容量の最安です。</li>
     <li>自作の合計には、送料・組み立ての手間・保証の違いは入っていません。BTOの価格は販売ページの確認日の値で、送料が別の店があります。</li>
-    <li>BTO専用のケース(FRONTIER GHL・G-GEAR など)は単体で買えないため、ファンの数が近い市販のケースと比べています。</li>
+    <li>BTO専用のケース(FRONTIER GHL・G-GEAR など)は単体で買えないため、一律 7,000円で計算しています。</li>
+    <li>型番が書かれていない電源は、ワット数と 80PLUS のグレードが同じかそれ以上の ATX 電源のうち、一番安いものと比べています。</li>
   </ul>
 </div>
 <script>
@@ -141,6 +142,7 @@ function derive(sets){
 function pick(slot){
   const m=manual[slot.key];
   if(m&&m.price>0)return {price:m.price,how:'manual',name:m.name||slot.label,store:m.store||'',date:m.date||'',url:m.url||''};
+  if(slot.fixed!=null)return {price:slot.fixed,how:'fixed',name:slot.label,store:'',date:'',url:''};   /* the site's fixed price (BTO-only cases) */
   let best=null;
   for(const id of slot.ids){const p=prod[id];if(p&&p.now&&(!best||p.now.price<best.price))best={...p.now,how:'now',name:p.now.oname||p.name,id};}
   if(best)return best;
@@ -181,6 +183,7 @@ function renderSum(){
 /* ---------- detail ---------- */
 function srcCell(x){
   const td=el('td','src');if(!x){td.append(el('span','none','未調査'));return td;}
+  if(x.how==='fixed'){td.append(el('span',null,'一律の価格'));return td;}
   const lab=x.how==='manual'?'手入力':x.how==='old'?'古い価格':'';
   if(lab)td.append(el('span',x.how==='manual'?'man':'old',lab+' '));
   const s=[x.store,x.date].filter(Boolean).join(' · ');
@@ -222,7 +225,7 @@ function renderDetail(){
     const tr=el('tr');
     tr.append(el('td',null,pt.category),el('td','w',pt.written));
     const c=el('td');c.append(el('span','pn',x?x.name:s.label));
-    c.append(el('span','eq',s.kind==='equivalent'?'相当品:'+s.condition:x&&x.how==='manual'?'':'指定品'));
+    c.append(el('span','eq',s.kind==='equivalent'?'相当品:'+s.condition:s.kind==='fixed'?s.condition:x&&x.how==='manual'?'':'指定品'));
     tr.append(c);
     tr.append(el('td','n',x?yen(x.price):'—'),srcCell(x));
     const ce=el('td');const eb=el('button','edit',manual[s.key]?'手入力を直す':'手入力');eb.type='button';
