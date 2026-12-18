@@ -920,36 +920,6 @@
    ],
    "needsResearch": false
   },
-  "case-gamdias-aura-gc8": {
-   "key": "case-gamdias-aura-gc8",
-   "usedBy": [
-    "applied-katamen-453411-20261218"
-   ],
-   "category": "ケース",
-   "label": "GAMDIAS AURA GC8",
-   "kind": "exact",
-   "condition": "",
-   "ids": [
-    "case-gamdias-aura-gc8"
-   ],
-   "priced": [],
-   "needsResearch": true
-  },
-  "case-gamdias-mars-e2": {
-   "key": "case-gamdias-mars-e2",
-   "usedBy": [
-    "applied-katamen-453409-20261218"
-   ],
-   "category": "ケース",
-   "label": "GAMDIAS MARS E2",
-   "kind": "exact",
-   "condition": "",
-   "ids": [
-    "case-gamdias-mars-e2"
-   ],
-   "priced": [],
-   "needsResearch": true
-  },
   "fixed-case-bto-only": {
    "key": "fixed-case-bto-only",
    "usedBy": [
@@ -967,6 +937,21 @@
    "label": "BTO専用ケース(一律 7,000円)",
    "kind": "fixed",
    "condition": "BTO専用のケースは単体で買えないため、一律 7,000円で計算する(運営者の決め、2026-12-19)",
+   "ids": [],
+   "fixed": 7000,
+   "priced": [],
+   "needsResearch": false
+  },
+  "fixed-case-not-sold": {
+   "key": "fixed-case-not-sold",
+   "usedBy": [
+    "applied-katamen-453409-20261218",
+    "applied-katamen-453411-20261218"
+   ],
+   "category": "ケース",
+   "label": "3店で売っていないケース(一律 7,000円)",
+   "kind": "fixed",
+   "condition": "アーク・ドスパラ・パソコン工房で単体の取り扱いがないケース(GAMDIAS AURA GC8・MARS E2)は、BTO専用ケースと同じ一律 7,000円で計算する(運営者の決め、2026-12-19)",
    "ids": [],
    "fixed": 7000,
    "priced": [],
@@ -1054,7 +1039,7 @@
     {
      "category": "ケース",
      "written": "GAMDIAS MARS E2(397×210×425mm)",
-     "slot": "case-gamdias-mars-e2"
+     "slot": "fixed-case-not-sold"
     },
     {
      "category": "OS",
@@ -1242,7 +1227,7 @@
     {
      "category": "ケース",
      "written": "GAMDIAS AURA GC8(350×188×430mm)",
-     "slot": "case-gamdias-aura-gc8"
+     "slot": "fixed-case-not-sold"
     },
     {
      "category": "OS",

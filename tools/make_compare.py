@@ -100,8 +100,6 @@ EXACT = [
     ('マザーボード', r'B550\s*GAMING\s*PLUS', 'mb-msi-mpg-b550-gaming-plus', 'MSI MPG B550 GAMING PLUS'),
     ('電源', r'CGRVG-?750', 'psu-cougar-cgrvg-750', 'Cougar CGRVG-750(750W 80PLUS BRONZE)'),
     ('電源', r'GR\s*850|GDN-?850', 'psu-cougar-gr-850', 'COUGAR GR 850(CGR GDN-850、850W 80PLUS GOLD)'),
-    ('ケース', r'AURA\s*GC-?8', 'case-gamdias-aura-gc8', 'GAMDIAS AURA GC8'),
-    ('ケース', r'MARS\s*E2', 'case-gamdias-mars-e2', 'GAMDIAS MARS E2'),
     ('ケース', r'FLUX\s*M', 'case-antec-flux-m', 'Antec FLUX M'),
     ('ケース', r'Constellation\s*C2M', 'case-antec-constellation-c2m', 'Antec Constellation C2M'),
     ('CPUクーラー', r'Skeleton\s*360', 'cooler-antec-skeleton-360-argb', 'Antec Skeleton 360 ARGB'),
@@ -125,6 +123,8 @@ EQUIV = {
 FIXED = {
     'fixed-case-bto-only': ('ケース', 'BTO専用ケース(一律 7,000円)', 7000,
                             'BTO専用のケースは単体で買えないため、一律 7,000円で計算する(運営者の決め、2026-12-19)'),
+    'fixed-case-not-sold': ('ケース', '3店で売っていないケース(一律 7,000円)', 7000,
+                            'アーク・ドスパラ・パソコン工房で単体の取り扱いがないケース(GAMDIAS AURA GC8・MARS E2)は、BTO専用ケースと同じ一律 7,000円で計算する(運営者の決め、2026-12-19)'),
 }
 # 電源の 80PLUS のグレードの順(型番のない電源は「ワット数・グレードが同じかそれ以上」の製品の最安)
 PSU_GRADES = ['STANDARD', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'TITANIUM']
@@ -213,6 +213,8 @@ def classify(cat, text, prods):
     if cat == 'ケース':
         if re.search(r'GHL|66JD|G-GEAR', t):   # BTO専用のケース
             return 'fixed-case-bto-only', None
+        if re.search(r'AURA\s*GC-?8|MARS\s*E2', t):   # 3店で売っていないケース
+            return 'fixed-case-not-sold', None
         return None, 'ケースが決められない(EXACT か overrides に足す)'
     return None, '種類が分からない'
 
