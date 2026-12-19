@@ -1304,6 +1304,11 @@
     {
      "label": "CPUクーラーを CPS RT400-BK に変更",
      "price": 3300
+    },
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
     }
    ]
   },
@@ -1427,7 +1432,13 @@
      "slot": "os-windows-11-home"
     }
    ],
-   "options": []
+   "options": [
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
+    }
+   ]
   },
   {
    "id": "tsukumo-0409093060012-20261218",
@@ -1488,7 +1499,13 @@
      "slot": "os-windows-11-home"
     }
    ],
-   "options": []
+   "options": [
+    {
+     "label": "送料",
+     "price": 2200,
+     "kind": "shipping"
+    }
+   ]
   },
   {
    "id": "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
@@ -1610,7 +1627,13 @@
      "slot": "os-windows-11-home"
     }
    ],
-   "options": []
+   "options": [
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
+    }
+   ]
   },
   {
    "id": "frontier-frghlb860k-ws1217-20261219",
@@ -1671,7 +1694,13 @@
      "slot": "os-windows-11-home"
     }
    ],
-   "options": []
+   "options": [
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
+    }
+   ]
   },
   {
    "id": "frontier-frghlb860k-ws1218-20261219",
@@ -1732,7 +1761,13 @@
      "slot": "os-windows-11-home"
     }
    ],
-   "options": []
+   "options": [
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
+    }
+   ]
   },
   {
    "id": "frontier-frghlmb650-ws1211-tcg-20261218",
@@ -1793,7 +1828,13 @@
      "slot": "os-windows-11-home"
     }
    ],
-   "options": []
+   "options": [
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
+    }
+   ]
   },
   {
    "id": "frontier-frghlab850-ws1220-20261219",
@@ -1858,6 +1899,11 @@
     {
      "label": "CPUクーラーを CPS RZ620Pro TC BK に変更",
      "price": 7700
+    },
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
     }
    ]
   },
@@ -1924,6 +1970,11 @@
     {
      "label": "CPUクーラーを CPS RZ620Pro TC BK に変更",
      "price": 7700
+    },
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
     }
    ]
   },
@@ -1990,6 +2041,11 @@
     {
      "label": "CPUクーラーを CPS RZ620Pro TC BK に変更",
      "price": 7700
+    },
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
     }
    ]
   },
@@ -2052,7 +2108,13 @@
      "slot": "os-windows-11-home"
     }
    ],
-   "options": []
+   "options": [
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
+    }
+   ]
   }
  ]
 }

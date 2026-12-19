@@ -137,6 +137,9 @@ FRONTIER_COOLER = [
     (r'9700X', 'CPS RT400-BK(空冷)', 0),
     (r'9800X3D|7800X3D', 'CPS RZ620Pro TC BK(空冷)', 7700),
 ]
+# BTO本体の送料(本土・1台、税込。2026-12-19 確認)。比べるBTOの価格に足す。0 は送料無料
+# FRONTIER 3,300円(商品ページ)、ツクモ G-GEAR 2,200円(ツクモの送料のご案内)、アプライド・アークは送料無料(商品ページの表示)
+SHIPPING = {'FRONTIER': 3300, 'ツクモ': 2200, 'アプライド': 0, 'アーク': 0}
 OS_SLOT = ('os-windows-11-home', 'Windows 11 Home', 'Windows 11 Home 日本語版。DSP版(パーツと同時購入)かパッケージ版の安い方')
 
 
@@ -320,6 +323,9 @@ def main():
                         options.append({'label': f'CPUクーラーを {rule[1].split("(")[0]} に変更', 'price': rule[2]})
                         cool['written'] = f'{rule[1].split("(")[0]}(オプション +{rule[2]:,}円。標準は「{cool["written"]}」)'
                     cool['slot'] = key
+        ship = SHIPPING.get(b.get('shop'))
+        if ship:
+            options.append({'label': '送料', 'price': ship, 'kind': 'shipping'})
         btos.append({k: b.get(k) for k in ('id', 'tier', 'name', 'shop', 'model', 'grade', 'price', 'priceDate', 'url', 'priceNote', 'saleNote')}
                     | {'parts': parts, 'options': options})
 
