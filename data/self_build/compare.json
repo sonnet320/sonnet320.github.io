@@ -154,7 +154,9 @@
    "ids": [
     "cooler-deepcool-ak400"
    ],
-   "priced": [],
+   "priced": [
+    "cooler-deepcool-ak400"
+   ],
    "needsResearch": false
   },
   "cooler-jonsbo-cr-1400-evo": {
@@ -332,7 +334,9 @@
    "ids": [
     "mb-msi-b650-gaming-plus-wifi"
    ],
-   "priced": [],
+   "priced": [
+    "mb-msi-b650-gaming-plus-wifi"
+   ],
    "needsResearch": false
   },
   "mb-msi-b860-gaming-plus-wifi": {
