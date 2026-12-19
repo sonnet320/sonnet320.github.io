@@ -114,6 +114,7 @@ EQUIV = {
                             ['mb-msi-b860-gaming-plus-wifi']),
     'eq-psu-600w-platinum': ('電源', '600W 80PLUS PLATINUM', '600W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応が望ましい)', []),
     'eq-psu-750w-platinum': ('電源', '750W 80PLUS PLATINUM', '750W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応が望ましい)', []),
+    'eq-psu-850w-platinum': ('電源', '850W 80PLUS PLATINUM', '850W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応が望ましい)', []),
     'eq-psu-1000w-platinum': ('電源', '1000W 80PLUS PLATINUM', '1000W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応)',
                               ['psu-msi-pro-a1000pl']),
     'eq-psu-750w-gold': ('電源', '750W 80PLUS GOLD', '750W 以上・80PLUS GOLD・ATX3.x・12V-2x6 対応の電源で一番安いもの', []),

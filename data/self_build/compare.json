@@ -31,6 +31,24 @@
    ],
    "needsResearch": false
   },
+  "cpu-core-ultra-7-270k-plus": {
+   "key": "cpu-core-ultra-7-270k-plus",
+   "usedBy": [
+    "frontier-frghlb860k-ws1217-20261219",
+    "frontier-frghlb860k-ws1218-20261219"
+   ],
+   "category": "CPU",
+   "label": "Core Ultra 7 270K Plus",
+   "kind": "exact",
+   "condition": "",
+   "ids": [
+    "cpu-core-ultra-7-270k-plus"
+   ],
+   "priced": [
+    "cpu-core-ultra-7-270k-plus"
+   ],
+   "needsResearch": false
+  },
   "cpu-ryzen-7-5700x": {
    "key": "cpu-ryzen-7-5700x",
    "usedBy": [
@@ -216,6 +234,8 @@
    "key": "cooler-pccooler-rz620pro-tc",
    "usedBy": [
     "frontier-frghlb860-ws1219-20261218",
+    "frontier-frghlb860k-ws1217-20261219",
+    "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlmb650-ws1216-tcg-20261218",
     "frontier-frghlab850-ws1217-20261218"
@@ -342,7 +362,9 @@
   "mb-msi-b860-gaming-plus-wifi": {
    "key": "mb-msi-b860-gaming-plus-wifi",
    "usedBy": [
-    "frontier-frghlb860-ws1219-20261218"
+    "frontier-frghlb860-ws1219-20261218",
+    "frontier-frghlb860k-ws1217-20261219",
+    "frontier-frghlb860k-ws1218-20261219"
    ],
    "category": "マザーボード",
    "label": "MSI B860 GAMING PLUS WIFI",
@@ -411,6 +433,8 @@
     "tsukumo-0409093060012-20261218",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
     "frontier-frghlb860-ws1219-20261218",
+    "frontier-frghlb860k-ws1217-20261219",
+    "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
     "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlmb650-ws1216-tcg-20261218",
@@ -484,6 +508,7 @@
    "key": "gpu-rtx-5070",
    "usedBy": [
     "frontier-frghlb860-ws1219-20261218",
+    "frontier-frghlb860k-ws1217-20261219",
     "frontier-frghlab850-ws1220-20261219"
    ],
    "category": "GPU",
@@ -685,6 +710,7 @@
   "gpu-rx-9070-xt": {
    "key": "gpu-rx-9070-xt",
    "usedBy": [
+    "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
     "frontier-frghlmb650-ws1216-tcg-20261218"
    ],
@@ -733,6 +759,8 @@
     "tsukumo-0409093060012-20261218",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
     "frontier-frghlb860-ws1219-20261218",
+    "frontier-frghlb860k-ws1217-20261219",
+    "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
     "frontier-frghlab850-ws1220-20261219"
    ],
@@ -889,6 +917,7 @@
    "usedBy": [
     "frontier-frghlab850-ws1219-20261218",
     "frontier-frghlb860-ws1219-20261218",
+    "frontier-frghlb860k-ws1217-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
     "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlmb650-ws1216-tcg-20261218",
@@ -900,6 +929,35 @@
    "condition": "750W 以上・80PLUS PLATINUM 以上の ATX 電源で一番安いもの",
    "ids": [
     "eq-psu-750w-platinum",
+    "eq-psu-850w-platinum",
+    "psu-antec-ne850-platinum-atx31",
+    "psu-cougar-pv-850",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
+    "psu-msi-pro-a1000pl",
+    "psu-msi-pro-a850pl",
+    "psu-segotep-pm850w-white"
+   ],
+   "priced": [
+    "psu-antec-ne850-platinum-atx31",
+    "psu-cougar-pv-850",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
+    "psu-msi-pro-a1000pl",
+    "psu-msi-pro-a850pl"
+   ],
+   "needsResearch": false
+  },
+  "eq-psu-850w-platinum": {
+   "key": "eq-psu-850w-platinum",
+   "usedBy": [
+    "frontier-frghlb860k-ws1218-20261219"
+   ],
+   "category": "電源",
+   "label": "850W 80PLUS PLATINUM",
+   "kind": "equivalent",
+   "condition": "850W 以上・80PLUS PLATINUM 以上の ATX 電源で一番安いもの",
+   "ids": [
     "eq-psu-850w-platinum",
     "psu-antec-ne850-platinum-atx31",
     "psu-cougar-pv-850",
@@ -996,6 +1054,8 @@
     "frontier-frghlab850-ws1219-20261218",
     "tsukumo-0409093060012-20261218",
     "frontier-frghlb860-ws1219-20261218",
+    "frontier-frghlb860k-ws1217-20261219",
+    "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
     "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlmb650-ws1216-tcg-20261218",
@@ -1037,6 +1097,8 @@
     "tsukumo-0409093060012-20261218",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
     "frontier-frghlb860-ws1219-20261218",
+    "frontier-frghlb860k-ws1217-20261219",
+    "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
     "frontier-frghlab850-ws1220-20261219",
     "frontier-frghlmb650-ws1216-tcg-20261218",
@@ -1536,6 +1598,128 @@
      "category": "電源",
      "written": "750W ATX 80PLUS PLATINUM(静音電源)",
      "slot": "eq-psu-750w-platinum"
+    },
+    {
+     "category": "ケース",
+     "written": "FRONTIER GHL シリーズ(230×500×465mm)",
+     "slot": "fixed-case-bto-only"
+    },
+    {
+     "category": "OS",
+     "written": "Windows 11 Home(どのBTOにも付属)",
+     "slot": "os-windows-11-home"
+    }
+   ],
+   "options": []
+  },
+  {
+   "id": "frontier-frghlb860k-ws1217-20261219",
+   "tier": "40",
+   "name": "Core Ultra 7 270K Plus＋RTX 5070 12GB",
+   "shop": "FRONTIER",
+   "model": "FRGHLB860K/WS1217",
+   "grade": "標準構成",
+   "price": 359800,
+   "priceDate": "2026-12-19",
+   "url": "https://www.frontier-direct.jp/direct/u/g124864-Dec3/",
+   "priceNote": "税込・2026-12-19 確認",
+   "saleNote": null,
+   "parts": [
+    {
+     "category": "CPU",
+     "written": "Core Ultra 7 270K Plus",
+     "slot": "cpu-core-ultra-7-270k-plus"
+    },
+    {
+     "category": "CPUクーラー",
+     "written": "CPS RZ620Pro TC BK(空冷)",
+     "slot": "cooler-pccooler-rz620pro-tc"
+    },
+    {
+     "category": "マザーボード",
+     "written": "MSI製 B860(ATX、Intel B860)",
+     "slot": "mb-msi-b860-gaming-plus-wifi"
+    },
+    {
+     "category": "メモリ",
+     "written": "DDR5 32GB(16GB×2)",
+     "slot": "mem-ddr5-32gb"
+    },
+    {
+     "category": "GPU",
+     "written": "MSI製 GeForce RTX 5070 12GB",
+     "slot": "gpu-rtx-5070"
+    },
+    {
+     "category": "SSD",
+     "written": "1TB M.2 NVMe SSD Gen4",
+     "slot": "ssd-gen4-1tb"
+    },
+    {
+     "category": "電源",
+     "written": "750W ATX 80PLUS PLATINUM(静音電源)",
+     "slot": "eq-psu-750w-platinum"
+    },
+    {
+     "category": "ケース",
+     "written": "FRONTIER GHL シリーズ(230×500×465mm)",
+     "slot": "fixed-case-bto-only"
+    },
+    {
+     "category": "OS",
+     "written": "Windows 11 Home(どのBTOにも付属)",
+     "slot": "os-windows-11-home"
+    }
+   ],
+   "options": []
+  },
+  {
+   "id": "frontier-frghlb860k-ws1218-20261219",
+   "tier": "40",
+   "name": "Core Ultra 7 270K Plus＋Radeon RX 9070 XT 16GB",
+   "shop": "FRONTIER",
+   "model": "FRGHLB860K/WS1218",
+   "grade": "標準構成",
+   "price": 379800,
+   "priceDate": "2026-12-19",
+   "url": "https://www.frontier-direct.jp/direct/u/g124865-Dec3/",
+   "priceNote": "税込・2026-12-19 確認",
+   "saleNote": null,
+   "parts": [
+    {
+     "category": "CPU",
+     "written": "Core Ultra 7 270K Plus",
+     "slot": "cpu-core-ultra-7-270k-plus"
+    },
+    {
+     "category": "CPUクーラー",
+     "written": "CPS RZ620Pro TC BK(空冷)",
+     "slot": "cooler-pccooler-rz620pro-tc"
+    },
+    {
+     "category": "マザーボード",
+     "written": "MSI製 B860(ATX、Intel B860)",
+     "slot": "mb-msi-b860-gaming-plus-wifi"
+    },
+    {
+     "category": "メモリ",
+     "written": "DDR5 32GB(16GB×2)",
+     "slot": "mem-ddr5-32gb"
+    },
+    {
+     "category": "GPU",
+     "written": "ASRock製 Radeon RX 9070 XT 16GB",
+     "slot": "gpu-rx-9070-xt"
+    },
+    {
+     "category": "SSD",
+     "written": "1TB M.2 NVMe SSD Gen4",
+     "slot": "ssd-gen4-1tb"
+    },
+    {
+     "category": "電源",
+     "written": "850W ATX 80PLUS PLATINUM(静音電源)",
+     "slot": "eq-psu-850w-platinum"
     },
     {
      "category": "ケース",
