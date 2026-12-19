@@ -38,6 +38,7 @@ jobs:
           fi
           python tools/make_prices.py --out data --strip-inputs "${files[@]}"
           python tools/make_price_map.py
+          python tools/make_compare.py || echo "自作比較のデータ:要確認の部品があります(make_compare.py の出力を見てください)"
           mkdir -p data/archive
           for f in "${files[@]}"; do git mv "$f" "data/archive/$(basename "$f")" 2>/dev/null || mv "$f" data/archive/; done
           echo "found=true" >> "$GITHUB_OUTPUT"

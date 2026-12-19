@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTOと自作の価格比較シート</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:light;
+  --bg:#F7F5EF;--stage:#F3F0E8;--panel:#FFFDF8;--line:#E2DCCF;--ink:#22251F;--muted:#5F6458;--soft:#ECE8DD;
+  --accent:#1F6B57;--hl:#E1EEE8;--hl-line:#B9D8CB;--warn:#8A6512;--warn-bg:#F6EBD0;--err-bg:#FBE8E3;--err-fg:#863C2A;
+  --cheap:#1F6B57;--dear:#B0412E;
+  --shadow:0 1px 2px rgba(34,37,31,.05),0 6px 18px rgba(18,63,51,.05);
+  --jp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--jp);font-size:14px;line-height:1.55;padding:20px 16px 28px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+button,input,select{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-size:24px;font-weight:900;line-height:1.3}
+h2{margin:0;font-size:16px;font-weight:700}
+.meta{font:500 12px var(--mono);color:var(--muted)}
+.note{margin:0;font-size:12px;color:var(--muted)}
+.err{margin:0;padding:10px 12px;border-radius:8px;background:var(--err-bg);color:var(--err-fg);font-size:13px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}.opts label{display:flex;align-items:center;gap:6px}
+.opts input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--soft);text-align:left;vertical-align:middle}
+th{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.sum tbody tr{cursor:pointer}.sum tbody tr:hover{background:var(--stage)}.sum tbody tr.on{background:var(--hl)}
+.sum .nm{font-weight:700}td.n .sub{display:block;font-size:10px;color:var(--muted);font-weight:500}.sum .sub{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.tier{font:700 11px var(--mono);color:var(--muted);background:var(--soft);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.diff{font:700 13px var(--mono);white-space:nowrap}.diff.cheap{color:var(--cheap)}.diff.dear{color:var(--dear)}.diff.tbd{color:var(--muted);font-weight:500}.diff small{display:block;font:500 10px var(--jp);color:var(--muted)}
+.bar{position:relative;height:10px;min-width:120px;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px))}
+.bar i{position:absolute;top:0;height:10px;border-radius:2px}
+.bar i.cheap{background:var(--cheap);right:50%}.bar i.dear{background:var(--dear);left:50%}.bar i.tbd{opacity:.35}
+.part{font-size:11px;color:var(--warn);background:var(--warn-bg);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 16px;margin-bottom:10px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 22px}
+.kpi{display:flex;flex-direction:column}.kpi span{font-size:11px;color:var(--muted)}.kpi b{font:700 20px var(--mono)}
+.detail td.w{color:var(--muted);font-size:12px;max-width:260px;overflow-wrap:anywhere}
+.detail .pn{font-weight:700;overflow-wrap:anywhere}.detail .eq{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.src{font-size:11px;color:var(--muted);white-space:nowrap}.src a{color:var(--accent)}
+.old{color:var(--warn)}.man{color:var(--accent);font-weight:700}
+.none{color:var(--muted)}
+.edit{border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--accent);font-size:12px;font-weight:700;padding:2px 10px;white-space:nowrap}
+.edit:hover{border-color:var(--accent)}
+.editor{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:10px;background:var(--stage);border-radius:8px;margin-top:6px}
+.editor label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted)}
+.editor input,.editor select{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--panel);color:var(--ink);font-size:13px;width:100%}
+.editor .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:700;padding:7px 14px}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--panel)}.btn:hover{border-color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.out{width:100%;min-height:110px;font:12px var(--mono);border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);color:var(--ink)}
+.foot{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
+.foot li{margin:2px 0}
+@media(max-width:700px){h1{font-size:21px}.bar{min-width:70px}.hide-s{display:none}}
+html.embedded .head>div:first-child{display:none}
+html.embedded .intro{display:none}
+html.embedded .head{justify-content:flex-end;padding-bottom:6px;border-bottom-width:1px}
+</style>
+<script>if(window.parent!==window)document.documentElement.classList.add('embedded');</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow">Price Sheet ／ BTO vs DIY</div><h1>BTOと自作の価格比較</h1></div>
+    <div class="meta" id="updated"></div>
+  </div>
+  <p class="note intro">おすすめBTOの部品をすべて取り出し、同じ部品(型番が書かれていない部品は条件が同じ製品)を通販で買って自作した場合の合計と比べます。部品の価格は通販店の在庫ありの最安値(税込・送料別)です。</p>
+  <div class="opts">
+    <label><input type="checkbox" id="opt-old" checked> いまの価格がない部品は、最後に在庫があったときの価格を使う</label>
+    <label><input type="checkbox" id="opt-os" checked> OS(Windows 11 Home)を含める</label>
+  </div>
+  <p class="err" id="err" role="alert" hidden></p>
+  <section class="card" aria-labelledby="t-sum">
+    <div class="dhead"><h2 id="t-sum">おすすめBTOごとの比較</h2><span class="note">行を押すと、下に部品ごとの内訳が出ます</span></div>
+    <div class="scroll"><table class="sum"><thead><tr><th>BTO</th><th class="n">BTOの価格</th><th class="n">自作の合計</th><th class="n">差(自作−BTO)</th><th class="hide-s" aria-hidden="true"></th></tr></thead><tbody id="sum"></tbody></table></div>
+    <p class="note" style="margin-top:8px">差がマイナス(緑)なら自作のほうが安く、プラス(赤)ならBTOのほうが安い計算です。「一部未調査」の行は、価格が分からない部品を除いた合計なので、差は確定ではありません(薄い色)。</p>
+  </section>
+  <section class="card detail" aria-labelledby="t-det" id="det-card" hidden>
+    <div class="dhead">
+      <div><h2 id="t-det"></h2><p class="note" id="det-sub"></p></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>部品</th><th>BTOの記載</th><th>自作で使う製品</th><th class="n">価格</th><th>出どころ</th><th></th></tr></thead><tbody id="det"></tbody></table></div>
+  </section>
+  <section class="card" aria-labelledby="t-man">
+    <div class="dhead"><h2 id="t-man">手入力の価格</h2><span class="note" id="man-count"></span></div>
+    <p class="note">内訳の「手入力」で入れた価格は、このブラウザにだけ保存され、同じ部品を使うすべてのBTOに反映されます。サイトの価格データに載せるときは、CSVで書き出して、チャットで Claude に渡してください(運営者用)。</p>
+    <div class="tools" style="margin-top:8px"><button type="button" class="btn" id="exp">手入力をCSVで書き出す</button><button type="button" class="btn" id="clr">手入力をすべて消す</button></div>
+    <textarea class="out" id="csv" readonly hidden aria-label="書き出したCSV"></textarea>
+  </section>
+  <ul class="foot">
+    <li>部品の価格は、パーツ価格のページと同じデータ(アーク・ドスパラ・パソコン工房と、運営者が確認して手入力した価格)です。製品ごとに、在庫の有無がはっきりした最新の日の最安値を使います(全体の最新日から21日以内)。</li>
+    <li>BTOが型番を書いていない部品(グラボのメーカー、電源、ケースなど)は、条件が同じ製品のうち一番安いものと比べています。GPUは同じチップのカードの最安、メモリ・SSDは同じ規格・容量の最安です。</li>
+    <li>自作の合計には、送料・組み立ての手間・保証の違いは入っていません。BTOの価格は販売ページの確認日の値で、送料が別の店があります。</li>
+    <li>BTO専用のケース(FRONTIER GHL・G-GEAR など)は単体で買えないため、一律 7,000円で計算しています。</li>
+    <li>FRONTIER の空冷の機種は、CPUに合わせたクーラーで比べています(5700X は RT400-BK に変更 +3,300円、9800X3D・7800X3D は RZ620Pro TC BK に変更 +7,700円。BTOの価格に足しています)。</li>
+    <li>型番が書かれていない電源は、ワット数と 80PLUS のグレードが同じかそれ以上の ATX 電源のうち、一番安いものと比べています。</li>
+  </ul>
+</div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');
+const sgn=n=>(n>0?'+':n<0?'−':'±')+'¥'+Math.abs(Math.round(n)).toLocaleString('ja-JP');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const STORE='compare-manual-v1', WINDOW=21*864e5;
+const STORES=['Amazon','アーク','ドスパラ','パソコン工房','その他'];
+let C=null,prod={},manual={},sel=null,editing=null;
+/* ---------- parent page (same origin only) ---------- */
+function send(type,p){if(window.parent!==window)window.parent.postMessage({channel:'compare-sheet',version:1,type,...(p||{})},location.origin);}
+let ht=0;function height(){clearTimeout(ht);ht=setTimeout(()=>send('height',{height:Math.ceil(document.querySelector('.wrap').getBoundingClientRect().bottom+scrollY+28)}),100);}
+addEventListener('message',e=>{const d=e.data;if(e.source===window.parent&&e.origin===location.origin&&d&&d.channel==='compare-sheet'&&d.version===1&&d.type==='request-height')height();});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(height).observe(document.querySelector('.wrap'));
+/* ---------- manual prices (this browser only) ---------- */
+function loadManual(){try{const v=JSON.parse(localStorage.getItem(STORE)||'{}');return v&&typeof v==='object'?v:{};}catch(e){return {};}}
+function saveManual(){try{localStorage.setItem(STORE,JSON.stringify(manual));}catch(e){$('err').hidden=false;$('err').textContent='このブラウザでは手入力を保存できません(ページを閉じると消えます)。';}}
+/* ---------- prices: same rule as the parts price page ---------- */
+function derive(sets){
+  const obs=[];prod={};
+  for(const d of sets){for(const p of d.products)prod[p.id]={...p,days:{}};obs.push(...d.observations);}
+  for(const o of obs){if(prod[o.id])(prod[o.id].days[o.date]=prod[o.id].days[o.date]||[]).push(o);}
+  const last=obs.reduce((m,o)=>o.date>m?o.date:m,''), tLast=new Date(last).getTime();
+  for(const id in prod){const p=prod[id], ds=Object.keys(p.days).sort().reverse();
+    p.now=null;p.old=null;
+    for(const d of ds){const os=p.days[d];if(!os.some(o=>o.status!=='未確認'))continue;if(tLast-new Date(d).getTime()>WINDOW)break;
+      const ok=os.filter(o=>o.status==='購入可'&&o.price);if(ok.length){const b=ok.reduce((a,o)=>o.price<a.price?o:a);p.now={price:b.price,date:d,store:b.store,url:b.url,note:b.note,oname:b.name};}break;}
+    for(const d of ds){const ok=p.days[d].filter(o=>o.status==='購入可'&&o.price);if(ok.length){const b=ok.reduce((a,o)=>o.price<a.price?o:a);p.old={price:b.price,date:d,store:b.store,url:b.url,note:b.note,oname:b.name};break;}}
+  }
+  return last;
+}
+/* the price a slot uses: manual > now (cheapest candidate) > last in-stock (when allowed) */
+function pick(slot){
+  const m=manual[slot.key];
+  if(m&&m.price>0)return {price:m.price,how:'manual',name:m.name||slot.label,store:m.store||'',date:m.date||'',url:m.url||''};
+  if(slot.fixed!=null)return {price:slot.fixed,how:'fixed',name:slot.label,store:'',date:'',url:''};   /* the site's fixed price (BTO-only cases) */
+  let best=null;
+  for(const id of slot.ids){const p=prod[id];if(p&&p.now&&(!best||p.now.price<best.price))best={...p.now,how:'now',name:p.now.oname||p.name,id};}
+  if(best)return best;
+  if($('opt-old').checked)for(const id of slot.ids){const p=prod[id];if(p&&p.old&&(!best||p.old.price<best.price))best={...p.old,how:'old',name:p.old.oname||p.name,id};}
+  return best;
+}
+/* the BTO price compared: the listed price plus the options the comparison assumes (e.g. a better CPU cooler on FRONTIER) */
+const optSum=b=>(b.options||[]).reduce((a,o)=>a+o.price,0);
+const btoPrice=b=>b.price?b.price+optSum(b):null;
+function total(b){
+  let sum=0,miss=[],old=0,man=0;
+  for(const pt of b.parts){if(pt.category==='OS'&&!$('opt-os').checked)continue;
+    const s=C.slots[pt.slot],x=s&&pick(s);
+    if(!x){miss.push(pt.category);continue;}
+    sum+=x.price;if(x.how==='old')old++;if(x.how==='manual')man++;}
+  return {sum,miss,old,man};
+}
+/* ---------- summary ---------- */
+function renderSum(){
+  const tb=$('sum');tb.replaceChildren();
+  const rows=C.btos.map(b=>({b,t:total(b)}));
+  const maxAbs=Math.max(1,...rows.filter(r=>r.b.price).map(r=>Math.abs(r.t.sum-btoPrice(r.b))));
+  for(const {b,t} of rows){
+    const tr=el('tr',b.id===sel?'on':'');tr.tabIndex=0;tr.setAttribute('aria-label',b.name+'の内訳を見る');
+    tr.onclick=()=>{sel=b.id;renderAll();document.getElementById('det-card').scrollIntoView({behavior:'smooth',block:'start'});};
+    tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tr.onclick();}};
+    const c1=el('td');const nm=el('span','nm',b.shop+' '+b.model);c1.append(nm);
+    c1.append(el('span','sub',b.name+(b.tier?'':'')));
+    const c2=el('td','n',b.price?yen(btoPrice(b)):'価格未登録');
+    if(b.price&&optSum(b)){c2.append(el('span','sub','標準 '+yen(b.price)+'+'+yen(optSum(b))));}
+    const c3=el('td','n',yen(t.sum));
+    if(t.miss.length){c3.append(document.createElement('br'),el('span','part','一部未調査'));}
+    const c4=el('td','n');const c5=el('td','hide-s');
+    if(b.price){const d=t.sum-btoPrice(b),cls=d<0?'cheap':'dear';
+      /* with parts still unpriced the difference is not final: shown pale, with a note */
+      const sp=el('span','diff '+(t.miss.length?'tbd':cls),sgn(d));if(t.miss.length)sp.append(el('small',null,'未調査の部品を除く'));c4.append(sp);
+      const bar=el('div','bar');const i=el('i',cls+(t.miss.length?' tbd':''));i.style.width=(Math.abs(d)/maxAbs*50).toFixed(1)+'%';bar.append(i);c5.append(bar);}
+    else c4.textContent='—';
+    tr.append(c1,c2,c3,c4,c5);tb.append(tr);
+  }
+}
+/* ---------- detail ---------- */
+function srcCell(x){
+  const td=el('td','src');if(!x){td.append(el('span','none','未調査'));return td;}
+  if(x.how==='fixed'){td.append(el('span',null,'一律の価格'));return td;}
+  const lab=x.how==='manual'?'手入力':x.how==='old'?'古い価格':'';
+  if(lab)td.append(el('span',x.how==='manual'?'man':'old',lab+' '));
+  const s=[x.store,x.date].filter(Boolean).join(' · ');
+  if(x.url&&/^https:\/\//.test(x.url)){const a=el('a',null,s||'商品ページ');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';td.append(a);}else td.append(document.createTextNode(s));
+  return td;
+}
+function editor(slot,tr){
+  const row=el('tr');const td=el('td');td.colSpan=6;row.append(td);
+  const m=manual[slot.key]||{};
+  const box=el('div','editor');
+  const f=(label,input)=>{const l=el('label',null,label);l.append(input);box.append(l);return input;};
+  const ip=document.createElement('input');ip.type='number';ip.min='1';ip.step='1';ip.inputMode='numeric';ip.value=m.price||'';
+  const is=document.createElement('select');for(const s of STORES)is.append(new Option(s,s));is.value=m.store||'Amazon';
+  const iname=document.createElement('input');iname.type='text';iname.value=m.name||'';iname.placeholder=slot.kind==='exact'?slot.label:'買う製品の名前';
+  const iurl=document.createElement('input');iurl.type='url';iurl.value=m.url||'';iurl.placeholder='https://';
+  f('価格(税込・円)',ip);f('店',is);f('製品名',iname);f('商品ページ(任意)',iurl);
+  const acts=el('div','acts');
+  const ok=el('button','btn pri','保存');ok.type='button';
+  ok.onclick=()=>{const v=Math.round(+ip.value);if(!(v>0)){ip.focus();return;}
+    manual[slot.key]={price:v,store:is.value,name:iname.value.trim(),url:/^https:\/\//.test(iurl.value.trim())?iurl.value.trim():'',date:new Date().toLocaleDateString('sv-SE')};
+    saveManual();editing=null;renderAll();};
+  const del=el('button','btn','手入力を消す');del.type='button';del.onclick=()=>{delete manual[slot.key];saveManual();editing=null;renderAll();};
+  const cancel=el('button','btn','閉じる');cancel.type='button';cancel.onclick=()=>{editing=null;renderAll();};
+  acts.append(ok);if(manual[slot.key])acts.append(del);acts.append(cancel);box.append(acts);
+  td.append(box);tr.after(row);setTimeout(()=>ip.focus(),0);
+}
+function renderDetail(){
+  const card=$('det-card'),b=C.btos.find(x=>x.id===sel);card.hidden=!b;if(!b)return;
+  $('t-det').textContent=b.shop+' '+b.model;
+  $('det-sub').textContent=b.name+(b.priceNote?' / '+b.priceNote:'')+((b.options||[]).length?' / 比べる構成:'+b.options.map(o=>o.label+'(+'+yen(o.price)+')').join('、'):'');
+  const t=total(b),k=$('kpis');k.replaceChildren();
+  const kp=(l,v,c)=>{const d=el('div','kpi');d.append(el('span',null,l),el('b',c||null,v));k.append(d);};
+  kp(optSum(b)?'BTOの価格(オプション込み)':'BTOの価格',b.price?yen(btoPrice(b)):'未登録');kp('自作の合計',yen(t.sum)+(t.miss.length?'+α':''));
+  if(b.price){const d=t.sum-btoPrice(b);kp((d<0?'自作が安い':'BTOが安い')+(t.miss.length?'(未調査を除く)':''),yen(Math.abs(d)),'diff '+(t.miss.length?'tbd':d<0?'cheap':'dear'));}
+  const tb=$('det');tb.replaceChildren();
+  for(const pt of b.parts){
+    if(pt.category==='OS'&&!$('opt-os').checked)continue;
+    const s=C.slots[pt.slot],x=s&&pick(s);
+    const tr=el('tr');
+    tr.append(el('td',null,pt.category),el('td','w',pt.written));
+    const c=el('td');c.append(el('span','pn',x?x.name:s.label));
+    c.append(el('span','eq',s.kind==='equivalent'?'相当品:'+s.condition:s.kind==='fixed'?s.condition:x&&x.how==='manual'?'':'指定品'));
+    tr.append(c);
+    tr.append(el('td','n',x?yen(x.price):'—'),srcCell(x));
+    const ce=el('td');const eb=el('button','edit',manual[s.key]?'手入力を直す':'手入力');eb.type='button';
+    eb.onclick=()=>{editing=editing===s.key?null:s.key;renderAll();};ce.append(eb);tr.append(ce);
+    tb.append(tr);
+    if(editing===s.key)editor(s,tr);
+  }
+  if(t.miss.length){const tr=el('tr');const td=el('td','note');td.colSpan=6;td.textContent='価格が分からない部品:'+t.miss.join('・')+'(合計に入っていません)';tr.append(td);tb.append(tr);}
+}
+function renderManual(){const n=Object.keys(manual).length;$('man-count').textContent=n?n+'件':'なし';$('exp').disabled=!n;$('clr').disabled=!n;}
+function renderAll(){renderSum();renderDetail();renderManual();height();}
+/* ---------- CSV in the site's standard columns (data/incoming/) ---------- */
+function exportCsv(){
+  const head=['日付','カテゴリ','製品ID','製品名','型番','区分','容量','店舗','購入可能価格(税込)','在庫状況','購入可否','商品URL','備考'];
+  const q=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+  const lines=[head.join(',')];
+  for(const [key,m] of Object.entries(manual)){const s=C.slots[key];if(!s||!(m.price>0))continue;
+    /* an exact part keeps its product id; an equivalent part is written under its slot id (eq-…); CPU・GPU・memory・SSD equivalents name the product bought */
+    const id=s.kind==='exact'?s.ids[0]:key.startsWith('eq-')?key:(m.name?s.category.toLowerCase().replace('メモリ','mem')+'-'+m.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):key);
+    const store=m.store==='その他'?'その他':m.store;
+    lines.push([m.date,s.category,id,m.name||s.label,'',s.rule?s.rule.group:'',s.rule?s.rule.capacity:'',store,m.price,'在庫あり','購入可',m.url||'','運営者が'+store+'で確認し手入力'].map(q).join(','));}
+  const ta=$('csv');ta.value=lines.join('\n');ta.hidden=false;ta.focus();ta.select();height();
+}
+/* ---------- start ---------- */
+$('opt-old').onchange=$('opt-os').onchange=renderAll;
+$('exp').onclick=exportCsv;
+$('clr').onclick=()=>{if(confirm('このブラウザに保存した手入力の価格をすべて消しますか?')){manual={};saveManual();renderAll();}};
+manual=loadManual();
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([get('../data/self_build/compare.json'),get('../data/prices.json'),get('../data/self_build/prices.json')]).then(([c,p,s])=>{
+  if(!c||!p){$('err').hidden=false;$('err').textContent='データを読み込めませんでした。時間をおいて開き直してください。';return;}
+  C=c;const last=derive([p,s].filter(Boolean));
+  $('updated').textContent='部品の価格 '+last+' 更新 / BTO '+(c.btos.map(b=>b.priceDate).filter(Boolean).sort().pop()||'')+' 確認';
+  sel=c.btos[0]&&c.btos[0].id;renderAll();
+});
+})();
+</script>
+</body>
+</html>
