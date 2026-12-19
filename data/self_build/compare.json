@@ -26,7 +26,9 @@
    "ids": [
     "cpu-core-ultra-5-250kf-plus"
    ],
-   "priced": [],
+   "priced": [
+    "cpu-core-ultra-5-250kf-plus"
+   ],
    "needsResearch": false
   },
   "cpu-ryzen-7-5700x": {
@@ -61,7 +63,9 @@
    "ids": [
     "cpu-ryzen-7-7800x3d"
    ],
-   "priced": [],
+   "priced": [
+    "cpu-ryzen-7-7800x3d"
+   ],
    "needsResearch": false
   },
   "cpu-ryzen-7-9700x": {
@@ -133,7 +137,9 @@
    "ids": [
     "cooler-cooler-master-hyper-212-3dhp"
    ],
-   "priced": [],
+   "priced": [
+    "cooler-cooler-master-hyper-212-3dhp"
+   ],
    "needsResearch": false
   },
   "cooler-deepcool-ak400": {
@@ -326,9 +332,7 @@
    "ids": [
     "mb-msi-b650-gaming-plus-wifi"
    ],
-   "priced": [
-    "mb-msi-b650-gaming-plus-wifi"
-   ],
+   "priced": [],
    "needsResearch": false
   },
   "mb-msi-b860-gaming-plus-wifi": {
@@ -383,11 +387,16 @@
     "capacity": "32GB"
    },
    "ids": [
+    "mem-bmu43232ud-d22bg",
     "mem-cfd-w4u3200cs-16g",
-    "mem-corsair-cmk32gx4m2e3200c16"
+    "mem-corsair-cmk32gx4m2e3200c16",
+    "mem-w4u2666cs-16g"
    ],
    "priced": [
-    "mem-cfd-w4u3200cs-16g"
+    "mem-bmu43232ud-d22bg",
+    "mem-cfd-w4u3200cs-16g",
+    "mem-corsair-cmk32gx4m2e3200c16",
+    "mem-w4u2666cs-16g"
    ],
    "needsResearch": false
   },
@@ -414,13 +423,16 @@
     "capacity": "32GB"
    },
    "ids": [
+    "mem-ax5u5600c4616g-dtamrbk-dp",
     "mem-cfd-w5u5600cs-16g",
     "mem-corsair-cmk32gx5m2b5600c36",
     "mem-dospara-d5d4800-16g2a",
     "mem-kingston-kf556c40bbak2-32"
    ],
    "priced": [
-    "mem-cfd-w5u5600cs-16g"
+    "mem-ax5u5600c4616g-dtamrbk-dp",
+    "mem-cfd-w5u5600cs-16g",
+    "mem-dospara-d5d4800-16g2a"
    ],
    "needsResearch": false
   },
@@ -440,6 +452,7 @@
    },
    "ids": [
     "gpu-asus-dual-oc-rtx-5060-ti-16gb",
+    "gpu-asus-dual-rtx5060ti-o16g-white-16gb",
     "gpu-asus-prime-oc-rtx-5060-ti-16gb",
     "gpu-asus-tuf-gaming-oc-rtx-5060-ti-16gb",
     "gpu-galakuro-gaming-gg-rtx5060ti-e16gb-oc-df-rtx-5060-ti-16gb",
@@ -450,9 +463,17 @@
     "gpu-msi-ventus-2x-oc-plus-rtx-5060-ti-16gb",
     "gpu-palit-dual-rtx-5060-ti-16gb",
     "gpu-palit-infinity-3-oc-rtx-5060-ti-16gb",
-    "gpu-pny-overclocked-dual-fan-rtx-5060-ti-16gb"
+    "gpu-palit-rtx-5060-ti-infinity-3-16gb",
+    "gpu-pny-overclocked-dual-fan-rtx-5060-ti-16gb",
+    "gpu-pny-rtx-5060-ti-16gb-vcg5060t16tfxxpb1-o-16gb"
    ],
-   "priced": [],
+   "priced": [
+    "gpu-asus-dual-oc-rtx-5060-ti-16gb",
+    "gpu-asus-dual-rtx5060ti-o16g-white-16gb",
+    "gpu-palit-rtx-5060-ti-infinity-3-16gb",
+    "gpu-pny-overclocked-dual-fan-rtx-5060-ti-16gb",
+    "gpu-pny-rtx-5060-ti-16gb-vcg5060t16tfxxpb1-o-16gb"
+   ],
    "needsResearch": false
   },
   "gpu-rtx-5070": {
@@ -483,6 +504,8 @@
     "gpu-msi-ventus-2x-oc-rtx-5070",
     "gpu-nvidia-founders-edition-rtx-5070",
     "gpu-palit-infinity-3-oc-rtx-5070",
+    "gpu-palit-rtx-5070-infinity-3",
+    "gpu-palit-rtx-5070-white-oc",
     "gpu-pny-oc-slim-rtx-5070",
     "gpu-pny-vcg507012tfxpb1",
     "gpu-pny-vcg507012tfxpb1-o",
@@ -490,7 +513,10 @@
     "gpu-zotac-twin-edge-oc-rtx-5070"
    ],
    "priced": [
-    "gpu-msi-ventus-2x-oc-rtx-5070"
+    "gpu-msi-ventus-2x-oc-rtx-5070",
+    "gpu-palit-rtx-5070-infinity-3",
+    "gpu-palit-rtx-5070-white-oc",
+    "gpu-pny-vcg507012tfxxpb1-o"
    ],
    "needsResearch": false
   },
@@ -526,6 +552,7 @@
     "gpu-msi-ventus-3x-oc-rtx-5070-ti",
     "gpu-palit-gamerock-oc-rtx-5070-ti",
     "gpu-palit-gamingpro-oc-rtx-5070-ti",
+    "gpu-palit-rtx-5070-ti-gamingpro-s",
     "gpu-pny-overclocked-triple-fan-rtx-5070-ti",
     "gpu-pny-vcg5070t16dfsxpb1-o",
     "gpu-pny-vcg5070t16tfxxpb1-o",
@@ -535,7 +562,9 @@
    ],
    "priced": [
     "gpu-msi-ventus-3x-oc-rtx-5070-ti",
-    "gpu-pny-overclocked-triple-fan-rtx-5070-ti"
+    "gpu-palit-rtx-5070-ti-gamingpro-s",
+    "gpu-pny-overclocked-triple-fan-rtx-5070-ti",
+    "gpu-pny-vcg5070t16tfxxpb1-o"
    ],
    "needsResearch": false
   },
@@ -570,6 +599,7 @@
     "gpu-nvidia-founders-edition-rtx-5080",
     "gpu-palit-gamerock-oc-rtx-5080",
     "gpu-palit-gamingpro-oc-rtx-5080",
+    "gpu-palit-rtx-5080-infinity-3",
     "gpu-pny-overclocked-triple-fan-rtx-5080",
     "gpu-pny-vcg508016dfsxpb1-o",
     "gpu-pny-vcg508016tfxpb1",
@@ -579,7 +609,8 @@
    ],
    "priced": [
     "gpu-gigabyte-windforce-oc-sff-rtx-5080",
-    "gpu-msi-ventus-3x-oc-rtx-5080"
+    "gpu-msi-ventus-3x-oc-rtx-5080",
+    "gpu-palit-rtx-5080-infinity-3"
    ],
    "needsResearch": false
   },
@@ -601,8 +632,10 @@
    },
    "ids": [
     "gpu-asrock-challenger-oc-rx-9060-xt-16gb",
+    "gpu-asrock-rx-9060-xt-challenger-16gb",
     "gpu-asus-dual-rx-9060-xt-16gb",
     "gpu-asus-prime-oc-rx-9060-xt-16gb",
+    "gpu-crowxis-rx-9060-xt-16g-16gb",
     "gpu-gigabyte-gaming-oc-rx-9060-xt-16gb",
     "gpu-powercolor-hellhound-rx-9060-xt-16gb",
     "gpu-powercolor-reaper-rx-9060-xt-16gb",
@@ -611,7 +644,10 @@
     "gpu-sapphire-pure-rx-9060-xt-16gb"
    ],
    "priced": [
+    "gpu-asrock-rx-9060-xt-challenger-16gb",
     "gpu-asus-dual-rx-9060-xt-16gb",
+    "gpu-crowxis-rx-9060-xt-16g-16gb",
+    "gpu-gigabyte-gaming-oc-rx-9060-xt-16gb",
     "gpu-powercolor-reaper-rx-9060-xt-16gb"
    ],
    "needsResearch": false
@@ -633,10 +669,12 @@
     "capacity": ""
    },
    "ids": [
-    "gpu-asrock-challenger-rx-9070-gre"
+    "gpu-asrock-challenger-rx-9070-gre",
+    "gpu-crowxis-rx-9070-gre"
    ],
    "priced": [
-    "gpu-asrock-challenger-rx-9070-gre"
+    "gpu-asrock-challenger-rx-9070-gre",
+    "gpu-crowxis-rx-9070-gre"
    ],
    "needsResearch": false
   },
@@ -657,10 +695,12 @@
    },
    "ids": [
     "gpu-asrock-challenger-rx-9070-xt",
+    "gpu-asrock-rx-9070-xt-steel-legend",
     "gpu-asrock-steel-legend-rx-9070-xt",
     "gpu-asrock-taichi-oc-rx-9070-xt",
     "gpu-asus-prime-oc-rx-9070-xt",
     "gpu-asus-tuf-gaming-oc-rx-9070-xt",
+    "gpu-crowxis-rx-9070-xt",
     "gpu-gigabyte-aorus-elite-rx-9070-xt",
     "gpu-gigabyte-gaming-oc-rx-9070-xt",
     "gpu-powercolor-red-devil-rx-9070-xt",
@@ -671,6 +711,9 @@
    ],
    "priced": [
     "gpu-asrock-challenger-rx-9070-xt",
+    "gpu-asrock-rx-9070-xt-steel-legend",
+    "gpu-asus-tuf-gaming-oc-rx-9070-xt",
+    "gpu-crowxis-rx-9070-xt",
     "gpu-gigabyte-gaming-oc-rx-9070-xt"
    ],
    "needsResearch": false
@@ -699,16 +742,21 @@
     "capacity": "1TB"
    },
    "ids": [
+    "ssd-agi1t0g80ai808",
     "ssd-biwin-nv7200-1tb",
     "ssd-ct1000t500ssd8jp",
     "ssd-kioxia-exceria-plus-g3-1tb",
+    "ssd-m450-1tb",
     "ssd-mz-v9p1t0b-it",
     "ssd-snv3s-1000g",
     "ssd-wds100t2x0e",
     "ssd-wds100t4x0e"
    ],
    "priced": [
-    "ssd-kioxia-exceria-plus-g3-1tb"
+    "ssd-agi1t0g80ai808",
+    "ssd-kioxia-exceria-plus-g3-1tb",
+    "ssd-m450-1tb",
+    "ssd-mz-v9p1t0b-it"
    ],
    "needsResearch": false
   },
@@ -731,13 +779,17 @@
    "ids": [
     "ssd-acer-predator-gm7-2tb",
     "ssd-ct2000t500ssd8jp",
+    "ssd-m280cs2340-2tb-tb",
     "ssd-msi-spatium-m461-2tb",
     "ssd-mz-v9p2t0b-it",
+    "ssd-sleg-860-2000gcs-dp",
     "ssd-wds200t2x0e",
     "ssd-wds200t4x0e"
    ],
    "priced": [
-    "ssd-acer-predator-gm7-2tb"
+    "ssd-acer-predator-gm7-2tb",
+    "ssd-m280cs2340-2tb-tb",
+    "ssd-sleg-860-2000gcs-dp"
    ],
    "needsResearch": false
   },
