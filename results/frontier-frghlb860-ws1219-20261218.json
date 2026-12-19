@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "sheet-v74-cpucurve",
+  "mode": "2d",
+  "computedAt": "2026-12-18T07:32:57.999Z",
+  "simulatedSeconds": 8,
+  "settled": true,
+  "state": {
+    "title": "FRONTIER FRGHLB860/WS1219",
+    "price": "¥339,800",
+    "note": "税込339,800円(クリスマス本番セール 12/25 15:00まで)。Wi-Fi 6E・Bluetooth 5.3。",
+    "specs": [
+      {
+        "label": "CPU",
+        "name": "Core Ultra 5 250KF Plus",
+        "detail": ""
+      },
+      {
+        "label": "クーラー",
+        "name": "CPS RZ620Pro TC BK(空冷)",
+        "detail": "シート未登録のため一般的なデュアルタワーで計算"
+      },
+      {
+        "label": "GPU",
+        "name": "MSI製 GeForce RTX 5070 12GB",
+        "detail": "カード型番・寸法は不明。計算は汎用3ファン形状の仮定"
+      },
+      {
+        "label": "メモリ",
+        "name": "DDR5 32GB(16GB×2)",
+        "detail": ""
+      },
+      {
+        "label": "SSD",
+        "name": "1TB M.2 NVMe SSD Gen4",
+        "detail": "メーカー・型番不明"
+      },
+      {
+        "label": "マザーボード",
+        "name": "MSI製 B860(ATX、Intel B860)",
+        "detail": "Wi-Fi 6E・Bluetooth 5.3"
+      },
+      {
+        "label": "電源",
+        "name": "750W ATX 80PLUS PLATINUM(静音電源)",
+        "detail": "メーカー・型番不明"
+      },
+      {
+        "label": "ケース",
+        "name": "FRONTIER GHL シリーズ",
+        "detail": "約230×500×465mm(幅×高さ×奥行、突起部含む)。シートのケース「FRONTIER GHL シリーズ」で計算"
+      },
+      {
+        "label": "ケースファン",
+        "name": "GHLシリーズと同じ(前面3基・背面1基)と仮定",
+        "detail": "型番・性能は既存GHLモデルの仮定"
+      }
+    ],
+    "board": "atx",
+    "cooler": "air2",
+    "radSize": 360,
+    "radPos": "top",
+    "coolerTdp": 263,
+    "gpuSlots": 2.5,
+    "gpuLen": 292,
+    "gpuCooler": "flow",
+    "coolerBrand": "generic",
+    "coolerModel": "gen-dual",
+    "coolerCustom": {
+      "type": "air",
+      "pipes": 4,
+      "fans": 1,
+      "fs": 120,
+      "h": 148,
+      "rad": 360,
+      "thick": 27,
+      "tdp": 235
+    },
+    "gpuBrand": "generic",
+    "gpuModel": "c3",
+    "gpuCustom": {
+      "L": 300,
+      "H": 125,
+      "T": 50,
+      "fans": 3,
+      "type": "flow",
+      "power": null,
+      "vc": false,
+      "rpm": null
+    },
+    "gpuRpm": {},
+    "panels": {
+      "front": "mesh",
+      "top": "mesh",
+      "rear": "vent",
+      "bottom": "fanonly",
+      "side": "closed"
+    },
+    "psuArea": {
+      "shroud": "mesh",
+      "side": "closed",
+      "bottom": "mesh"
+    },
+    "caseType": "standard",
+    "openFrame": false,
+    "clearance": 25,
+    "vrmHs": "auto",
+    "vrmPh": null,
+    "vrmAmp": null,
+    "fanModel": "gen140",
+    "ver": 5,
+    "pricing": {
+      "other": 0,
+      "base": {
+        "price": 339800,
+        "parts": 354398,
+        "pv": "2026-11-29"
+      },
+      "show": true,
+      "track": {
+        "cats": {
+          "cpu": "daily",
+          "gpu": "daily",
+          "gpucard": "weekly",
+          "mem": "daily",
+          "ssd": "daily",
+          "mb": "weekly",
+          "cooler": "weekly",
+          "psu": "weekly",
+          "fan": "weekly"
+        },
+        "shops": 3
+      }
+    },
+    "card": {
+      "model": "none",
+      "off": 5,
+      "gap": null,
+      "L": 151,
+      "H": 121,
+      "T": 22,
+      "W": null
+    },
+    "radFan": {
+      "model": null,
+      "rpm": null,
+      "for": null
+    },
+    "caseDim": {
+      "preset": "ghl",
+      "d": 465,
+      "h": 485,
+      "w": 230
+    },
+    "room": 25,
+    "cpuLoad": 60,
+    "cpuMode": "game",
+    "cpuManualW": null,
+    "gpuLoad": 90,
+    "gpuFan": {
+      "mode": "auto",
+      "pct": 60
+    },
+    "fanRpm": 70,
+    "mirror": true,
+    "noiseT": 25,
+    "noiseSize": "120",
+    "view": {
+      "overlay": "temp",
+      "particles": true,
+      "arrows": true,
+      "cfm": true,
+      "count": 1000,
+      "speed": 0.5,
+      "conf": true,
+      "stage": "spec",
+      "dim": "2d",
+      "panel3d": "real",
+      "flow3d": "smoke"
+    },
+    "criteria": {
+      "cap": true,
+      "v": 3,
+      "cpu": {
+        "t": [
+          60,
+          70,
+          82
+        ],
+        "w": 1
+      },
+      "gpu": {
+        "t": [
+          60,
+          68,
+          78
+        ],
+        "w": 2
+      },
+      "vrm": {
+        "t": [
+          45,
+          60,
+          80
+        ],
+        "w": 1
+      },
+      "intake": {
+        "t": [
+          5.5,
+          7.5,
+          9.5
+        ],
+        "w": 2
+      },
+      "stag": {
+        "t": [
+          3,
+          6,
+          10
+        ],
+        "w": 1
+      },
+      "eff": {
+        "t": [
+          1.6,
+          1.3,
+          1
+        ],
+        "w": 0
+      },
+      "press": {
+        "t": [
+          [
+            0,
+            25
+          ],
+          [
+            -10,
+            50
+          ],
+          [
+            -30,
+            80
+          ]
+        ],
+        "w": 1
+      }
+    },
+    "fans": [
+      {
+        "id": "c0t92nk",
+        "x": 52.5,
+        "y": 117.5,
+        "a": 0,
+        "size": 140,
+        "rpm": 70,
+        "model": "ghl140"
+      },
+      {
+        "id": "l0kj5bm",
+        "x": 52.5,
+        "y": 262.5,
+        "a": 0,
+        "size": 140,
+        "rpm": 70,
+        "model": "ghl140"
+      },
+      {
+        "id": "5tcbfeo",
+        "x": 52.5,
+        "y": 407.5,
+        "a": 0,
+        "size": 140,
+        "rpm": 70,
+        "model": "ghl140"
+      },
+      {
+        "id": "uggiqkg",
+        "x": 482.5,
+        "y": 174,
+        "a": 0,
+        "size": 140,
+        "rpm": 70,
+        "model": "ghl140"
+      }
+    ],
+    "gpuT": 50,
+    "gpuH": 120,
+    "gpuFans": 3,
+    "cFans": 2,
+    "cFanSize": 120,
+    "cFanQ": 0,
+    "cFanP": 0,
+    "gpuFanD": null
+  },
+  "evaluation": {
+    "score": 77,
+    "grade": "良",
+    "cap": null,
+    "cpu": 65.2,
+    "cpuFan": 60,
+    "cpuFanRpm": 1090,
+    "gpu": 71.1,
+    "gpuFan": 62,
+    "gpuFanRpm": 2120,
+    "gpuFanRpmEst": true,
+    "gpuFanMode": "curve",
+    "noise": {
+      "total": 31.9,
+      "near": 37.9,
+      "example": "静かな部屋だと気づく",
+      "parts": [
+        {
+          "k": "case",
+          "db": 14.2,
+          "d": "4台"
+        },
+        {
+          "k": "cpu",
+          "db": 20.7,
+          "d": "2基・約1090rpm"
+        },
+        {
+          "k": "gpu",
+          "db": 31,
+          "d": "3基・約2,120rpm(目安)"
+        },
+        {
+          "k": "psu",
+          "db": 21.9,
+          "d": "負荷 約49%"
+        }
+      ],
+      "max": 43.7,
+      "maxNear": 49.7,
+      "maxExample": "会話の邪魔になり始める",
+      "maxParts": [
+        {
+          "k": "case",
+          "db": 22,
+          "d": "4台"
+        },
+        {
+          "k": "cpu",
+          "db": 31.6,
+          "d": "2基・約1800rpm"
+        },
+        {
+          "k": "gpu",
+          "db": 43.3,
+          "d": "3基・約3,400rpm(目安)"
+        },
+        {
+          "k": "psu",
+          "db": 25,
+          "d": "最大の目安"
+        }
+      ]
+    },
+    "vrm": 63,
+    "intake": 6.96,
+    "stag": 3.2,
+    "press": 45.4,
+    "rows": {
+      "cpu": "良",
+      "gpu": "並",
+      "vrm": "並",
+      "intake": "良",
+      "stag": "優",
+      "press": "良"
+    },
+    "air": {
+      "tIn": 4.66,
+      "cpuT": 6.96,
+      "gpuT": 1.52,
+      "vrmT": 5.12,
+      "vrmV": 0.453,
+      "exT": 6.36,
+      "pIn": 0.098,
+      "stag": 0.032,
+      "fanIn": 81.3,
+      "fanOut": 34.7,
+      "leakIn": 21.5,
+      "leakOut": 68.2
+    },
+    "coolQ": 32.6,
+    "gpuQ": 31.9
+  },
+  "conditions": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 103.03200000000001,
+    "gpuPower": 226.49999999999997
+  },
+  "image": "results/frontier-frghlb860-ws1219-20261218.jpg",
+  "calculation": {
+    "settle": 6,
+    "average": 2,
+    "gridMm": 5
+  },
+  "presetId": "frontier-frghlb860-ws1219-20261218",
+  "status": "assumed",
+  "note": "仮定による参考計算(2026-12-18):ケースはFRONTIER GHL シリーズ(230×500×465mm、販売ページの外寸)。ファンは既存のGHLモデルと同じ前面140mm吸気×3/背面排気×1と仮定(型番・回転数も仮定)。CPUクーラー PCCOOLER CPS RZ620Pro TC はシート未登録のため一般的なデュアルタワーで計算。GPUはMSI製(カード型番・寸法は不明)のため汎用3ファン形状。2Dのみで計算し、3Dでの確認は未実施。実機の温度を保証しません"
+}

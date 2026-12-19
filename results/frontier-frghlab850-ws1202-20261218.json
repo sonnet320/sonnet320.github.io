@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "sheet-v74-cpucurve",
+  "mode": "2d",
+  "computedAt": "2026-12-18T07:33:27.556Z",
+  "simulatedSeconds": 8,
+  "settled": true,
+  "state": {
+    "title": "FRONTIER FRGHLAB850/WS1202",
+    "price": "¥575,800",
+    "note": "税込575,800円(クリスマス本番セール 12/25 15:00まで)。Wi-Fi 7・Bluetooth 5.4・2.5GbE。ASRock マルチケーブルキット付き。",
+    "specs": [
+      {
+        "label": "CPU",
+        "name": "Ryzen 7 9800X3D",
+        "detail": "8コア／16スレッド"
+      },
+      {
+        "label": "クーラー",
+        "name": "CPS DA360 V2 ARGB BK(360mm簡易水冷)",
+        "detail": "シート未登録のため一般的な360mm簡易水冷で計算。ラジエーターは天面排気と仮定"
+      },
+      {
+        "label": "GPU",
+        "name": "MSI製 GeForce RTX 5080 16GB",
+        "detail": "カード型番・寸法は不明。計算は汎用3ファン形状の仮定"
+      },
+      {
+        "label": "メモリ",
+        "name": "DDR5 32GB(16GB×2)",
+        "detail": ""
+      },
+      {
+        "label": "SSD",
+        "name": "2TB M.2 NVMe SSD Gen4",
+        "detail": "メーカー・型番不明"
+      },
+      {
+        "label": "マザーボード",
+        "name": "ASRock製 B850(ATX、AMD B850)",
+        "detail": "GHLシリーズの新しいAMD機(AB850)。ボードの製品名は未確認。Wi-Fi 7・Bluetooth 5.4・2.5GbE"
+      },
+      {
+        "label": "電源",
+        "name": "1000W ATX 80PLUS PLATINUM(静音電源)",
+        "detail": "メーカー・型番不明"
+      },
+      {
+        "label": "ケース",
+        "name": "FRONTIER GHL シリーズ",
+        "detail": "約230×500×465mm(幅×高さ×奥行、突起部含む)。シートのケース「FRONTIER GHL シリーズ」で計算"
+      },
+      {
+        "label": "ケースファン",
+        "name": "GHLシリーズと同じ(前面3基・背面1基)と仮定",
+        "detail": "型番・性能は既存GHLモデルの仮定"
+      }
+    ],
+    "board": "atx",
+    "cooler": "aio",
+    "radSize": 360,
+    "radPos": "top",
+    "coolerTdp": 320,
+    "gpuSlots": 2.5,
+    "gpuLen": 304,
+    "gpuCooler": "flow",
+    "coolerBrand": "generic",
+    "coolerModel": "gen-aio360",
+    "coolerCustom": {
+      "type": "aio",
+      "pipes": 4,
+      "fans": 3,
+      "fs": 120,
+      "h": 155,
+      "rad": 360,
+      "thick": 27,
+      "tdp": null
+    },
+    "gpuBrand": "generic",
+    "gpuModel": "c3",
+    "gpuCustom": {
+      "L": 300,
+      "H": 125,
+      "T": 50,
+      "fans": 3,
+      "type": "flow",
+      "power": null,
+      "vc": false,
+      "rpm": null
+    },
+    "gpuRpm": {},
+    "panels": {
+      "front": "mesh",
+      "top": "mesh",
+      "rear": "vent",
+      "bottom": "fanonly",
+      "side": "closed"
+    },
+    "psuArea": {
+      "shroud": "mesh",
+      "side": "closed",
+      "bottom": "mesh"
+    },
+    "caseType": "standard",
+    "openFrame": false,
+    "clearance": 25,
+    "vrmHs": "auto",
+    "vrmPh": null,
+    "vrmAmp": null,
+    "fanModel": "gen140",
+    "ver": 5,
+    "pricing": {
+      "other": 0,
+      "base": {
+        "price": 575800,
+        "parts": 613270,
+        "pv": "2026-11-29"
+      },
+      "show": true,
+      "track": {
+        "cats": {
+          "cpu": "daily",
+          "gpu": "daily",
+          "gpucard": "weekly",
+          "mem": "daily",
+          "ssd": "daily",
+          "mb": "weekly",
+          "cooler": "weekly",
+          "psu": "weekly",
+          "fan": "weekly"
+        },
+        "shops": 3
+      }
+    },
+    "card": {
+      "model": "none",
+      "off": 5,
+      "gap": null,
+      "L": 151,
+      "H": 121,
+      "T": 22,
+      "W": null
+    },
+    "radFan": {
+      "model": null,
+      "rpm": null,
+      "for": "gen-aio360"
+    },
+    "caseDim": {
+      "preset": "ghl",
+      "d": 465,
+      "h": 485,
+      "w": 230
+    },
+    "room": 25,
+    "cpuLoad": 60,
+    "cpuMode": "game",
+    "cpuManualW": null,
+    "gpuLoad": 90,
+    "gpuFan": {
+      "mode": "auto",
+      "pct": 60
+    },
+    "fanRpm": 70,
+    "mirror": true,
+    "noiseT": 25,
+    "noiseSize": "120",
+    "view": {
+      "overlay": "temp",
+      "particles": true,
+      "arrows": true,
+      "cfm": true,
+      "count": 1000,
+      "speed": 0.5,
+      "conf": true,
+      "stage": "spec",
+      "dim": "2d",
+      "panel3d": "real",
+      "flow3d": "smoke"
+    },
+    "criteria": {
+      "cap": true,
+      "v": 3,
+      "cpu": {
+        "t": [
+          60,
+          70,
+          82
+        ],
+        "w": 1
+      },
+      "gpu": {
+        "t": [
+          60,
+          68,
+          78
+        ],
+        "w": 2
+      },
+      "vrm": {
+        "t": [
+          45,
+          60,
+          80
+        ],
+        "w": 1
+      },
+      "intake": {
+        "t": [
+          5.5,
+          7.5,
+          9.5
+        ],
+        "w": 2
+      },
+      "stag": {
+        "t": [
+          3,
+          6,
+          10
+        ],
+        "w": 1
+      },
+      "eff": {
+        "t": [
+          1.6,
+          1.3,
+          1
+        ],
+        "w": 0
+      },
+      "press": {
+        "t": [
+          [
+            0,
+            25
+          ],
+          [
+            -10,
+            50
+          ],
+          [
+            -30,
+            80
+          ]
+        ],
+        "w": 1
+      }
+    },
+    "fans": [
+      {
+        "id": "l0kj5bm",
+        "x": 52.5,
+        "y": 262.5,
+        "a": 0,
+        "size": 140,
+        "rpm": 70,
+        "model": "ghl140"
+      },
+      {
+        "id": "5tcbfeo",
+        "x": 52.5,
+        "y": 407.5,
+        "a": 0,
+        "size": 140,
+        "rpm": 70,
+        "model": "ghl140"
+      },
+      {
+        "id": "uggiqkg",
+        "x": 482.5,
+        "y": 174,
+        "a": 0,
+        "size": 140,
+        "rpm": 70,
+        "model": "ghl140"
+      },
+      {
+        "id": "wslrc88",
+        "x": 132.5,
+        "y": 81.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "gen120",
+        "auto": "rad"
+      },
+      {
+        "id": "6bw5o6v",
+        "x": 257.5,
+        "y": 81.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "gen120",
+        "auto": "rad"
+      },
+      {
+        "id": "3fwi1k1",
+        "x": 382.5,
+        "y": 81.5,
+        "a": 270,
+        "size": 120,
+        "rpm": 70,
+        "model": "gen120",
+        "auto": "rad"
+      }
+    ],
+    "gpuT": 50,
+    "gpuH": 123.5,
+    "gpuFans": 3,
+    "cFans": 3,
+    "cFanSize": 120,
+    "cFanQ": 0,
+    "cFanP": 0,
+    "gpuFanD": null,
+    "radThick": 27
+  },
+  "evaluation": {
+    "score": 70,
+    "grade": "並",
+    "cap": null,
+    "cpu": 70.2,
+    "cpuFan": 70,
+    "cpuFanRpm": 1060,
+    "gpu": 71.6,
+    "gpuFan": 63,
+    "gpuFanRpm": 2150,
+    "gpuFanRpmEst": true,
+    "gpuFanMode": "curve",
+    "noise": {
+      "total": 33.2,
+      "near": 39.2,
+      "example": "静かな部屋だと気づく",
+      "parts": [
+        {
+          "k": "case",
+          "db": 22.2,
+          "d": "6台"
+        },
+        {
+          "k": "pump",
+          "db": 20,
+          "d": "一般的な値"
+        },
+        {
+          "k": "gpu",
+          "db": 32.3,
+          "d": "3基・約2,150rpm(目安)"
+        },
+        {
+          "k": "psu",
+          "db": 21,
+          "d": "負荷 約45%"
+        }
+      ],
+      "max": 44.5,
+      "maxNear": 50.5,
+      "maxExample": "会話の邪魔になり始める",
+      "maxParts": [
+        {
+          "k": "case",
+          "db": 29.9,
+          "d": "6台"
+        },
+        {
+          "k": "pump",
+          "db": 20,
+          "d": "一般的な値"
+        },
+        {
+          "k": "gpu",
+          "db": 44.3,
+          "d": "3基・約3,400rpm(目安)"
+        },
+        {
+          "k": "psu",
+          "db": 25,
+          "d": "最大の目安"
+        }
+      ]
+    },
+    "vrm": 66.3,
+    "intake": 6.78,
+    "stag": 7.9,
+    "press": -30,
+    "rows": {
+      "cpu": "良",
+      "gpu": "並",
+      "vrm": "並",
+      "intake": "良",
+      "stag": "並",
+      "press": "並"
+    },
+    "air": {
+      "tIn": 6.39,
+      "cpuT": 6.78,
+      "gpuT": 1.69,
+      "vrmT": 13.96,
+      "vrmV": 0.331,
+      "exT": 8.91,
+      "pIn": 0.08,
+      "stag": 0.079,
+      "fanIn": 54.7,
+      "fanOut": 82.4,
+      "leakIn": 37.2,
+      "leakOut": 9.6
+    },
+    "coolQ": null,
+    "gpuQ": 44.3
+  },
+  "conditions": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 82.6,
+    "gpuPower": 326.15999999999997
+  },
+  "image": "results/frontier-frghlab850-ws1202-20261218.jpg",
+  "calculation": {
+    "settle": 6,
+    "average": 2,
+    "gridMm": 5
+  },
+  "presetId": "frontier-frghlab850-ws1202-20261218",
+  "status": "assumed",
+  "note": "仮定による参考計算(2026-12-18):ケースはFRONTIER GHL シリーズ(230×500×465mm、販売ページの外寸)。ファンは既存のGHLモデルと同じ前面140mm吸気×3/背面排気×1と仮定(型番・回転数も仮定)。CPS DA360 V2 ARGB(シート未登録のため一般的な360mm簡易水冷)を天面排気と仮定。ラジエーターと重なる前面上のファン1基はシートの判定で外れている(WS1004/NTK と同じ配置)。GPUはMSI製(カード型番・寸法は不明)のため汎用3ファン形状。マザーボードはASRock製B850(製品名未確認)で、VRMはチップセットの標準の大きさ。2Dのみで計算し、3Dでの確認は未実施。実機の温度を保証しません"
+}
