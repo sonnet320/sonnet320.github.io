@@ -808,10 +808,12 @@
    "condition": "1000W 以上・80PLUS PLATINUM 以上の ATX 電源で一番安いもの",
    "ids": [
     "eq-psu-1000w-platinum",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
     "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl"
    ],
    "priced": [
+    "psu-kuroutoshikou-krpw-pa1200w-92",
     "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl"
    ],
@@ -830,14 +832,17 @@
     "eq-psu-600w-platinum",
     "eq-psu-850w-platinum",
     "psu-antec-ne850-platinum-atx31",
+    "psu-cougar-pv-850",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
     "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl",
-    "psu-msi-pro-a850pl"
+    "psu-msi-pro-a850pl",
+    "psu-segotep-pm850w-white"
    ],
    "priced": [
-    "eq-psu-600w-platinum",
-    "eq-psu-850w-platinum",
     "psu-antec-ne850-platinum-atx31",
+    "psu-cougar-pv-850",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
     "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl",
     "psu-msi-pro-a850pl"
@@ -860,15 +865,19 @@
     "psu-asrock-challenger-cl-750g",
     "psu-asus-prime-750w-gold",
     "psu-cougar-gr-850",
+    "psu-cougar-pv-850",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
     "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl",
-    "psu-msi-pro-a850pl"
+    "psu-msi-pro-a850pl",
+    "psu-segotep-pm850w-white"
    ],
    "priced": [
-    "eq-psu-850w-platinum",
     "psu-antec-ne850-platinum-atx31",
     "psu-asrock-challenger-cl-750g",
     "psu-cougar-gr-850",
+    "psu-cougar-pv-850",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
     "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl",
     "psu-msi-pro-a850pl"
@@ -893,13 +902,17 @@
     "eq-psu-750w-platinum",
     "eq-psu-850w-platinum",
     "psu-antec-ne850-platinum-atx31",
+    "psu-cougar-pv-850",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
     "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl",
-    "psu-msi-pro-a850pl"
+    "psu-msi-pro-a850pl",
+    "psu-segotep-pm850w-white"
    ],
    "priced": [
-    "eq-psu-850w-platinum",
     "psu-antec-ne850-platinum-atx31",
+    "psu-cougar-pv-850",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
     "psu-kuroutoshikou-krpw-pk1000w-92",
     "psu-msi-pro-a1000pl",
     "psu-msi-pro-a850pl"
