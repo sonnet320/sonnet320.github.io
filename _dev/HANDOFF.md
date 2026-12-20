@@ -356,3 +356,4 @@ config.json に載せているBTOのケースは、すべてシートの「ケ�
 - 2026-12-19:自作比較のBTOの価格に本体の送料を足す(`tools/make_compare.py` の SHIPPING。FRONTIER 3,300円、ツクモ G-GEAR 2,200円、アプライド・アークは送料無料)。比較ページの説明も送料込みに変更。自作側の部品の送料は入れていない
 - 2026-12-20:おすすめBTOに ツクモ G-GEAR GE7A-L261BH/CP8(9800X3D+RX 9070 XT、AK400)と CP7(9800X3D+RTX 5070、Hyper 212 3DHP)を追加。どちらも 389,980円・送料無料(作者の提供情報、ツクモのページは開いていない。商品URLは未記入)。make_compare は config の `shipping` があれば店ごとの送料より優先する
 - 2026-12-20:FRONTIER 10台の商品ページでマザーボードを確認。AMD 機(ASRock B850 Rock WiFi7・MSI B650 GAMING PLUS WIFI・MSI MPG B550 GAMING PLUS)は仕様が一致。Intel 機(WS1219 Intel・WS1217 Intel・WS1218)は MSI PRO B860-S01 WIFI(市販なし)だったので、構成データの表記を直し、自作比較は M.2・PCIe・LAN の構成が同じ B860 GAMING PLUS WIFI のまま比べる(同じ構成の PRO B860-P WIFI は3店とも在庫なし、`prices_self_build_20261220a.csv`)。メモリの速度は FRONTIER のどのページにも記載なし
+- 2026-12-20:G-GEAR CP7 の商品URLを https://shop.tsukumo.co.jp/goods/0409093110014/ 、CP8 を https://shop.tsukumo.co.jp/goods/0409093140011/ として config と構成データに記入(作者の提供情報。ツクモのページは開いていない)
