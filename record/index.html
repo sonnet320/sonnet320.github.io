@@ -14,6 +14,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 #sheet,#site{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;background:var(--bg)}
 #sheet{transition:transform .8s cubic-bezier(.4,0,.2,1)}
 #site{opacity:0;transition:opacity .35s;z-index:1;width:1372px;height:772px;transform:scale(1.4)}   /* サイトは文字が小さいので1.4倍で映す */
+#webblank{position:absolute;top:0;height:1080px;background:var(--bg);z-index:1;display:none}   /* Webをあとで重ねるときの空き */
 #screen.split #site{z-index:1;transition:none}   /* シートのはみ出した部分はWebの下に隠れる */
 .layer{z-index:2}
 #flash,#busy{z-index:3}
@@ -53,6 +54,7 @@ body.rec{cursor:none}
 <div id="screen">
   <iframe id="site" title="サイトのおすすめBTO" tabindex="-1"></iframe>
   <iframe id="sheet" title="PC構成シート" tabindex="-1"></iframe>
+  <div id="webblank"></div>
   <div class="layer" id="rings"></div>
   <div class="layer" id="notes"></div>
   <div class="layer" id="media"></div>
@@ -84,10 +86,11 @@ body.rec{cursor:none}
   </div>
   <div id="lay-split">
     <div class="row"><label>シートの位置 <select id="side"><option value="right">右</option><option value="left">左</option></select></label>
-      <label>Webに出すもの <select id="webview"><option value="card">選んだ機種のカードだけ</option><option value="list">おすすめ一覧</option><option value="both">一覧と結果(2Dの温度)</option></select></label></div>
+      <label>Webに出すもの <select id="webview"><option value="none">なし(Webはあとで重ねる)</option><option value="card">選んだ機種のカードだけ</option><option value="list">おすすめ一覧</option><option value="both">一覧と結果(2Dの温度)</option></select></label></div>
     <label class="muted">シートの幅 <span id="ratiov"></span></label><input type="range" id="ratio" min="35" max="70" step="1" value="55">
     <label class="muted">Webの文字の大きさ <span id="webzv"></span></label><input type="range" id="webz" min="60" max="240" step="5" value="170">
-    <p class="muted">Webは、シートで見ている機種のカードを自動で選んで映します。注釈はWeb側の下に出ます。</p>
+    <div class="row"><label><input type="checkbox" id="notesrec" checked> 注釈を録画に入れる</label></div>
+    <p class="muted">Webは、シートで見ている機種のカードを自動で選んで映します。注釈はWeb側の下に出ます。「なし」にするとWeb側は空けて録るので、自分で録ったWebの画面を編集で上に重ねてください。注釈を録画に入れないときは、ずんだもん音声ツールのタイムラインの上のトラックに、同じ時刻・同じ位置で注釈の画像が並びます。</p>
   </div>
 
   <h2>3. 録画する</h2>
@@ -98,11 +101,11 @@ body.rec{cursor:none}
     <label><input type="radio" name="how" value="browser"> このブラウザで録る</label>
   </div>
   <div id="how-obs">
-    <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Escで止まります。</p>
+    <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Esc(またはQ)で途中で止まります。</p>
     <div class="row"><label><input type="checkbox" id="sound" checked> 音声も流す(OBSでデスクトップ音声を録る場合)</label></div>
   </div>
   <div id="how-browser" hidden>
-    <p class="muted">ブラウザを全画面(F11)にしてから「録画の準備」を押し、出てきた画面で「このタブ」を選んで共有します。次に「収録開始」を押すと保存先を聞かれるので、ずんだもん音声ツールの「出力」フォルダを選んでください(ファイル名はそのままにすると、タイムラインを作るときに自動で正しい位置に並びます)。Escで止まります。</p>
+    <p class="muted">ブラウザを全画面(F11)にしてから「録画の準備」を押し、出てきた画面で「このタブ」を選んで共有します。次に「収録開始」を押すと保存先を聞かれるので、ずんだもん音声ツールの「出力」フォルダを選んでください(ファイル名はそのままにすると、タイムラインを作るときに自動で正しい位置に並びます)。Esc(またはQ)で途中で止めると、そこまでが保存されます。</p>
     <div class="row">
       <button id="cap">録画の準備</button>
       <label>画質 <select id="q"><option value="4k">4K(3840×2160)</option><option value="hd">フルHD(1920×1080)</option></select></label>
@@ -273,7 +276,7 @@ function render(t){
 }
 
 /* ---------- 左右に分ける ---------- */
-let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card'};
+let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card',notes:true};
 try{Object.assign(LAY,JSON.parse(localStorage.getItem(LAYKEY)||'{}'));}catch(e){}
 const sheetRect=()=>{const w=Math.round(W*LAY.ratio/100);return LAY.side==='right'?{x:W-w,y:0,w,h:H}:{x:0,y:0,w,h:H};};
 const webRect=()=>{const sr=sheetRect();return LAY.side==='right'?{x:0,y:0,w:W-sr.w,h:H}:{x:sr.w,y:0,w:W-sr.w,h:H};};
@@ -283,9 +286,10 @@ function layoutSite(){
   if(LAY.mode==='split'){
     const r=webRect(),z=LAY.webz/100;
     site.style.width=(r.w/z)+'px';site.style.height=(H/z)+'px';site.style.transform=`translate(${r.x}px,0) scale(${z})`;site.classList.add('on');
+    site.style.visibility=LAY.webview==='none'?'hidden':'';$('webblank').style.cssText=LAY.webview==='none'?`display:block;left:${r.x}px;width:${r.w}px`:'display:none';
     $('screen').classList.toggle('split',true);
   }else{
-    site.style.width='1372px';site.style.height='772px';site.style.transform='scale(1.4)';site.classList.toggle('on',!!cur.site);
+    site.style.width='1372px';site.style.height='772px';site.style.transform='scale(1.4)';site.classList.toggle('on',!!cur.site);site.style.visibility='';$('webblank').style.display='none';
     $('screen').classList.toggle('split',false);
   }
   $('notes').classList.toggle('toLeft',LAY.mode==='split'&&LAY.side==='right');
@@ -312,12 +316,13 @@ function siteSelect(id){
 function saveLay(){try{localStorage.setItem(LAYKEY,JSON.stringify(LAY));}catch(e){}}
 function syncLayUI(){
   document.querySelector(`input[name=lay][value=${LAY.mode}]`).checked=true;$('lay-split').hidden=LAY.mode!=='split';
-  $('side').value=LAY.side;$('webview').value=LAY.webview;$('ratio').value=LAY.ratio;$('webz').value=LAY.webz;
+  $('side').value=LAY.side;$('webview').value=LAY.webview;$('notesrec').checked=LAY.notes!==false;$('notes').style.visibility=LAY.notes===false?'hidden':'';$('ratio').value=LAY.ratio;$('webz').value=LAY.webz;
   $('ratiov').textContent=LAY.ratio+'%';$('webzv').textContent=LAY.webz+'%';
 }
 document.querySelectorAll('input[name=lay]').forEach(r=>r.onchange=()=>{LAY.mode=r.value;saveLay();syncLayUI();layoutSite();});
 $('side').onchange=()=>{LAY.side=$('side').value;saveLay();syncLayUI();layoutSite();};
-$('webview').onchange=()=>{LAY.webview=$('webview').value;saveLay();siteStyle();setTimeout(()=>siteSelect(siteSel),200);};
+$('webview').onchange=()=>{LAY.webview=$('webview').value;if(LAY.webview==='none')LAY.notes=false;saveLay();syncLayUI();layoutSite();setTimeout(()=>siteSelect(siteSel),200);};
+$('notesrec').onchange=()=>{LAY.notes=$('notesrec').checked;saveLay();syncLayUI();};
 $('ratio').oninput=()=>{LAY.ratio=+$('ratio').value;saveLay();syncLayUI();layoutSite();};
 $('webz').oninput=()=>{LAY.webz=+$('webz').value;saveLay();syncLayUI();layoutSite();setTimeout(()=>siteSelect(siteSel),100);};
 $('site').addEventListener('load',()=>{siteReady=true;siteStyle();setTimeout(()=>siteSelect(wantProduct||siteSel),1500);});
@@ -338,7 +343,7 @@ $('cap').onclick=async()=>{
     capStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60},width:{ideal:hd?1920:3840},height:{ideal:hd?1080:2160}},audio:false,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude'});
     const tr=capStream.getVideoTracks()[0];
     if(window.CropTarget&&tr.cropTo){try{await tr.cropTo(await CropTarget.fromElement($('screen')));}catch(e){}}   // 16:9の画面だけを録る
-    tr.onended=()=>{capStream=null;$('capmsg').textContent='共有が止まりました。もう一度「録画の準備」を押してください。';updateStart();};
+    tr.onended=()=>{capStream=null;if(playing)stop(false);$('capmsg').textContent='共有が止まりました(録画していた分は保存されます)。もう一度録るときは「録画の準備」を押してください。';updateStart();};   // Chromeの「共有を停止」でも録画を止めて保存
     const st=tr.getSettings();$('capmsg').textContent=`準備ができました(${st.width||'?'}×${st.height||'?'}・最大${Math.round(st.frameRate||0)}fps)。`;
   }catch(e){capStream=null;$('capmsg').innerHTML='<span class="warn">共有できませんでした('+(e.message||e)+')。</span>';}
   updateStart();
@@ -383,7 +388,7 @@ async function play(from,flash,to=Infinity,record=false){
   startAt=performance.now();playing=true;
 }
 function stop(end){playing=false;offset=now();audio.pause();stopRecording();document.body.classList.remove('rec');for(const v of document.querySelectorAll('video'))v.pause();$('seek').value=String(Math.min(dur,offset));showTime();if(end&&how()==='obs')$('prepmsg').textContent='最後まで再生しました。OBSの録画を止めてください。';}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&playing)stop(false);});
+addEventListener('keydown',e=>{if((e.key==='Escape'||e.key==='q'||e.key==='Q')&&playing){e.preventDefault();stop(false);}});   // Esc か Q で止める
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function showTime(){$('seektime').textContent=mmss(+$('seek').value)+' / '+mmss(dur);}
 $('seek').oninput=()=>{showTime();if(!playing)render(+$('seek').value);};
