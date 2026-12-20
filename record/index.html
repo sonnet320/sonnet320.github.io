@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>収録モード | PC構成シート</title>
+<style>
+:root{--bg:#E9EDF2;--panel:#fff;--line:#CDD5DF;--ink:#18202C;--muted:#5A6576;--accent:#00768F;--hot:#CB5D50}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;overflow:hidden}
+/* 16:9 の画面(録画される範囲) */
+#screen{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
+#sheet,#site{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;background:var(--bg)}
+#sheet{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+#site{opacity:0;transition:opacity .35s;z-index:1;width:1372px;height:772px;transform:scale(1.4)}   /* サイトは文字が小さいので1.4倍で映す */
+#site.on{opacity:1}
+.layer{position:absolute;inset:0;pointer-events:none}
+.layer img,.layer video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.layer .on{opacity:1}
+#media{background:transparent}
+#media.on{background:var(--bg)}
+.ring{position:absolute;border:6px solid var(--hot);border-radius:14px;box-shadow:0 0 0 6px rgba(203,93,80,.18),0 0 24px rgba(203,93,80,.45);opacity:0;transition:opacity .3s;animation:pulse 1.4s ease-in-out infinite}
+.ring.on{opacity:1}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(203,93,80,.10),0 0 32px rgba(203,93,80,.55)}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#busy{position:absolute;right:24px;top:20px;font:700 22px/1 system-ui;color:var(--muted);opacity:0}
+/* 操作パネル(録画中は隠れる) */
+#panel{position:fixed;left:16px;top:16px;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.18);padding:16px 18px;font-size:14px;line-height:1.6;z-index:10}
+#panel h1{font-size:18px;margin:0 0 6px}
+#panel h2{font-size:14px;margin:14px 0 4px}
+#panel p{margin:4px 0}
+.muted{color:var(--muted);font-size:12.5px}
+.warn{color:var(--hot);font-weight:700}
+button,select{font:inherit;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+input[type=range]{width:100%}
+#list{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:6px;font-size:12px}
+#list div{padding:3px 8px;border-bottom:1px solid var(--line);display:flex;gap:8px}
+#list div b{font-variant-numeric:tabular-nums;min-width:3.6em;color:var(--muted);font-weight:600}
+#list div.miss{color:var(--hot)}
+body.rec #panel{display:none}
+body.rec{cursor:none}
+</style>
+</head>
+<body>
+<div id="screen">
+  <iframe id="site" title="サイトのおすすめBTO" tabindex="-1"></iframe>
+  <iframe id="sheet" title="PC構成シート" tabindex="-1"></iframe>
+  <div class="layer" id="rings"></div>
+  <div class="layer" id="notes"></div>
+  <div class="layer" id="media"></div>
+  <div id="flash"></div>
+  <div id="busy"></div>
+</div>
+
+<section id="panel" aria-label="収録の操作">
+  <h1>収録モード(第2部)</h1>
+  <p class="muted">ずんだもん音声ツールが作った第2部の音声に合わせて、シートの機種の切り替え・図の拡大・温度の指し示し・画像と注釈の表示を自動で行います。OBSでこのウィンドウを録画してください。</p>
+
+  <h2>1. ずんだもん音声ツールのフォルダを選ぶ</h2>
+  <p class="muted">「音声を作る.bat」を実行したあとの「ずんだもん音声ツール」フォルダを選びます(中の 出力/第2部_収録.json・第2部_通し.wav と、画像・アニメーションを使います)。ファイルはこのPCの中で読むだけで、どこにも送りません。</p>
+  <div class="row"><input type="file" id="pick" webkitdirectory multiple></div>
+  <p id="pickmsg" class="muted"></p>
+
+  <h2>2. シートを3Dにする</h2>
+  <p class="muted">最初の機種を読み込んで3Dで計算します。はじめて3Dにするときは、シートの中で計算の速さを確かめる確認が出ます。</p>
+  <div class="row">
+    <button id="prep" disabled>3Dで準備する</button>
+    <label>文字の大きさ <select id="fz"><option value="1">標準</option><option value="1.3" selected>大</option><option value="1.6">特大</option><option value="2">最大</option></select></label>
+  </div>
+  <p id="prepmsg" class="muted"></p>
+
+  <h2>3. 録画する</h2>
+  <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Escで止まります。</p>
+  <div class="row">
+    <button class="primary" id="start" disabled>収録開始</button>
+    <label><input type="checkbox" id="sound" checked> 音声も流す(OBSでデスクトップ音声を録る場合)</label>
+  </div>
+  <h2>確認用:途中から再生</h2>
+  <input type="range" id="seek" min="0" max="1" step="0.1" value="0" disabled>
+  <div class="row"><button id="play" disabled>ここから再生</button><span id="seektime" class="muted">0:00</span></div>
+  <div id="list"></div>
+</section>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const W=1920,H=1080;
+const root=new URL('../',location.href).href;
+const SAFE=/^presets\/[a-zA-Z0-9_-]{1,64}\.json$/;
+
+/* ---------- 画面を16:9でウィンドウに合わせる ---------- */
+function fitScreen(){const s=Math.min(innerWidth/W,innerHeight/H);const el=$('screen');el.style.transform=`translate(${-W*s/2}px,${-H*s/2}px) scale(${s})`;}
+addEventListener('resize',fitScreen);fitScreen();
+
+/* ---------- シートの保存データを守る(録画が終わったら元に戻す) ---------- */
+const backup={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);backup[k]=localStorage.getItem(k);}
+let restored=false;
+const restore=()=>{if(restored)return;restored=true;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(!(k in backup))localStorage.removeItem(k);}for(const k in backup)if(localStorage.getItem(k)!==backup[k])localStorage.setItem(k,backup[k]);}catch(e){}};
+addEventListener('pagehide',restore);
+
+/* ---------- シートを読み込む(操作できるように小さな口を足す) ---------- */
+let S=null;   // シートの window
+const ev=s=>S.__dbg(s);
+async function loadSheet(){
+  const base=root+'pc-sheet/';
+  const r=await fetch(base+'index.html',{cache:'no-cache'});if(!r.ok)throw new Error('シートを開けませんでした。');
+  let html=await r.text();const cut=html.lastIndexOf('})();');if(cut<0)throw new Error('シートの形が想定と違います。');
+  html=html.slice(0,cut)+'window.__dbg=s=>eval(s);'+html.slice(cut);
+  html=html.replace('<head>','<head><base href="'+base+'"><style>#recbar{visibility:hidden!important}</style>');
+  html=html.replace('if(window.parent!==window)window.parent.postMessage(','if(false)window.parent.postMessage(');
+  const fr=$('sheet');await new Promise(res=>{fr.onload=res;fr.srcdoc=html;});
+  S=fr.contentWindow;for(let i=0;i<150&&!S.__dbg;i++)await new Promise(r=>setTimeout(r,100));
+  if(!S.__dbg)throw new Error('シートの準備ができませんでした。');
+  ev('setPresent(true)');
+}
+let config=null;
+async function loadConfig(){config=await (await fetch(root+'config.json',{cache:'no-cache'})).json();config.products=(config.products||[]).filter(p=>p&&!p.sample&&typeof p.preset==='string'&&SAFE.test(p.preset));}
+
+/* ---------- 台本の言い方から機種を探す ---------- */
+const IGN=new Set(['FRONTIER','GEAR','RX','RTX','GTX','AMD','INTEL','ARKHIVE','GAMING','CUSTOM','LIMITED','KATAMEN','TCG','G']);
+const toks=s=>(s.toUpperCase().match(/[A-Z0-9]+/g)||[]).filter(t=>t.length>=2&&!IGN.has(t));
+function findProducts(text){
+  const found=[];const up=text.toUpperCase();
+  for(const t of toks(text)){
+    let c=config.products.filter(p=>toks(p.model||'').includes(t));
+    if(c.length>1){const near=up.slice(up.indexOf(t),up.indexOf(t)+t.length+8);
+      if(/\(AMD|（AMD/.test(near))c=c.filter(p=>/Ryzen/i.test(p.cpu));else if(/\(INTEL|（INTEL/.test(near))c=c.filter(p=>/Core/i.test(p.cpu));}
+    if(c.length===1&&!found.some(f=>f.p===c[0]))found.push({p:c[0],tok:t});
+  }
+  return found;
+}
+
+/* ---------- 台本の時刻表から、画面の動きを組み立てる ---------- */
+let TL=null, files=new Map(), urls=new Map(), dur=0;
+const url=path=>{if(!path)return null;if(urls.has(path))return urls.get(path);const f=files.get(path);if(!f)return null;const u=URL.createObjectURL(f);urls.set(path,u);return u;};
+function firstMention(tok,a,b,subs){const s=subs.find(x=>x.t0>=a-0.01&&x.t0<b&&x.text.toUpperCase().includes(tok));return s?s.t0:null;}
+function build(data){
+  const ev=data.events.slice().sort((x,y)=>x.t-y.t), says=data.says, subs=data.subs;dur=data.duration;
+  const out={product:[],view:[],point:[],media:[],note:[],site:[],log:[]};
+  const groups=[];for(const e of ev){const g=groups[groups.length-1];if(g&&Math.abs(g.t-e.t)<0.01)g.items.push(e);else groups.push({t:e.t,items:[e]});}
+  groups.forEach((g,gi)=>{
+    const T=g.t, Tn=gi+1<groups.length?groups[gi+1].t:dur;
+    const hasSay=says.some(s=>s.t0>=T-0.01&&s.t0<Tn);
+    // 話のあとに置かれた注釈(すぐ次の指示が続くもの)は、直前の段落のあいだに出す
+    const live=[];
+    g.items.forEach((e,i)=>{
+      const isNote=e.cue.startsWith('注釈');const last=i===g.items.length-1;
+      if(isNote&&(!last||!hasSay)){
+        const prev=says.filter(s=>s.t1<=T+0.01).pop();   // 段落の終わりの8秒ほどに出す
+        if(prev){const a0=Math.max(prev.t0,prev.t1-8);e.files.forEach((f,k)=>{const n=e.files.length,d=(prev.t1-a0)/n;out.note.push([a0+d*k,a0+d*(k+1),f]);});out.log.push([Math.max(prev.t0,prev.t1-8),e.cue+'(直前の段落の終わりに重ねる)',e.files.every(f=>files.has(f))]);}
+      }else live.push(e);
+    });
+    if(!live.length)return;
+    const d=(Tn-T)/live.length;
+    live.forEach((e,i)=>{
+      const a=T+d*i,b=a+d,c=e.cue;
+      out.log.push([a,c,e.files.every(f=>files.has(f))&&(!c.startsWith('シート')||/開く/.test(c)||findProducts(c).length>0)]);
+      if(c.startsWith('シート')){
+        if(/おすすめBTOを開く/.test(c)){out.site.push([a,b]);}
+        const ps=findProducts(c);
+        ps.forEach((x,k)=>{let t=k===0?a:(firstMention(x.tok,a,b,subs)??a+(b-a)*k/ps.length);
+          if(k===0){const m=out.media.filter(m=>Math.abs(m[1]-a)<0.05).pop();if(m)t=m[0]+0.3;}   // 前の画像を出しているあいだに読み込んでおく
+          out.product.push([t,x.p.id]);});
+        out.view.push([a,/大きく/.test(c)?'flow':'stage']);
+        if(/指す/.test(c)){if(/グラボ|GPU/.test(c))out.point.push([a,b,'gpu']);if(/CPU/.test(c))out.point.push([a,b,'cpu']);}
+      }else if(c.startsWith('注釈')){
+        const ps=findProducts(c), n=e.files.length;let cuts=[a];
+        for(let k=1;k<n;k++){const tok=ps[k]?.tok;cuts.push((tok&&firstMention(tok,a,b,subs))??a+(b-a)*k/n);}
+        cuts.push(b);
+        e.files.forEach((f,k)=>out.note.push([cuts[k],cuts[k+1],f]));
+        ps.forEach((x,k)=>{if(k<n)out.product.push([cuts[k],x.p.id]);});
+      }else if(c.startsWith('画像')||c.startsWith('スライド')){
+        const n=e.files.length;e.files.forEach((f,k)=>out.media.push([a+(b-a)*k/n,a+(b-a)*(k+1)/n,f]));
+      }
+    });
+  });
+  // 温度を言っているあいだは、その温度を指す
+  for(const s of subs){if(!/推定/.test(s.text)||!/℃/.test(s.text))continue;if(out.media.some(m=>s.t0<m[1]&&s.t1>m[0]))continue;
+    if(/CPU/.test(s.text))out.point.push([s.t0,s.t1,'cpu']);if(/グラボ|GPU/.test(s.text))out.point.push([s.t0,s.t1,'gpu']);}
+  out.product.sort((x,y)=>x[0]-y[0]);out.view.sort((x,y)=>x[0]-y[0]);out.log.sort((x,y)=>x[0]-y[0]);
+  return out;
+}
+const lastAt=(list,t,def)=>{let v=def;for(const x of list){if(x[0]<=t+1e-6)v=x[1];else break;}return v;};
+const within=(list,t)=>list.filter(x=>t>=x[0]&&t<x[1]);
+
+/* ---------- 目的の状態に合わせる ---------- */
+let cur={product:null,view:null,site:false,media:null,note:null,left:false},loading=Promise.resolve(),wantProduct=null;
+const presets=new Map();
+async function preset(p){if(!presets.has(p.id))presets.set(p.id,fetch(root+p.preset,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('構成データが見つかりません:'+p.preset);return r.json();}));return presets.get(p.id);}
+async function loadProduct(id){
+  const p=config.products.find(x=>x.id===id);if(!p)return;
+  const data=await preset(p);S.__p=data;
+  ev('websiteImport(window.__p);selId=null;renderInspector();fit();fitRows();');
+  await ev('(async()=>{await setDim("3d");if(dim3)Air3D.fastForward();})()');
+}
+function setProduct(id){if(!id||id===wantProduct)return;wantProduct=id;loading=loading.then(()=>wantProduct===id?loadProduct(id):null).catch(e=>console.warn(e));}
+function rectIn(sel){const d=S.document;const el=typeof sel==='string'?d.querySelector(sel):sel;if(!el)return null;const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height};}
+function union(a,b){if(!a)return b;if(!b)return a;const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);return {x,y,w:Math.max(a.x+a.w,b.x+b.w)-x,h:Math.max(a.y+a.h,b.y+b.h)-y};}
+let tf={s:1,x:0,y:0};
+function applyView(){
+  if(!S)return;const chip=id=>{const b=S.document.querySelector(id);return b&&b.closest('.chip');};
+  let r=cur.view==='flow'?union(rectIn('#cbox'),union(rectIn(chip('#m-ctemp')),rectIn(chip('#m-tin')))):rectIn('#stage');   // 図と、その下の温度の1段目if(!r)return;
+  const pad=cur.view==='flow'?28:20;r={x:r.x-pad,y:r.y-pad,w:r.w+pad*2,h:r.h+pad*2};
+  const area=cur.left?{x:0,y:0,w:W*0.655,h:H}:{x:0,y:0,w:W,h:H};   // 注釈は右下に出るので、そのあいだはシートを左に寄せる
+  const s=Math.min(area.w/r.w,area.h/r.h);tf={s,x:area.x+area.w/2-(r.x+r.w/2)*s,y:area.y+area.h/2-(r.y+r.h/2)*s};
+  const v=`translate(${tf.x.toFixed(1)}px,${tf.y.toFixed(1)}px) scale(${tf.s.toFixed(4)})`;if($('sheet').style.transform!==v)$('sheet').style.transform=v;
+}
+function liveTf(){const m=getComputedStyle($('sheet')).transform;if(!m||m==='none')return tf;const v=m.match(/matrix\(([^)]+)\)/);if(!v)return tf;const n=v[1].split(',').map(Number);return {s:n[0],x:n[4],y:n[5]};}
+const ringEls={};
+function ring(key,on){if(!ringEls[key]){const d=document.createElement('div');d.className='ring';$('rings').appendChild(d);ringEls[key]=d;}const el=ringEls[key];el.classList.toggle('on',on);
+  if(on&&S){const id=key==='cpu'?'#m-ctemp':'#m-gtemp';const b=S.document.querySelector(id);const chip=b&&b.closest('.chip');const r=chip&&rectIn(chip);if(r){const t=liveTf();el.style.left=(t.x+r.x*t.s-8)+'px';el.style.top=(t.y+r.y*t.s-8)+'px';el.style.width=(r.w*t.s+16)+'px';el.style.height=(r.h*t.s+16)+'px';}}}
+function showIn(layer,path,key){
+  const box=$(layer);
+  if(cur[key]===path)return;cur[key]=path;
+  for(const el of box.children)el.classList.remove('on');
+  if(layer==='media')box.classList.toggle('on',!!path);
+  if(!path)return;
+  let el=box.querySelector(`[data-path="${CSS.escape(path)}"]`);
+  if(!el){const u=url(path);if(!u)return;el=document.createElement(/\.mp4$/i.test(path)?'video':'img');el.dataset.path=path;if(el.tagName==='VIDEO'){el.muted=true;el.playsInline=true;el.preload='auto';}el.src=u;box.appendChild(el);}
+  if(el.tagName==='VIDEO'){try{el.currentTime=0;el.play();}catch(e){}}
+  requestAnimationFrame(()=>el.classList.add('on'));
+}
+function render(t){
+  if(!TL)return;
+  setProduct(lastAt(TL.product,t,TL.product[0]?.[1]));
+  const site=within(TL.site,t).length>0;if(site!==cur.site){cur.site=site;$('site').classList.toggle('on',site);}
+  const note=within(TL.note,t).pop()?.[2]||null;showIn('notes',note,'note');
+  const media=within(TL.media,t).pop()?.[2]||null;showIn('media',media,'media');
+  const view=lastAt(TL.view,t,'stage'),left=!!note;
+  if(view!==cur.view||left!==cur.left){cur.view=view;cur.left=left;applyView();}
+  const pts=within(TL.point,t).map(x=>x[2]);ring('cpu',pts.includes('cpu')&&!media&&!site);ring('gpu',pts.includes('gpu')&&!media&&!site);
+}
+
+/* ---------- 再生 ---------- */
+const audio=new Audio();let playing=false,startAt=0,offset=0;
+function now(){return playing?(audio.src&&$('sound').checked?audio.currentTime:offset+(performance.now()-startAt)/1000):offset;}
+let frameNo=0;
+function loop(){frameNo++;if(playing){const t=now();render(t);if(t>=dur+1.5)stop(true);}else if(frameNo%30===0&&TL)render(+$('seek').value);
+  if(frameNo%20===0)applyView();   // シートの表示が変わったとき(読み込み直後など)も枠に合わせ直す
+  requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+async function play(from,flash){
+  offset=from;render(from);await loading;
+  if(flash){document.body.classList.add('rec');const f=$('flash');f.style.transition='none';f.style.opacity='1';await new Promise(r=>setTimeout(r,120));f.style.transition='opacity .25s';f.style.opacity='0';await new Promise(r=>setTimeout(r,400));}
+  else document.body.classList.add('rec');
+  for(const v of document.querySelectorAll('video'))if(v.classList.contains('on')){try{v.play();}catch(e){}}
+  if($('sound').checked&&audio.src){audio.currentTime=from;await audio.play();}
+  startAt=performance.now();playing=true;
+}
+function stop(end){playing=false;offset=now();audio.pause();document.body.classList.remove('rec');for(const v of document.querySelectorAll('video'))v.pause();$('seek').value=String(Math.min(dur,offset));showTime();if(end)$('prepmsg').textContent='最後まで再生しました。OBSの録画を止めてください。';}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&playing)stop(false);});
+const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function showTime(){$('seektime').textContent=mmss(+$('seek').value)+' / '+mmss(dur);}
+$('seek').oninput=()=>{showTime();if(!playing)render(+$('seek').value);};
+$('play').onclick=()=>play(+$('seek').value,false);
+$('start').onclick=()=>{$('seek').value='0';play(0,true);};
+
+/* ---------- フォルダを選ぶ ---------- */
+$('pick').onchange=async e=>{
+  files=new Map();for(const f of e.target.files){const p=(f.webkitRelativePath||f.name).split('/').slice(1).join('/');files.set(p,f);}
+  const jf=[...files.keys()].find(k=>/(^|\/)第2部_収録\.json$/.test(k));
+  if(!jf){$('pickmsg').innerHTML='<span class="warn">出力/第2部_収録.json が見つかりません。</span>先に「音声を作る.bat」を実行してから、ずんだもん音声ツールのフォルダを選んでください。';return;}
+  try{
+    const data=JSON.parse(await files.get(jf).text());if(data.version!==1)throw new Error('第2部_収録.json の形式が違います。');
+    if(!config)await loadConfig();
+    TL=build(data);
+    const af=files.get(data.audio)||files.get([...files.keys()].find(k=>/第2部_通し\.wav$/.test(k)));
+    if(af)audio.src=URL.createObjectURL(af);
+    const miss=TL.log.filter(x=>!x[2]).length;
+    $('pickmsg').innerHTML=`読み込みました:第2部 ${mmss(dur)}・画面の指示 ${TL.log.length}か所`+(af?'':'<br><span class="warn">第2部_通し.wav が見つかりません(音声なしで進みます)。</span>')+(miss?`<br><span class="warn">見つからない画像・機種が ${miss} か所あります(赤い行)。</span>`:'');
+    $('list').replaceChildren(...TL.log.map(([t,c,ok])=>{const d=document.createElement('div');if(!ok)d.className='miss';const b=document.createElement('b');b.textContent=mmss(t);const s=document.createElement('span');s.textContent=c;d.append(b,s);return d;}));
+    $('seek').max=String(dur);$('seek').disabled=false;showTime();$('prep').disabled=!S;
+  }catch(err){$('pickmsg').innerHTML='<span class="warn">'+(err.message||err)+'</span>';}
+};
+$('fz').onchange=()=>{if(S){ev(`rec.fz=${+$('fz').value||1};recSave();recApply();`);setTimeout(applyView,300);}};
+$('prep').onclick=async()=>{
+  $('prep').disabled=true;$('prepmsg').textContent='最初の機種を読み込んで、3Dで計算しています…(シートの中に確認が出たら答えてください)';
+  try{
+    ev(`rec.fz=${+$('fz').value||1};recApply();`);
+    wantProduct=null;render(0);await loading;
+    const d3=ev('dim3');
+    $('prepmsg').textContent=d3?'準備ができました。温度が落ち着いたら録画を始めてください。':'3Dにできませんでした(このブラウザでWebGPUが使えないか、確認で「いいえ」を選んだため)。2Dのまま録画することもできます。';
+    $('start').disabled=false;$('play').disabled=false;
+  }catch(err){$('prepmsg').innerHTML='<span class="warn">'+(err.message||err)+'</span>';}
+  finally{$('prep').disabled=false;}
+};
+
+/* ---------- 起動 ---------- */
+(async()=>{
+  try{
+    $('site').src=root+'index.html#recommendations';
+    await Promise.all([loadSheet(),loadConfig()]);
+    cur.view=null;applyView();
+    if(TL)$('prep').disabled=false;
+    $('prepmsg').textContent='';
+  }catch(err){$('prepmsg').innerHTML='<span class="warn">'+(err.message||err)+'</span>';}
+})();
+})();
+</script>
+</body>
+</html>
