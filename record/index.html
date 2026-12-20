@@ -105,10 +105,10 @@ body.rec{cursor:none}
     <div class="row"><label><input type="checkbox" id="sound" checked> 音声も流す(OBSでデスクトップ音声を録る場合)</label></div>
   </div>
   <div id="how-browser" hidden>
-    <p class="muted">ブラウザを全画面(F11)にしてから「録画の準備」を押し、出てきた画面で「このタブ」を選んで共有します。次に「収録開始」を押すと保存先を聞かれるので、ずんだもん音声ツールの「出力」フォルダを選んでください(ファイル名はそのままにすると、タイムラインを作るときに自動で正しい位置に並びます)。Esc(またはQ)で途中で止めると、そこまでが保存されます。</p>
+    <p class="muted">ブラウザを全画面(F11)にしてから「録画の準備」を押し(録れる大きさは画面に映っている大きさです。4Kモニターの全画面なら4K)、出てきた画面で「このタブ」を選んで共有します。次に「収録開始」を押すと保存先を聞かれるので、ずんだもん音声ツールの「出力」フォルダを選んでください(ファイル名はそのままにすると、タイムラインを作るときに自動で正しい位置に並びます)。Esc(またはQ)で途中で止めると、そこまでが保存されます。</p>
     <div class="row">
       <button id="cap">録画の準備</button>
-      <label>画質 <select id="q"><option value="4k">4K(3840×2160)</option><option value="hd">フルHD(1920×1080)</option></select></label>
+      <label>画質 <select id="q"><option value="4k">高画質(40Mbps・4K向け)</option><option value="hd">標準(16Mbps・フルHD向け)</option></select></label>
       <label><input type="checkbox" id="sound2"> スピーカーからも音を出す</label>
     </div>
     <p id="capmsg" class="muted"></p>
@@ -336,16 +336,23 @@ document.querySelectorAll('input[name=how]').forEach(r=>r.onchange=()=>{$('how-o
 function updateStart(){$('start').disabled=!prepared||(how()==='browser'&&!capStream);}
 let prepared=false;
 /* ---------- このブラウザで録画する ---------- */
+let capTry=0;   // 共有がうまくいかないときは、次は条件をゆるめて試す
 let capStream=null,actx=null,adest=null,aout=null,rec=null,writer=null,chunks=[],wq=Promise.resolve(),recName='';
 $('cap').onclick=async()=>{
   try{
     const hd=$('q').value==='hd';
-    capStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60},width:{ideal:hd?1920:3840},height:{ideal:hd?1080:2160}},audio:false,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude'});
+    // タブはそのままの大きさで録れるので、まずは大きさを指定せずに共有する(指定すると Windows で失敗することがある)
+    const tries=[{video:{frameRate:{ideal:60}},preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude'},
+                 {video:true,preferCurrentTab:true,selfBrowserSurface:'include'},
+                 {video:true}];
+    capStream=await navigator.mediaDevices.getDisplayMedia({...tries[Math.min(capTry,tries.length-1)],audio:false});
     const tr=capStream.getVideoTracks()[0];
     if(window.CropTarget&&tr.cropTo){try{await tr.cropTo(await CropTarget.fromElement($('screen')));}catch(e){}}   // 16:9の画面だけを録る
     tr.onended=()=>{capStream=null;if(playing)stop(false);$('capmsg').textContent='共有が止まりました(録画していた分は保存されます)。もう一度録るときは「録画の準備」を押してください。';updateStart();};   // Chromeの「共有を停止」でも録画を止めて保存
     const st=tr.getSettings();$('capmsg').textContent=`準備ができました(${st.width||'?'}×${st.height||'?'}・最大${Math.round(st.frameRate||0)}fps)。`;
-  }catch(e){capStream=null;$('capmsg').innerHTML='<span class="warn">共有できませんでした('+(e.message||e)+')。</span>';}
+  }catch(e){capStream=null;
+    if(e&&e.name==='NotAllowedError'){$('capmsg').innerHTML='<span class="warn">共有が取り消されました。もう一度「録画の準備」を押して「このタブ」を選んでください。</span>';}
+    else{capTry++;$('capmsg').innerHTML='<span class="warn">共有できませんでした('+(e.message||e)+')。</span>'+(capTry<3?'条件を変えてもう一度試すので、もう一度「録画の準備」を押してください。':'このPCではブラウザでの録画が使えないようです。OBSで録ってください。');}}
   updateStart();
 };
 function audioGraph(){if(actx)return;actx=new AudioContext();const src=actx.createMediaElementSource(audio);adest=actx.createMediaStreamDestination();aout=actx.createGain();src.connect(adest);src.connect(aout);aout.connect(actx.destination);}
