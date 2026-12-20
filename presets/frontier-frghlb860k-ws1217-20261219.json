@@ -38,8 +38,8 @@
       },
       {
         "label": "マザーボード",
-        "name": "MSI製 B860(ATX、Intel B860)",
-        "detail": "Wi-Fi 6E・Bluetooth 5.3"
+        "name": "MSI PRO B860-S01 WIFI(ATX、Intel B860。市販されていないボード)",
+        "detail": "販売ページの表記(2026-12-20 確認)。M.2×3(PCIe5.0 x4・4.0 x4・4.0 x2)・Wi-Fi 6E・5GbE。自作の比較は、M.2・PCIe・LANの構成が同じ MSI B860 GAMING PLUS WIFI(Wi-Fi 7・Thunderbolt 4 付き)で行う"
       },
       {
         "label": "電源",
@@ -306,7 +306,7 @@
       "CPU": "Core Ultra 7 270K Plus",
       "CPUクーラー": "CPS RZ620Pro TC BK(空冷)",
       "GPU": "MSI製 GeForce RTX 5070 12GB",
-      "マザーボード": "MSI製 B860(ATX、Intel B860)",
+      "マザーボード": "MSI PRO B860-S01 WIFI(ATX、Intel B860。市販されていないボード)",
       "メモリ": "DDR5 32GB(16GB×2)",
       "SSD": "1TB M.2 NVMe SSD Gen4",
       "電源": "750W ATX 80PLUS PLATINUM(静音電源)",

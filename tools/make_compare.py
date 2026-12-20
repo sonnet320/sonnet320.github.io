@@ -91,7 +91,7 @@ AIR_BASIC = ['DeepCool AK400', 'PCCOOLER CPS RT400', 'Thermalright Assassin X 12
 # BTOの書き方 → 指定品の製品ID(マザーボード・電源・ケース・クーラーで、価格データの名前と書き方が違うもの)
 EXACT = [
     ('マザーボード', r'ASRock製\s*B850|B850\s*Rock\s*WiFi', 'mb-asrock-b850-rock-wifi7', 'ASRock B850 Rock WiFi7'),   # FRONTIER AB850 のボード(運営者の確認、2026-12-19)
-    ('マザーボード', r'MSI製\s*B860|B860\s*GAMING\s*PLUS\s*WIFI', 'mb-msi-b860-gaming-plus-wifi', 'MSI B860 GAMING PLUS WIFI'),   # FRONTIER の MSI製 B860 は決まりのボード(運営者の確認、2026-12-19)
+    ('マザーボード', r'PRO\s*B860-S01|MSI製\s*B860|B860\s*GAMING\s*PLUS\s*WIFI', 'mb-msi-b860-gaming-plus-wifi', 'MSI B860 GAMING PLUS WIFI'),   # FRONTIER の Intel 機のボードは MSI PRO B860-S01 WIFI(販売ページの表記、2026-12-20)。市販されていないので、M.2(5.0 x4・4.0 x4・4.0 x2)・PCIe・5GbE の構成が同じ B860 GAMING PLUS WIFI で比べる。同じ構成の PRO B860-P WIFI は 12/20 に3店とも在庫なし
     ('マザーボード', r'B550M\s*WiFi', 'mb-asrock-b550m-wifi', 'ASRock B550M WiFi'),
     ('マザーボード', r'PRIME\s*B550M-A\s*WIFI\s*II', 'mb-asus-prime-b550m-a-wifi-ii', 'ASUS PRIME B550M-A WIFI II'),
     ('マザーボード', r'B650M\s*Pro\s*X3D\s*WiFi', 'mb-asrock-b650m-pro-x3d-wifi', 'ASRock B650M Pro X3D WiFi'),
