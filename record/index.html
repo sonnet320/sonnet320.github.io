@@ -403,11 +403,14 @@ const MIMES=[...FMTS.mkv,...FMTS.mp4,...FMTS.webm];
 const extOf=m=>m.startsWith('video/x-matroska')?'mkv':m.startsWith('video/mp4')?'mp4':'webm';
 setTimeout(()=>{if(LAY.fmt&&FMTS[LAY.fmt])$('fmt').value=LAY.fmt;if(LAY.res!=null)$('res').value=LAY.res;
   $('fmt').onchange=$('res').onchange=()=>{LAY.fmt=$('fmt').value;LAY.res=$('res').value;saveLay();};},0);   // 形式と大きさを覚えておく
-let recBytes=0,recErr=null,recWatch=0;
+let recBytes=0,recErr=null,recWatch=0,recSize='';
 window.__rec=()=>[recBytes,rec&&rec.mimeType,rec&&rec.state,String(recErr||'')];   // 確認用
 async function applyRes(){   // 録る大きさの上限(大きすぎるとエンコードに失敗して空のファイルになるPCがある)
-  const tr=capStream&&capStream.getVideoTracks()[0];if(!tr)return;const h=+$('res').value;
-  try{await tr.applyConstraints(h?{height:{max:h},width:{max:Math.round(h*16/9)},frameRate:{max:60}}:{frameRate:{max:60}});}catch(e){}
+  const tr=capStream&&capStream.getVideoTracks()[0];if(!tr)return;
+  // H.264のエンコーダーは大きさが偶数で、上限(多くは4096まで)を超えないことが必要。16:9の偶数の大きさにそろえる
+  const st=tr.getSettings();let H=+$('res').value||Math.min(st.height||2160,2160);if(st.height)H=Math.min(H,st.height);H-=H%2;let W=Math.round(H*16/9);W-=W%2;
+  try{await tr.applyConstraints({width:W,height:H,frameRate:{max:60}});}catch(e){try{await tr.applyConstraints({width:{max:W},height:{max:H},frameRate:{max:60}});}catch(e2){}}
+  const s2=tr.getSettings();recSize=(s2.width||'?')+'×'+(s2.height||'?');
 }
 async function startRecording(name){
   await applyRes();
@@ -456,8 +459,10 @@ async function play(from,flash,to=Infinity,record=false){
   if(record){rec.start(1000);
     // 数秒たってもデータが来なければ、このPCではこの形式・大きさが録れないので止めて切り替える
     if(!rec.mimeType.startsWith('video/mp4'))recWatch=setTimeout(()=>{if(!playing||recBytes)return;stop(false);
-      if($('fmt').value==='mkv')$('fmt').value='mp4';else if($('res').value==='0')$('res').value='1440';else if($('res').value==='1440')$('res').value='1080';LAY.fmt=$('fmt').value;LAY.res=$('res').value;saveLay();
-      setTimeout(()=>{$('prepmsg').innerHTML='<span class="warn">録画のデータが来なかったので止めました'+(recErr?'('+(recErr.message||recErr.name||recErr)+')':'')+'。</span>形式を「'+$('fmt').selectedOptions[0].text+'」、大きさを「'+$('res').selectedOptions[0].text+'」に変えたので、もう一度「収録開始」を押してください。';},300);},8000);}
+      const encErr=/encoder|configuration|supported/i.test(String(recErr&&(recErr.message||recErr)));
+      if(encErr||$('fmt').value!=='mkv'){if($('res').value==='0')$('res').value='1440';else if($('res').value==='1440')$('res').value='1080';else if($('fmt').value==='mkv')$('fmt').value='webm';}
+      else $('fmt').value='mp4';LAY.fmt=$('fmt').value;LAY.res=$('res').value;saveLay();
+      setTimeout(()=>{$('prepmsg').innerHTML='<span class="warn">録画のデータが来なかったので止めました'+(recErr?'('+(recErr.message||recErr.name||recErr)+')':'')+'(録った大きさ '+recSize+')。</span>形式を「'+$('fmt').selectedOptions[0].text+'」、大きさを「'+$('res').selectedOptions[0].text+'」に変えたので、もう一度「収録開始」を押してください。';},300);},8000);}
   if(useAudio)await audio.play();
   startAt=performance.now();playing=true;
 }
