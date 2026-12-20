@@ -86,6 +86,8 @@ body.rec{cursor:none}
   </div>
   <div class="row"><label>シートの映し方 <select id="zoom"><option value="case">図と温度(大きく)</option><option value="stage">シート全体(構成表も)</option></select></label></div>
   <p class="muted">映す範囲は全部の機種で同じです(台本の「図を大きく」に関係なく、ここで選んだ大きさにそろえます)。</p>
+  <label class="muted">機種の切り替えを早める <span id="leadv"></span></label><input type="range" id="lead" min="0" max="5" step="0.5" value="1.5">
+  <p class="muted">3Dは切り替えに1〜3秒かかるので、その分早めに読み込み始めます。注釈は、その機種がシートに映ってから出ます。</p>
   <div id="lay-split">
     <div class="row"><label>シートの位置 <select id="side"><option value="right">右</option><option value="left">左</option></select></label>
       <label>Webに出すもの <select id="webview"><option value="none">なし(Webはあとで重ねる)</option><option value="card">選んだ機種のカードだけ</option><option value="list">おすすめ一覧</option><option value="both">一覧と結果(2Dの温度)</option></select></label></div>
@@ -195,7 +197,7 @@ function build(data){
         const prev=says.filter(s=>s.t1<=T+0.01).pop();
         const fp=findProducts(e.cue)[0];const st=fp&&shownAt[fp.p.id];
         const a0=(st!=null&&st<T)?st:(prev?Math.max(prev.t0,prev.t1-8):null);
-        if(a0!=null){const end=prev?Math.max(prev.t1,a0+1):T;e.files.forEach((f,k)=>{const n=e.files.length,d=(end-a0)/n;out.note.push([a0+d*k,a0+d*(k+1),f]);});
+        if(a0!=null){const end=prev?Math.max(prev.t1,a0+1):T;e.files.forEach((f,k)=>{const n=e.files.length,d=(end-a0)/n;out.note.push([a0+d*k,a0+d*(k+1),f,fp&&fp.p.id]);});
           out.log.push([a0,e.cue+(st!=null&&st<T?'(機種が映ったところから)':'(直前の段落の終わりに重ねる)'),e.files.every(f=>!!fileAt(f))]);}
       }else live.push(e);
     });
@@ -217,7 +219,7 @@ function build(data){
         const ps=findProducts(c), n=e.files.length;let cuts=[a];
         for(let k=1;k<n;k++){const tok=ps[k]?.tok;cuts.push((tok&&firstMention(tok,a,b,subs))??a+(b-a)*k/n);}
         cuts.push(b);
-        e.files.forEach((f,k)=>out.note.push([cuts[k],cuts[k+1],f]));
+        e.files.forEach((f,k)=>out.note.push([cuts[k],cuts[k+1],f,ps[k]&&ps[k].p.id]));
         ps.forEach((x,k)=>{if(k<n)out.product.push([cuts[k],x.p.id]);});
       }else if(c.startsWith('画像')||c.startsWith('スライド')){
         const n=e.files.length;e.files.forEach((f,k)=>out.media.push([a+(b-a)*k/n,a+(b-a)*(k+1)/n,f]));
@@ -238,7 +240,11 @@ let cur={product:null,view:null,site:false,media:null,note:null,left:false},load
 const presets=new Map();
 async function preset(p){if(!presets.has(p.id))presets.set(p.id,fetch(root+p.preset,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('構成データが見つかりません:'+p.preset);return r.json();}));return presets.get(p.id);}
 const withTimeout=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
+let loadedProduct=null,switching=false;
 async function loadProduct(id){
+  switching=true;try{await loadProduct2(id);}finally{switching=false;loadedProduct=id;setTimeout(applyView,350);}
+}
+async function loadProduct2(id){
   const p=config.products.find(x=>x.id===id);if(!p)return;
   const data=await preset(p);S.__p=data;
   // 3Dのまま機種を変える:websiteImport は3Dを止めて作り直すので(切り替えのたびにGPUを作り直すと止まりやすい)、
@@ -261,7 +267,7 @@ function rectIn(sel){const d=S.document;const el=typeof sel==='string'?d.querySe
 function union(a,b){if(!a)return b;if(!b)return a;const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);return {x,y,w:Math.max(a.x+a.w,b.x+b.w)-x,h:Math.max(a.y+a.h,b.y+b.h)-y};}
 let tf={s:1,x:0,y:0};
 function applyView(){
-  if(!S)return;const chip=id=>{const b=S.document.querySelector(id);return b&&b.closest('.chip');};
+  if(!S||switching)return;   // 機種を切り替えている途中は、レイアウトが一瞬変わるので枠を動かさないconst chip=id=>{const b=S.document.querySelector(id);return b&&b.closest('.chip');};
   // 映す範囲は全部の機種で同じにする:「図と温度」= 右側の列(上のバッジ・図・温度・注意書き)、「シート全体」= 構成表も含めた全体
   let r=LAY.zoom==='stage'?rectIn('#stage'):(rectIn('#stage .case')||rectIn('#cbox'));
   if(!r)return;
@@ -288,10 +294,13 @@ function showIn(layer,path,key){
 }
 function render(t){
   if(!TL)return;
-  setProduct(lastAt(TL.product,t,TL.product[0]?.[1]));
+  setProduct(lastAt(TL.product,t+(LAY.lead||0),TL.product[0]?.[1]));   // 3Dは切り替えに時間がかかるので、少し早めに読み込み始める
   const site=within(TL.site,t).length>0;if(site!==cur.site){cur.site=site;if(LAY.mode!=='split')$('site').classList.toggle('on',site);}
   if(LAY.mode==='split'&&wantProduct&&wantProduct!==siteSel)siteSelect(wantProduct);
-  const note=within(TL.note,t).pop()?.[2]||null;showIn('notes',note,'note');
+  const nt=within(TL.note,t).pop();
+  // 注釈の機種がまだシートに映っていなければ(3Dの読み込み中)、映るまで少し待つ(最大4秒)
+  const note=nt&&(!nt[3]||nt[3]===loadedProduct||t-nt[0]>4)?nt[2]:(nt&&cur.note&&nt[2]===cur.note?nt[2]:null);
+  showIn('notes',note,'note');
   const media=within(TL.media,t).pop()?.[2]||null;showIn('media',media,'media');
   const view=lastAt(TL.view,t,'stage'),left=!!note;
   if(view!==cur.view||left!==cur.left){cur.view=view;cur.left=left;applyView();}
@@ -299,7 +308,7 @@ function render(t){
 }
 
 /* ---------- 左右に分ける ---------- */
-let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card',notes:true,zoom:'case'};
+let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card',notes:true,zoom:'case',lead:1.5};
 try{Object.assign(LAY,JSON.parse(localStorage.getItem(LAYKEY)||'{}'));}catch(e){}
 const sheetRect=()=>{const w=Math.round(W*LAY.ratio/100);return LAY.side==='right'?{x:W-w,y:0,w,h:H}:{x:0,y:0,w,h:H};};
 const webRect=()=>{const sr=sheetRect();return LAY.side==='right'?{x:0,y:0,w:W-sr.w,h:H}:{x:sr.w,y:0,w:W-sr.w,h:H};};
@@ -339,10 +348,11 @@ function siteSelect(id){
 function saveLay(){try{localStorage.setItem(LAYKEY,JSON.stringify(LAY));}catch(e){}}
 function syncLayUI(){
   document.querySelector(`input[name=lay][value=${LAY.mode}]`).checked=true;$('lay-split').hidden=LAY.mode!=='split';
-  $('side').value=LAY.side;$('webview').value=LAY.webview;$('zoom').value=LAY.zoom||'case';$('notesrec').checked=LAY.notes!==false;$('notes').style.visibility=LAY.notes===false?'hidden':'';$('ratio').value=LAY.ratio;$('webz').value=LAY.webz;
+  $('side').value=LAY.side;$('webview').value=LAY.webview;$('zoom').value=LAY.zoom||'case';$('lead').value=LAY.lead??1.5;$('leadv').textContent=(LAY.lead??1.5)+'秒';$('notesrec').checked=LAY.notes!==false;$('notes').style.visibility=LAY.notes===false?'hidden':'';$('ratio').value=LAY.ratio;$('webz').value=LAY.webz;
   $('ratiov').textContent=LAY.ratio+'%';$('webzv').textContent=LAY.webz+'%';
 }
 document.querySelectorAll('input[name=lay]').forEach(r=>r.onchange=()=>{LAY.mode=r.value;saveLay();syncLayUI();layoutSite();});
+$('lead').oninput=()=>{LAY.lead=+$('lead').value;saveLay();syncLayUI();};
 $('zoom').onchange=()=>{LAY.zoom=$('zoom').value;saveLay();applyView();};
 $('side').onchange=()=>{LAY.side=$('side').value;saveLay();syncLayUI();layoutSite();};
 $('webview').onchange=()=>{LAY.webview=$('webview').value;if(LAY.webview==='none')LAY.notes=false;saveLay();syncLayUI();layoutSite();setTimeout(()=>siteSelect(siteSel),200);};
