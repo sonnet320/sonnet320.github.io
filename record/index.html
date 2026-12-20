@@ -14,10 +14,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 #sheet,#site{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;background:var(--bg)}
 #sheet{transition:transform .8s cubic-bezier(.4,0,.2,1)}
 #site{opacity:0;transition:opacity .35s;z-index:1;width:1372px;height:772px;transform:scale(1.4)}   /* サイトは文字が小さいので1.4倍で映す */
+#screen.split #site{z-index:1;transition:none}   /* シートのはみ出した部分はWebの下に隠れる */
+.layer{z-index:2}
+#flash,#busy{z-index:3}
 #site.on{opacity:1}
 .layer{position:absolute;inset:0;pointer-events:none}
 .layer img,.layer video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
 .layer .on{opacity:1}
+#notes.toLeft img{transform:translateX(-1215px)}   /* 左右に分けてシートが右のときは、注釈を左下(Webの上)に出す */
 #media{background:transparent}
 #media.on{background:var(--bg)}
 .ring{position:absolute;border:6px solid var(--hot);border-radius:14px;box-shadow:0 0 0 6px rgba(203,93,80,.18),0 0 24px rgba(203,93,80,.45);opacity:0;transition:opacity .3s;animation:pulse 1.4s ease-in-out infinite}
@@ -73,6 +77,19 @@ body.rec{cursor:none}
   </div>
   <p id="prepmsg" class="muted"></p>
 
+  <h2>画面の配置</h2>
+  <div class="row">
+    <label><input type="radio" name="lay" value="split" checked> 左右に分ける</label>
+    <label><input type="radio" name="lay" value="full"> シートだけ</label>
+  </div>
+  <div id="lay-split">
+    <div class="row"><label>シートの位置 <select id="side"><option value="right">右</option><option value="left">左</option></select></label>
+      <label>Webに出すもの <select id="webview"><option value="card">選んだ機種のカードだけ</option><option value="list">おすすめ一覧</option><option value="both">一覧と結果(2Dの温度)</option></select></label></div>
+    <label class="muted">シートの幅 <span id="ratiov"></span></label><input type="range" id="ratio" min="35" max="70" step="1" value="55">
+    <label class="muted">Webの文字の大きさ <span id="webzv"></span></label><input type="range" id="webz" min="60" max="240" step="5" value="170">
+    <p class="muted">Webは、シートで見ている機種のカードを自動で選んで映します。注釈はWeb側の下に出ます。</p>
+  </div>
+
   <h2>3. 録画する</h2>
   <div class="row"><label>録る範囲 <select id="part"><option value="all">第2部を全部</option></select></label></div>
   <p class="muted">区切りを選ぶと、その区切りだけを録画できます(撮り直し用)。</p>
@@ -115,7 +132,8 @@ addEventListener('resize',fitScreen);fitScreen();
 /* ---------- シートの保存データを守る(録画が終わったら元に戻す) ---------- */
 const backup={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);backup[k]=localStorage.getItem(k);}
 let restored=false;
-const restore=()=>{if(restored)return;restored=true;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(!(k in backup))localStorage.removeItem(k);}for(const k in backup)if(localStorage.getItem(k)!==backup[k])localStorage.setItem(k,backup[k]);}catch(e){}};
+const LAYKEY='record-layout-v1';
+const restore=()=>{if(restored)return;restored=true;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k!==LAYKEY&&!(k in backup))localStorage.removeItem(k);}for(const k in backup)if(localStorage.getItem(k)!==backup[k])localStorage.setItem(k,backup[k]);}catch(e){}};
 addEventListener('pagehide',restore);
 
 /* ---------- シートを読み込む(操作できるように小さな口を足す) ---------- */
@@ -222,7 +240,8 @@ function applyView(){
   if(!S)return;const chip=id=>{const b=S.document.querySelector(id);return b&&b.closest('.chip');};
   let r=cur.view==='flow'?union(rectIn('#cbox'),union(rectIn(chip('#m-ctemp')),rectIn(chip('#m-tin')))):rectIn('#stage');   // 図と、その下の温度の1段目if(!r)return;
   const pad=cur.view==='flow'?28:20;r={x:r.x-pad,y:r.y-pad,w:r.w+pad*2,h:r.h+pad*2};
-  const area=cur.left?{x:0,y:0,w:W*0.655,h:H}:{x:0,y:0,w:W,h:H};   // 注釈は右下に出るので、そのあいだはシートを左に寄せる
+  const SR=sheetRect();
+  const area=LAY.mode==='split'?SR:(cur.left?{x:0,y:0,w:W*0.655,h:H}:{x:0,y:0,w:W,h:H});   // シートだけのときは、注釈(右下)のあいだシートを左に寄せる
   const s=Math.min(area.w/r.w,area.h/r.h);tf={s,x:area.x+area.w/2-(r.x+r.w/2)*s,y:area.y+area.h/2-(r.y+r.h/2)*s};
   const v=`translate(${tf.x.toFixed(1)}px,${tf.y.toFixed(1)}px) scale(${tf.s.toFixed(4)})`;if($('sheet').style.transform!==v)$('sheet').style.transform=v;
 }
@@ -244,13 +263,64 @@ function showIn(layer,path,key){
 function render(t){
   if(!TL)return;
   setProduct(lastAt(TL.product,t,TL.product[0]?.[1]));
-  const site=within(TL.site,t).length>0;if(site!==cur.site){cur.site=site;$('site').classList.toggle('on',site);}
+  const site=within(TL.site,t).length>0;if(site!==cur.site){cur.site=site;if(LAY.mode!=='split')$('site').classList.toggle('on',site);}
+  if(LAY.mode==='split'&&wantProduct&&wantProduct!==siteSel)siteSelect(wantProduct);
   const note=within(TL.note,t).pop()?.[2]||null;showIn('notes',note,'note');
   const media=within(TL.media,t).pop()?.[2]||null;showIn('media',media,'media');
   const view=lastAt(TL.view,t,'stage'),left=!!note;
   if(view!==cur.view||left!==cur.left){cur.view=view;cur.left=left;applyView();}
   const pts=within(TL.point,t).map(x=>x[2]);ring('cpu',pts.includes('cpu')&&!media&&!site);ring('gpu',pts.includes('gpu')&&!media&&!site);
 }
+
+/* ---------- 左右に分ける ---------- */
+let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card'};
+try{Object.assign(LAY,JSON.parse(localStorage.getItem(LAYKEY)||'{}'));}catch(e){}
+const sheetRect=()=>{const w=Math.round(W*LAY.ratio/100);return LAY.side==='right'?{x:W-w,y:0,w,h:H}:{x:0,y:0,w,h:H};};
+const webRect=()=>{const sr=sheetRect();return LAY.side==='right'?{x:0,y:0,w:W-sr.w,h:H}:{x:sr.w,y:0,w:W-sr.w,h:H};};
+let siteReady=false,siteSel=null;
+function layoutSite(){
+  const site=$('site');
+  if(LAY.mode==='split'){
+    const r=webRect(),z=LAY.webz/100;
+    site.style.width=(r.w/z)+'px';site.style.height=(H/z)+'px';site.style.transform=`translate(${r.x}px,0) scale(${z})`;site.classList.add('on');
+    $('screen').classList.toggle('split',true);
+  }else{
+    site.style.width='1372px';site.style.height='772px';site.style.transform='scale(1.4)';site.classList.toggle('on',!!cur.site);
+    $('screen').classList.toggle('split',false);
+  }
+  $('notes').classList.toggle('toLeft',LAY.mode==='split'&&LAY.side==='right');
+  siteStyle();applyView();
+}
+function siteStyle(){
+  try{const d=$('site').contentDocument;if(!d||!d.head)return;let st=d.getElementById('rec-style');if(!st){st=d.createElement('style');st.id='rec-style';d.head.appendChild(st);}
+    st.textContent=LAY.mode==='split'?('#sheet{display:none!important}.recommendations{margin-top:16px!important}'   // Web側ではサイトのシートは隠して、おすすめBTOから見せる
+      +(LAY.webview!=='both'?'.result-panel{display:none!important}.comparison-layout{grid-template-columns:1fr!important}':'')
+      +(LAY.webview==='card'?'.product-card:not([aria-pressed=true]){display:none!important}.product-list{grid-template-columns:1fr!important}.product-card{min-height:0!important}':'')):'';}catch(e){}
+}
+function siteSelect(id){
+  if(!id)return;
+  try{const d=$('site').contentDocument,w=$('site').contentWindow;if(!d)return;
+    const b=d.querySelector(`.product-card[data-id="${CSS.escape(id)}"]`);if(!b)return;   // 一覧がまだ読み込まれていなければ、次の機会にもう一度
+    siteSel=id;
+    if(b.getAttribute('aria-pressed')!=='true')b.click();   // 押すとカードが作り直されるので、少し待ってから探し直してスクロール
+    setTimeout(()=>{const c=d.querySelector(`.product-card[data-id="${CSS.escape(id)}"]`)||b;
+      const el=LAY.webview==='card'?(d.getElementById('recommendations')||c):c;
+      const top=el.getBoundingClientRect().top+w.scrollY;w.scrollTo({top:Math.max(0,top-16),behavior:LAY.webview==='card'?'auto':'smooth'});},80);
+  }catch(e){}
+}
+function saveLay(){try{localStorage.setItem(LAYKEY,JSON.stringify(LAY));}catch(e){}}
+function syncLayUI(){
+  document.querySelector(`input[name=lay][value=${LAY.mode}]`).checked=true;$('lay-split').hidden=LAY.mode!=='split';
+  $('side').value=LAY.side;$('webview').value=LAY.webview;$('ratio').value=LAY.ratio;$('webz').value=LAY.webz;
+  $('ratiov').textContent=LAY.ratio+'%';$('webzv').textContent=LAY.webz+'%';
+}
+document.querySelectorAll('input[name=lay]').forEach(r=>r.onchange=()=>{LAY.mode=r.value;saveLay();syncLayUI();layoutSite();});
+$('side').onchange=()=>{LAY.side=$('side').value;saveLay();syncLayUI();layoutSite();};
+$('webview').onchange=()=>{LAY.webview=$('webview').value;saveLay();siteStyle();setTimeout(()=>siteSelect(siteSel),200);};
+$('ratio').oninput=()=>{LAY.ratio=+$('ratio').value;saveLay();syncLayUI();layoutSite();};
+$('webz').oninput=()=>{LAY.webz=+$('webz').value;saveLay();syncLayUI();layoutSite();setTimeout(()=>siteSelect(siteSel),100);};
+$('site').addEventListener('load',()=>{siteReady=true;siteStyle();setTimeout(()=>siteSelect(wantProduct||siteSel),1500);});
+syncLayUI();
 
 /* ---------- 再生 ---------- */
 const audio=new Audio();let playing=false,startAt=0,offset=0,endAt=Infinity,useAudio=false;
@@ -365,7 +435,7 @@ $('prep').onclick=async()=>{
   try{
     $('site').src=root+'index.html#recommendations';
     await Promise.all([loadSheet(),loadConfig()]);
-    cur.view=null;applyView();
+    cur.view=null;layoutSite();
     if(TL)$('prep').disabled=false;
     $('prepmsg').textContent='';
   }catch(err){$('prepmsg').innerHTML='<span class="warn">'+(err.message||err)+'</span>';}
