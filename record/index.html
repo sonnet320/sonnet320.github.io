@@ -294,6 +294,7 @@ function layoutSite(){
 function siteStyle(){
   try{const d=$('site').contentDocument;if(!d||!d.head)return;let st=d.getElementById('rec-style');if(!st){st=d.createElement('style');st.id='rec-style';d.head.appendChild(st);}
     st.textContent=LAY.mode==='split'?('#sheet{display:none!important}.recommendations{margin-top:16px!important}'   // Web側ではサイトのシートは隠して、おすすめBTOから見せる
+      +'.about-strip,.site-footer{visibility:hidden!important}'   // 下の説明文は隠して、注釈(半透明)の後ろをすっきりさせる
       +(LAY.webview!=='both'?'.result-panel{display:none!important}.comparison-layout{grid-template-columns:1fr!important}':'')
       +(LAY.webview==='card'?'.product-card:not([aria-pressed=true]){display:none!important}.product-list{grid-template-columns:1fr!important}.product-card{min-height:0!important}':'')):'';}catch(e){}
 }
