@@ -74,11 +74,26 @@ body.rec{cursor:none}
   <p id="prepmsg" class="muted"></p>
 
   <h2>3. 録画する</h2>
-  <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Escで止まります。</p>
+  <div class="row"><label>録る範囲 <select id="part"><option value="all">第2部を全部</option></select></label></div>
+  <p class="muted">区切りを選ぶと、その区切りだけを録画できます(撮り直し用)。</p>
   <div class="row">
-    <button class="primary" id="start" disabled>収録開始</button>
-    <label><input type="checkbox" id="sound" checked> 音声も流す(OBSでデスクトップ音声を録る場合)</label>
+    <label><input type="radio" name="how" value="obs" checked> OBSで録る</label>
+    <label><input type="radio" name="how" value="browser"> このブラウザで録る</label>
   </div>
+  <div id="how-obs">
+    <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Escで止まります。</p>
+    <div class="row"><label><input type="checkbox" id="sound" checked> 音声も流す(OBSでデスクトップ音声を録る場合)</label></div>
+  </div>
+  <div id="how-browser" hidden>
+    <p class="muted">ブラウザを全画面(F11)にしてから「録画の準備」を押し、出てきた画面で「このタブ」を選んで共有します。次に「収録開始」を押すと保存先を聞かれるので、ずんだもん音声ツールの「出力」フォルダを選んでください(ファイル名はそのままにすると、タイムラインを作るときに自動で正しい位置に並びます)。Escで止まります。</p>
+    <div class="row">
+      <button id="cap">録画の準備</button>
+      <label>画質 <select id="q"><option value="4k">4K(3840×2160)</option><option value="hd">フルHD(1920×1080)</option></select></label>
+      <label><input type="checkbox" id="sound2"> スピーカーからも音を出す</label>
+    </div>
+    <p id="capmsg" class="muted"></p>
+  </div>
+  <div class="row"><button class="primary" id="start" disabled>収録開始</button></div>
   <h2>確認用:途中から再生</h2>
   <input type="range" id="seek" min="0" max="1" step="0.1" value="0" disabled>
   <div class="row"><button id="play" disabled>ここから再生</button><span id="seektime" class="muted">0:00</span></div>
@@ -237,28 +252,78 @@ function render(t){
 }
 
 /* ---------- 再生 ---------- */
-const audio=new Audio();let playing=false,startAt=0,offset=0;
-function now(){return playing?(audio.src&&$('sound').checked?audio.currentTime:offset+(performance.now()-startAt)/1000):offset;}
+const audio=new Audio();let playing=false,startAt=0,offset=0,endAt=Infinity,useAudio=false;
+function now(){return playing?(useAudio?audio.currentTime:offset+(performance.now()-startAt)/1000):offset;}
+const how=()=>document.querySelector('input[name=how]:checked').value;
+document.querySelectorAll('input[name=how]').forEach(r=>r.onchange=()=>{$('how-obs').hidden=how()!=='obs';$('how-browser').hidden=how()!=='browser';updateStart();});
+function updateStart(){$('start').disabled=!prepared||(how()==='browser'&&!capStream);}
+let prepared=false;
+/* ---------- このブラウザで録画する ---------- */
+let capStream=null,actx=null,adest=null,aout=null,rec=null,writer=null,chunks=[],wq=Promise.resolve(),recName='';
+$('cap').onclick=async()=>{
+  try{
+    const hd=$('q').value==='hd';
+    capStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60},width:{ideal:hd?1920:3840},height:{ideal:hd?1080:2160}},audio:false,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude'});
+    const tr=capStream.getVideoTracks()[0];
+    if(window.CropTarget&&tr.cropTo){try{await tr.cropTo(await CropTarget.fromElement($('screen')));}catch(e){}}   // 16:9の画面だけを録る
+    tr.onended=()=>{capStream=null;$('capmsg').textContent='共有が止まりました。もう一度「録画の準備」を押してください。';updateStart();};
+    const st=tr.getSettings();$('capmsg').textContent=`準備ができました(${st.width||'?'}×${st.height||'?'}・最大${Math.round(st.frameRate||0)}fps)。`;
+  }catch(e){capStream=null;$('capmsg').innerHTML='<span class="warn">共有できませんでした('+(e.message||e)+')。</span>';}
+  updateStart();
+};
+function audioGraph(){if(actx)return;actx=new AudioContext();const src=actx.createMediaElementSource(audio);adest=actx.createMediaStreamDestination();aout=actx.createGain();src.connect(adest);src.connect(aout);aout.connect(actx.destination);}
+const MIMES=['video/mp4;codecs=avc1.640033,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+async function startRecording(name){
+  const mime=MIMES.find(m=>MediaRecorder.isTypeSupported(m))||'';const ext=mime.startsWith('video/mp4')?'mp4':'webm';recName=name+'.'+ext;
+  writer=null;chunks=[];
+  if(window.showSaveFilePicker){const h=await showSaveFilePicker({suggestedName:recName,types:[{description:'動画',accept:{[ext==='mp4'?'video/mp4':'video/webm']:['.'+ext]}}]});writer=await h.createWritable();recName=h.name;}
+  audioGraph();await actx.resume();
+  const stream=new MediaStream([...capStream.getVideoTracks(),...adest.stream.getAudioTracks()]);
+  const hd=$('q').value==='hd';
+  rec=new MediaRecorder(stream,{mimeType:mime||undefined,videoBitsPerSecond:hd?16e6:40e6,audioBitsPerSecond:192000});
+  rec.ondataavailable=e=>{if(!e.data||!e.data.size)return;if(writer)wq=wq.then(()=>writer.write(e.data));else chunks.push(e.data);};
+  return rec;
+}
+function stopRecording(){
+  if(!rec)return;const r=rec;rec=null;
+  r.onstop=async()=>{
+    if(writer){await wq;await writer.close();writer=null;$('prepmsg').textContent=`録画を保存しました:${recName}。ずんだもん音声ツールの「第2部のタイムラインを作る.bat」で並べられます。`;}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));a.download=recName;a.click();chunks=[];$('prepmsg').textContent=`録画をダウンロードしました:${recName}。「出力」フォルダに移してください。`;}
+  };
+  if(r.state!=='inactive')r.stop();
+}
 let frameNo=0;
-function loop(){frameNo++;if(playing){const t=now();render(t);if(t>=dur+1.5)stop(true);}else if(frameNo%30===0&&TL)render(+$('seek').value);
+function loop(){frameNo++;if(playing){const t=now();render(t);if(t>=endAt)stop(true);}else if(frameNo%30===0&&TL)render(+$('seek').value);
   if(frameNo%20===0)applyView();   // シートの表示が変わったとき(読み込み直後など)も枠に合わせ直す
   requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-async function play(from,flash){
-  offset=from;render(from);await loading;
+async function play(from,flash,to=Infinity,record=false){
+  offset=from;endAt=Math.min(to,dur+1.5);render(from);await loading;
+  if(record)await startRecording(recBaseName());
   if(flash){document.body.classList.add('rec');const f=$('flash');f.style.transition='none';f.style.opacity='1';await new Promise(r=>setTimeout(r,120));f.style.transition='opacity .25s';f.style.opacity='0';await new Promise(r=>setTimeout(r,400));}
   else document.body.classList.add('rec');
   for(const v of document.querySelectorAll('video'))if(v.classList.contains('on')){try{v.play();}catch(e){}}
-  if($('sound').checked&&audio.src){audio.currentTime=from;await audio.play();}
+  useAudio=!!audio.src&&(record||$('sound').checked);
+  if(aout)aout.gain.value=record?($('sound2').checked?1:0):1;
+  if(useAudio){audio.currentTime=from;await new Promise(r=>{audio.onseeked=r;setTimeout(r,500);});}
+  if(record)rec.start(1000);
+  if(useAudio)await audio.play();
   startAt=performance.now();playing=true;
 }
-function stop(end){playing=false;offset=now();audio.pause();document.body.classList.remove('rec');for(const v of document.querySelectorAll('video'))v.pause();$('seek').value=String(Math.min(dur,offset));showTime();if(end)$('prepmsg').textContent='最後まで再生しました。OBSの録画を止めてください。';}
+function stop(end){playing=false;offset=now();audio.pause();stopRecording();document.body.classList.remove('rec');for(const v of document.querySelectorAll('video'))v.pause();$('seek').value=String(Math.min(dur,offset));showTime();if(end&&how()==='obs')$('prepmsg').textContent='最後まで再生しました。OBSの録画を止めてください。';}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&playing)stop(false);});
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function showTime(){$('seektime').textContent=mmss(+$('seek').value)+' / '+mmss(dur);}
 $('seek').oninput=()=>{showTime();if(!playing)render(+$('seek').value);};
 $('play').onclick=()=>play(+$('seek').value,false);
-$('start').onclick=()=>{$('seek').value='0';play(0,true);};
+let SECS=[];
+function partRange(){const v=$('part').value;if(v==='all')return [0,dur+1.5];const s=SECS[+v];return [s.t0,s.t1+0.8];}
+function recBaseName(){const v=$('part').value;return v==='all'?'第2部_録画':'第2部_録画_'+SECS[+v].t0.toFixed(1)+'s';}
+$('start').onclick=async()=>{
+  const [a,b]=partRange();$('seek').value=String(a);
+  try{await play(a,how()==='obs',b,how()==='browser');}
+  catch(e){document.body.classList.remove('rec');playing=false;$('prepmsg').innerHTML='<span class="warn">録画を始められませんでした('+(e.message||e)+')。</span>';}
+};
 
 /* ---------- フォルダを選ぶ ---------- */
 $('pick').onchange=async e=>{
@@ -274,6 +339,8 @@ $('pick').onchange=async e=>{
     const miss=TL.log.filter(x=>!x[2]).length;
     $('pickmsg').innerHTML=`読み込みました:第2部 ${mmss(dur)}・画面の指示 ${TL.log.length}か所`+(af?'':'<br><span class="warn">第2部_通し.wav が見つかりません(音声なしで進みます)。</span>')+(miss?`<br><span class="warn">見つからない画像・機種が ${miss} か所あります(赤い行)。</span>`:'');
     $('list').replaceChildren(...TL.log.map(([t,c,ok])=>{const d=document.createElement('div');if(!ok)d.className='miss';const b=document.createElement('b');b.textContent=mmss(t);const s=document.createElement('span');s.textContent=c;d.append(b,s);return d;}));
+    SECS=Array.isArray(data.sections)?data.sections.filter(x=>x&&Number.isFinite(x.t0)&&Number.isFinite(x.t1)):[];
+    $('part').replaceChildren(new Option('第2部を全部('+mmss(dur)+')','all'),...SECS.map((x,i)=>new Option(x.title.replace(/[((]約.*?[))]/,'')+'('+mmss(x.t0)+'〜'+mmss(x.t1)+')',String(i))));
     $('seek').max=String(dur);$('seek').disabled=false;showTime();$('prep').disabled=!S;
   }catch(err){$('pickmsg').innerHTML='<span class="warn">'+(err.message||err)+'</span>';}
 };
@@ -285,7 +352,7 @@ $('prep').onclick=async()=>{
     wantProduct=null;render(0);await loading;
     const d3=ev('dim3');
     $('prepmsg').textContent=d3?'準備ができました。温度が落ち着いたら録画を始めてください。':'3Dにできませんでした(このブラウザでWebGPUが使えないか、確認で「いいえ」を選んだため)。2Dのまま録画することもできます。';
-    $('start').disabled=false;$('play').disabled=false;
+    prepared=true;updateStart();$('play').disabled=false;
   }catch(err){$('prepmsg').innerHTML='<span class="warn">'+(err.message||err)+'</span>';}
   finally{$('prep').disabled=false;}
 };
