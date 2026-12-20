@@ -98,11 +98,11 @@ body.rec{cursor:none}
     <label><input type="radio" name="how" value="browser"> このブラウザで録る</label>
   </div>
   <div id="how-obs">
-    <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Escで止まります。</p>
+    <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Esc(またはQ)で途中で止まります。</p>
     <div class="row"><label><input type="checkbox" id="sound" checked> 音声も流す(OBSでデスクトップ音声を録る場合)</label></div>
   </div>
   <div id="how-browser" hidden>
-    <p class="muted">ブラウザを全画面(F11)にしてから「録画の準備」を押し、出てきた画面で「このタブ」を選んで共有します。次に「収録開始」を押すと保存先を聞かれるので、ずんだもん音声ツールの「出力」フォルダを選んでください(ファイル名はそのままにすると、タイムラインを作るときに自動で正しい位置に並びます)。Escで止まります。</p>
+    <p class="muted">ブラウザを全画面(F11)にしてから「録画の準備」を押し、出てきた画面で「このタブ」を選んで共有します。次に「収録開始」を押すと保存先を聞かれるので、ずんだもん音声ツールの「出力」フォルダを選んでください(ファイル名はそのままにすると、タイムラインを作るときに自動で正しい位置に並びます)。Esc(またはQ)で途中で止めると、そこまでが保存されます。</p>
     <div class="row">
       <button id="cap">録画の準備</button>
       <label>画質 <select id="q"><option value="4k">4K(3840×2160)</option><option value="hd">フルHD(1920×1080)</option></select></label>
@@ -338,7 +338,7 @@ $('cap').onclick=async()=>{
     capStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60},width:{ideal:hd?1920:3840},height:{ideal:hd?1080:2160}},audio:false,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude'});
     const tr=capStream.getVideoTracks()[0];
     if(window.CropTarget&&tr.cropTo){try{await tr.cropTo(await CropTarget.fromElement($('screen')));}catch(e){}}   // 16:9の画面だけを録る
-    tr.onended=()=>{capStream=null;$('capmsg').textContent='共有が止まりました。もう一度「録画の準備」を押してください。';updateStart();};
+    tr.onended=()=>{capStream=null;if(playing)stop(false);$('capmsg').textContent='共有が止まりました(録画していた分は保存されます)。もう一度録るときは「録画の準備」を押してください。';updateStart();};   // Chromeの「共有を停止」でも録画を止めて保存
     const st=tr.getSettings();$('capmsg').textContent=`準備ができました(${st.width||'?'}×${st.height||'?'}・最大${Math.round(st.frameRate||0)}fps)。`;
   }catch(e){capStream=null;$('capmsg').innerHTML='<span class="warn">共有できませんでした('+(e.message||e)+')。</span>';}
   updateStart();
@@ -383,7 +383,7 @@ async function play(from,flash,to=Infinity,record=false){
   startAt=performance.now();playing=true;
 }
 function stop(end){playing=false;offset=now();audio.pause();stopRecording();document.body.classList.remove('rec');for(const v of document.querySelectorAll('video'))v.pause();$('seek').value=String(Math.min(dur,offset));showTime();if(end&&how()==='obs')$('prepmsg').textContent='最後まで再生しました。OBSの録画を止めてください。';}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&playing)stop(false);});
+addEventListener('keydown',e=>{if((e.key==='Escape'||e.key==='q'||e.key==='Q')&&playing){e.preventDefault();stop(false);}});   // Esc か Q で止める
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function showTime(){$('seektime').textContent=mmss(+$('seek').value)+' / '+mmss(dur);}
 $('seek').oninput=()=>{showTime();if(!playing)render(+$('seek').value);};
