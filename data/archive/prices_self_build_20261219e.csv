@@ -1,0 +1,4 @@
+﻿日付,カテゴリ,製品ID,製品名,型番,区分,容量,店舗,購入可能価格(税込),在庫状況,購入可否,商品URL,備考
+2026-12-19,OS,os-windows-11-home,Windows 11 Home,Windows 11 Home,,,Amazon,14886,在庫あり,購入可,,運営者がAmazonで確認し手入力
+2026-12-19,CPUクーラー,cooler-pccooler-rz620pro-tc,PCCOOLER CPS RZ620Pro TC BK,RZ620Pro TC BK,空冷(デュアルタワー),,運営者確認,9000,在庫あり,購入可,,運営者が確認し手入力(店舗の記録なし)
+2026-12-19,CPUクーラー,cooler-jonsbo-cr-1400-evo,JONSBO CR-1400 EVO,CR-1400 EVO,空冷(シングルタワー),,運営者確認,5500,在庫あり,購入可,,運営者が確認し手入力(店舗の記録なし)
