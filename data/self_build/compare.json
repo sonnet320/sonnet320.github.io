@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "source": "config.json",
  "order": [
   "CPU",
@@ -108,6 +108,8 @@
   "cpu-ryzen-7-9800x3d": {
    "key": "cpu-ryzen-7-9800x3d",
    "usedBy": [
+    "tsukumo-ge7a-l261bh-cp8-20261220",
+    "tsukumo-ge7a-l261bh-cp7-20261220",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
     "frontier-frghlmb650-ws1216-tcg-20261218",
     "frontier-frghlab850-ws1217-20261218",
@@ -146,7 +148,8 @@
   "cooler-cooler-master-hyper-212-3dhp": {
    "key": "cooler-cooler-master-hyper-212-3dhp",
    "usedBy": [
-    "tsukumo-0409093060012-20261218"
+    "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-l261bh-cp7-20261220"
    ],
    "category": "CPUクーラー",
    "label": "Cooler Master Hyper 212 3DHP",
@@ -163,7 +166,8 @@
   "cooler-deepcool-ak400": {
    "key": "cooler-deepcool-ak400",
    "usedBy": [
-    "applied-katamen-453411-20261218"
+    "applied-katamen-453411-20261218",
+    "tsukumo-ge7a-l261bh-cp8-20261220"
    ],
    "category": "CPUクーラー",
    "label": "DeepCool AK400",
@@ -327,7 +331,9 @@
   "mb-asus-tuf-gaming-b850-plus-wifi": {
    "key": "mb-asus-tuf-gaming-b850-plus-wifi",
    "usedBy": [
-    "tsukumo-0409093060012-20261218"
+    "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-l261bh-cp8-20261220",
+    "tsukumo-ge7a-l261bh-cp7-20261220"
    ],
    "category": "マザーボード",
    "label": "ASUS TUF GAMING B850-PLUS WIFI",
@@ -431,6 +437,8 @@
    "usedBy": [
     "frontier-frghlab850-ws1219-20261218",
     "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-l261bh-cp8-20261220",
+    "tsukumo-ge7a-l261bh-cp7-20261220",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlb860k-ws1217-20261219",
@@ -507,6 +515,7 @@
   "gpu-rtx-5070": {
    "key": "gpu-rtx-5070",
    "usedBy": [
+    "tsukumo-ge7a-l261bh-cp7-20261220",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlb860k-ws1217-20261219",
     "frontier-frghlab850-ws1220-20261219"
@@ -710,6 +719,7 @@
   "gpu-rx-9070-xt": {
    "key": "gpu-rx-9070-xt",
    "usedBy": [
+    "tsukumo-ge7a-l261bh-cp8-20261220",
     "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
     "frontier-frghlmb650-ws1216-tcg-20261218"
@@ -757,6 +767,8 @@
     "applied-katamen-453411-20261218",
     "frontier-frghlab850-ws1219-20261218",
     "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-l261bh-cp8-20261220",
+    "tsukumo-ge7a-l261bh-cp7-20261220",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlb860k-ws1217-20261219",
@@ -880,7 +892,9 @@
   "eq-psu-750w-gold": {
    "key": "eq-psu-750w-gold",
    "usedBy": [
-    "tsukumo-0409093060012-20261218"
+    "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-l261bh-cp8-20261220",
+    "tsukumo-ge7a-l261bh-cp7-20261220"
    ],
    "category": "電源",
    "label": "750W 80PLUS GOLD",
@@ -1053,6 +1067,8 @@
     "frontier-frghlb550-gbf-20261123",
     "frontier-frghlab850-ws1219-20261218",
     "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-l261bh-cp8-20261220",
+    "tsukumo-ge7a-l261bh-cp7-20261220",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlb860k-ws1217-20261219",
     "frontier-frghlb860k-ws1218-20261219",
@@ -1095,6 +1111,8 @@
     "applied-katamen-453411-20261218",
     "frontier-frghlab850-ws1219-20261218",
     "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-l261bh-cp8-20261220",
+    "tsukumo-ge7a-l261bh-cp7-20261220",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlb860k-ws1217-20261219",
@@ -1506,6 +1524,128 @@
      "kind": "shipping"
     }
    ]
+  },
+  {
+   "id": "tsukumo-ge7a-l261bh-cp8-20261220",
+   "tier": "40",
+   "name": "Ryzen 7 9800X3D＋RX 9070 XT 16GB",
+   "shop": "ツクモ",
+   "model": "G-GEAR GE7A-L261BH/CP8",
+   "grade": "標準構成",
+   "price": 389980,
+   "priceDate": "2026-12-20",
+   "url": "",
+   "priceNote": "税込・送料無料・2026-12-20 作者の確認",
+   "saleNote": "",
+   "parts": [
+    {
+     "category": "CPU",
+     "written": "Ryzen 7 9800X3D",
+     "slot": "cpu-ryzen-7-9800x3d"
+    },
+    {
+     "category": "CPUクーラー",
+     "written": "DeepCool AK400",
+     "slot": "cooler-deepcool-ak400"
+    },
+    {
+     "category": "マザーボード",
+     "written": "ASUS TUF GAMING B850-PLUS WIFI(ATX)",
+     "slot": "mb-asus-tuf-gaming-b850-plus-wifi"
+    },
+    {
+     "category": "メモリ",
+     "written": "DDR5-5600 32GB(16GB×2)",
+     "slot": "mem-ddr5-32gb"
+    },
+    {
+     "category": "GPU",
+     "written": "Radeon RX 9070 XT 16GB(3スロット厚)",
+     "slot": "gpu-rx-9070-xt"
+    },
+    {
+     "category": "SSD",
+     "written": "KIOXIA EXCERIA BASIC 1TB(M.2 NVMe Gen4)",
+     "slot": "ssd-gen4-1tb"
+    },
+    {
+     "category": "電源",
+     "written": "CWT GPW750SB 750W 80PLUS GOLD",
+     "slot": "eq-psu-750w-gold"
+    },
+    {
+     "category": "ケース",
+     "written": "G-GEAR プレミアムミドルタワーケース(66JD)",
+     "slot": "fixed-case-bto-only"
+    },
+    {
+     "category": "OS",
+     "written": "Windows 11 Home(どのBTOにも付属)",
+     "slot": "os-windows-11-home"
+    }
+   ],
+   "options": []
+  },
+  {
+   "id": "tsukumo-ge7a-l261bh-cp7-20261220",
+   "tier": "40",
+   "name": "Ryzen 7 9800X3D＋RTX 5070 12GB",
+   "shop": "ツクモ",
+   "model": "G-GEAR GE7A-L261BH/CP7",
+   "grade": "標準構成",
+   "price": 389980,
+   "priceDate": "2026-12-20",
+   "url": "",
+   "priceNote": "税込・送料無料・2026-12-20 作者の確認",
+   "saleNote": "",
+   "parts": [
+    {
+     "category": "CPU",
+     "written": "Ryzen 7 9800X3D",
+     "slot": "cpu-ryzen-7-9800x3d"
+    },
+    {
+     "category": "CPUクーラー",
+     "written": "CoolerMaster Hyper 212 3DHP Black(空冷)",
+     "slot": "cooler-cooler-master-hyper-212-3dhp"
+    },
+    {
+     "category": "マザーボード",
+     "written": "ASUS TUF GAMING B850-PLUS WIFI(ATX)",
+     "slot": "mb-asus-tuf-gaming-b850-plus-wifi"
+    },
+    {
+     "category": "メモリ",
+     "written": "DDR5-5600 32GB(16GB×2)",
+     "slot": "mem-ddr5-32gb"
+    },
+    {
+     "category": "GPU",
+     "written": "GeForce RTX 5070 12GB(2スロット)",
+     "slot": "gpu-rtx-5070"
+    },
+    {
+     "category": "SSD",
+     "written": "Lexar NM790 1TB(LNM790X001T-RNNNG、M.2 NVMe Gen4)",
+     "slot": "ssd-gen4-1tb"
+    },
+    {
+     "category": "電源",
+     "written": "CWT GPW750SB 750W 80PLUS GOLD",
+     "slot": "eq-psu-750w-gold"
+    },
+    {
+     "category": "ケース",
+     "written": "G-GEAR プレミアムミドルタワーケース(66JD)",
+     "slot": "fixed-case-bto-only"
+    },
+    {
+     "category": "OS",
+     "written": "Windows 11 Home(どのBTOにも付属)",
+     "slot": "os-windows-11-home"
+    }
+   ],
+   "options": []
   },
   {
    "id": "ark-ag-ag8c1tb65mrd7g-ac2-20261218",

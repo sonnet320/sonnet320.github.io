@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "sheet-v74-cpucurve",
+  "mode": "2d",
+  "computedAt": "2026-12-20T00:22:00.542Z",
+  "simulatedSeconds": 8,
+  "settled": true,
+  "state": {
+    "title": "ツクモ G-GEAR GE7A-L261BH/CP8",
+    "price": "¥389,980",
+    "note": "税込389,980円・送料無料(作者の確認、2026-12-20。ツクモのページは開いていない)。Wi-Fi 7・Bluetooth 5.4・2.5GbE。",
+    "specs": [
+      {
+        "label": "CPU",
+        "name": "Ryzen 7 9800X3D",
+        "detail": "8コア16スレッド・定格4.7GHz・最大5.2GHz・L3 96MB"
+      },
+      {
+        "label": "クーラー",
+        "name": "DeepCool AK400(R-AK400-BKNNMN-G-1、空冷)",
+        "detail": "120mm PWMファン・ヒートパイプ式"
+      },
+      {
+        "label": "GPU",
+        "name": "Radeon RX 9070 XT 16GB",
+        "detail": "3スロット厚・GPUサポートホルダー付き。メーカー・型番は記載なし。計算は汎用3ファン形状の仮定"
+      },
+      {
+        "label": "メモリ",
+        "name": "DDR5-5600 32GB(16GB×2)",
+        "detail": "4スロット中2空き・最大256GB"
+      },
+      {
+        "label": "SSD",
+        "name": "KIOXIA EXCERIA BASIC 1TB(M.2 NVMe Gen4)",
+        "detail": "読込最大7200MB/s・書込最大6600MB/s"
+      },
+      {
+        "label": "マザボ",
+        "name": "ASUS TUF GAMING B850-PLUS WIFI(ATX、AMD B850)",
+        "detail": "Wi-Fi 7・Bluetooth 5.4・2.5GbE"
+      },
+      {
+        "label": "電源",
+        "name": "CWT GPW750SB 750W 80PLUS GOLD",
+        "detail": "ATX 3.1・12V-2x6"
+      },
+      {
+        "label": "ケース",
+        "name": "G-GEAR プレミアムミドルタワーケース(66JD)",
+        "detail": "幅230×奥行445×高さ460mm(本体のみ、突起物含まず)、約14kg / シートのケース「66JD」で計算"
+      },
+      {
+        "label": "前面ファン",
+        "name": "120mm ×1",
+        "detail": "吸気と仮定。型番・性能は一般的な付属ファンの値"
+      },
+      {
+        "label": "背面ファン",
+        "name": "120mm ×1",
+        "detail": "排気と仮定。型番・性能は一般的な付属ファンの値"
+      }
+    ],
+    "board": "atx",
+    "cooler": "air",
+    "radSize": 360,
+    "radPos": "top",
+    "coolerTdp": 213,
+    "gpuSlots": 2.2,
+    "gpuLen": 301,
+    "gpuCooler": "flow",
+    "coolerBrand": "DeepCool",
+    "coolerModel": "dc-ak400",
+    "coolerCustom": {
+      "type": "air",
+      "pipes": 4,
+      "fans": 1,
+      "fs": 120,
+      "h": 148,
+      "rad": 360,
+      "thick": 27,
+      "tdp": 235
+    },
+    "gpuBrand": "generic",
+    "gpuModel": "c3",
+    "gpuCustom": {
+      "L": 300,
+      "H": 125,
+      "T": 50,
+      "fans": 3,
+      "type": "flow",
+      "power": null,
+      "vc": false,
+      "rpm": null
+    },
+    "gpuRpm": {},
+    "panels": {
+      "front": "mesh",
+      "top": "mesh",
+      "rear": "vent",
+      "bottom": "fanonly",
+      "side": "closed"
+    },
+    "psuArea": {
+      "shroud": "mesh",
+      "side": "closed",
+      "bottom": "mesh"
+    },
+    "caseType": "standard",
+    "openFrame": false,
+    "clearance": 25,
+    "vrmHs": "auto",
+    "vrmPh": null,
+    "vrmAmp": null,
+    "fanModel": "gen120",
+    "ver": 5,
+    "pricing": {
+      "other": 0,
+      "base": {
+        "price": 389980,
+        "parts": 401900,
+        "pv": "2026-12-19"
+      },
+      "show": true,
+      "track": {
+        "cats": {
+          "cpu": "daily",
+          "gpu": "daily",
+          "gpucard": "weekly",
+          "mem": "daily",
+          "ssd": "daily",
+          "mb": "weekly",
+          "cooler": "weekly",
+          "psu": "weekly",
+          "fan": "weekly"
+        },
+        "shops": 3
+      }
+    },
+    "card": {
+      "model": "none",
+      "off": 5,
+      "gap": null,
+      "L": 151,
+      "H": 121,
+      "T": 22,
+      "W": null
+    },
+    "radFan": {
+      "model": null,
+      "rpm": null,
+      "for": null
+    },
+    "caseDim": {
+      "preset": "gg66jd",
+      "d": 445,
+      "h": 460,
+      "w": 230
+    },
+    "room": 25,
+    "cpuLoad": 60,
+    "cpuMode": "game",
+    "cpuManualW": null,
+    "gpuLoad": 90,
+    "gpuFan": {
+      "mode": "auto",
+      "pct": 60
+    },
+    "fanRpm": 70,
+    "mirror": true,
+    "noiseT": 25,
+    "noiseSize": "120",
+    "view": {
+      "overlay": "temp",
+      "particles": true,
+      "arrows": true,
+      "cfm": true,
+      "count": 1000,
+      "speed": 0.5,
+      "conf": true,
+      "stage": "spec",
+      "dim": "2d",
+      "panel3d": "real",
+      "flow3d": "smoke"
+    },
+    "criteria": {
+      "cap": true,
+      "v": 3,
+      "cpu": {
+        "t": [
+          60,
+          70,
+          82
+        ],
+        "w": 1
+      },
+      "gpu": {
+        "t": [
+          60,
+          68,
+          78
+        ],
+        "w": 2
+      },
+      "vrm": {
+        "t": [
+          45,
+          60,
+          80
+        ],
+        "w": 1
+      },
+      "intake": {
+        "t": [
+          5.5,
+          7.5,
+          9.5
+        ],
+        "w": 2
+      },
+      "stag": {
+        "t": [
+          3,
+          6,
+          10
+        ],
+        "w": 1
+      },
+      "eff": {
+        "t": [
+          1.6,
+          1.3,
+          1
+        ],
+        "w": 0
+      },
+      "press": {
+        "t": [
+          [
+            0,
+            25
+          ],
+          [
+            -10,
+            50
+          ],
+          [
+            -30,
+            80
+          ]
+        ],
+        "w": 1
+      }
+    },
+    "fans": [
+      {
+        "id": "tsukumo-ge7a-l261bh-cp8-20261220-front-1",
+        "x": 52.5,
+        "y": 250,
+        "a": 0,
+        "size": 120,
+        "rpm": 70,
+        "model": "gg120"
+      },
+      {
+        "id": "tsukumo-ge7a-l261bh-cp8-20261220-rear-1",
+        "x": 462.5,
+        "y": 174,
+        "a": 0,
+        "size": 120,
+        "rpm": 70,
+        "model": "gg120"
+      }
+    ],
+    "gpuT": 45.5,
+    "gpuH": 120.5,
+    "gpuFans": 3,
+    "cFans": 1,
+    "cFanSize": 120,
+    "cFanQ": 0,
+    "cFanP": 0,
+    "radThick": 27,
+    "gpuFanD": null
+  },
+  "evaluation": {
+    "score": 54,
+    "grade": "要改善",
+    "cap": null,
+    "cpu": 77.4,
+    "cpuFan": 85,
+    "cpuFanRpm": 1530,
+    "gpu": 68.9,
+    "gpuFan": 58,
+    "gpuFanRpm": 1960,
+    "gpuFanRpmEst": true,
+    "gpuFanMode": "curve",
+    "noise": {
+      "total": 31.6,
+      "near": 37.6,
+      "example": "静かな部屋だと気づく",
+      "parts": [
+        {
+          "k": "case",
+          "db": 15,
+          "d": "2台"
+        },
+        {
+          "k": "cpu",
+          "db": 25,
+          "d": "1基・約1530rpm"
+        },
+        {
+          "k": "gpu",
+          "db": 29.7,
+          "d": "3基・約1,960rpm(目安)"
+        },
+        {
+          "k": "psu",
+          "db": 22.6,
+          "d": "負荷 約53%"
+        }
+      ],
+      "max": 44.2,
+      "maxNear": 50.2,
+      "maxExample": "会話の邪魔になり始める",
+      "maxParts": [
+        {
+          "k": "case",
+          "db": 22.8,
+          "d": "2台"
+        },
+        {
+          "k": "cpu",
+          "db": 28.6,
+          "d": "1基・約1800rpm"
+        },
+        {
+          "k": "gpu",
+          "db": 44,
+          "d": "3基・約3,400rpm(目安)"
+        },
+        {
+          "k": "psu",
+          "db": 25,
+          "d": "最大の目安"
+        }
+      ]
+    },
+    "vrm": 66.8,
+    "intake": 11.71,
+    "stag": 14,
+    "press": -8.5,
+    "rows": {
+      "cpu": "並",
+      "gpu": "並",
+      "vrm": "並",
+      "intake": "要改善",
+      "stag": "要改善",
+      "press": "良"
+    },
+    "air": {
+      "tIn": 7.26,
+      "cpuT": 11.71,
+      "gpuT": 3.22,
+      "vrmT": 14.39,
+      "vrmV": 0.254,
+      "exT": 12.72,
+      "pIn": 0.008,
+      "stag": 0.14,
+      "fanIn": 21.2,
+      "fanOut": 26.3,
+      "leakIn": 38,
+      "leakOut": 33
+    },
+    "coolQ": 24.6,
+    "gpuQ": 41.1
+  },
+  "conditions": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 82.6,
+    "gpuPower": 275.424
+  },
+  "image": "results/tsukumo-ge7a-l261bh-cp8-20261220.jpg",
+  "calculation": {
+    "settle": 6,
+    "average": 2,
+    "gridMm": 5
+  },
+  "presetId": "tsukumo-ge7a-l261bh-cp8-20261220",
+  "status": "assumed",
+  "note": "仮定による参考計算(2026-12-20):ケースはツクモ G-GEAR プレミアムミドルタワー(66JD)。ファンは提供情報の構成(前面120mm×1・背面120mm×1)で、前面吸気・背面排気と仮定(型番・回転数は仮定)。CPUクーラーはDeepCool AK400。GPUはメーカー・型番不明のため汎用「3連ファン」形状。2Dのみで計算し、3Dでの確認は未実施。実機の温度を保証しません"
+}

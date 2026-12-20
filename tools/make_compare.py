@@ -323,7 +323,7 @@ def main():
                         options.append({'label': f'CPUクーラーを {rule[1].split("(")[0]} に変更', 'price': rule[2]})
                         cool['written'] = f'{rule[1].split("(")[0]}(オプション +{rule[2]:,}円。標準は「{cool["written"]}」)'
                     cool['slot'] = key
-        ship = SHIPPING.get(b.get('shop'))
+        ship = b['shipping'] if 'shipping' in b else SHIPPING.get(b.get('shop'))  # 商品ごとの送料があれば優先(ツクモの送料無料の機種など)
         if ship:
             options.append({'label': '送料', 'price': ship, 'kind': 'shipping'})
         btos.append({k: b.get(k) for k in ('id', 'tier', 'name', 'shop', 'model', 'grade', 'price', 'priceDate', 'url', 'priceNote', 'saleNote')}
