@@ -57,6 +57,7 @@ body.rec{cursor:none}
   <div id="webblank"></div>
   <div class="layer" id="rings"></div>
   <div class="layer" id="notes"></div>
+  <div class="layer" id="mbs"></div>
   <div class="layer" id="media"></div>
   <div id="flash"></div>
   <div id="busy"></div>
@@ -93,7 +94,7 @@ body.rec{cursor:none}
       <label>Webに出すもの <select id="webview"><option value="none">なし(Webはあとで重ねる)</option><option value="card">選んだ機種のカードだけ</option><option value="list">おすすめ一覧</option><option value="both">一覧と結果(2Dの温度)</option></select></label></div>
     <label class="muted">シートの幅 <span id="ratiov"></span></label><input type="range" id="ratio" min="35" max="70" step="1" value="55">
     <label class="muted">Webの文字の大きさ <span id="webzv"></span></label><input type="range" id="webz" min="60" max="240" step="5" value="170">
-    <div class="row"><label><input type="checkbox" id="notesrec" checked> 注釈を録画に入れる</label></div>
+    <div class="row"><label><input type="checkbox" id="notesrec" checked> 注釈を録画に入れる</label><label><input type="checkbox" id="mbrec" checked> マザーボードの写真を録画に入れる</label></div>
     <p class="muted">Webは、シートで見ている機種のカードを自動で選んで映します。注釈はWeb側の下に出ます。「なし」にするとWeb側は空けて録るので、自分で録ったWebの画面を編集で上に重ねてください。注釈を録画に入れないときは、ずんだもん音声ツールのタイムラインの上のトラックに、同じ時刻・同じ位置で注釈の画像が並びます。</p>
   </div>
 
@@ -113,9 +114,12 @@ body.rec{cursor:none}
     <div class="row">
       <button id="cap">録画の準備</button>
       <label>画質 <select id="q"><option value="4k">高画質(40Mbps・4K向け)</option><option value="hd">標準(16Mbps・フルHD向け)</option></select></label>
+      <label>形式 <select id="fmt"><option value="mp4">MP4(H.264)</option><option value="mkv">MKV(H.264・録りながら保存)</option><option value="webm">WebM(VP9)</option></select></label>
+      <label>大きさ <select id="res"><option value="0">画面のまま</option><option value="1440">2560×1440まで</option><option value="1080">1920×1080まで</option></select></label>
       <label><input type="checkbox" id="sound2"> スピーカーからも音を出す</label>
     </div>
     <p id="capmsg" class="muted"></p>
+    <p class="muted">MP4は、録画が終わるまでデータをパソコンのメモリにためて、止めたときにまとめて保存します。第2部を全部(約10分)4Kで録ると数GBになり、保存に失敗して空のファイルになることがあるので、上の「録る範囲」で区切りごとに録るのがおすすめです(タイムラインには自動で正しい位置に並びます)。保存できなかったときは、ここに理由が出ます。MKVは録りながら少しずつ保存しますが、Resolveで読み込めるかは環境によります。</p>
   </div>
   <div class="row"><button class="primary" id="start" disabled>収録開始</button></div>
   <h2>確認用:途中から再生</h2>
@@ -182,7 +186,7 @@ const url=path=>{if(!path)return null;if(urls.has(path))return urls.get(path);co
 function firstMention(tok,a,b,subs){const s=subs.find(x=>x.t0>=a-0.01&&x.t0<b&&x.text.toUpperCase().includes(tok));return s?s.t0:null;}
 function build(data){
   const ev=data.events.slice().sort((x,y)=>x.t-y.t), says=data.says, subs=data.subs;dur=data.duration;
-  const out={product:[],view:[],point:[],media:[],note:[],site:[],log:[]};
+  const out={product:[],view:[],point:[],media:[],note:[],site:[],log:[],mb:(data.mbs||[]).map(([a,d,f])=>[a,a+d,f])};   // マザーボードの写真(ずんだもん音声ツールが時間を決める)
   const shownAt={};
   const groups=[];for(const e of ev){const g=groups[groups.length-1];if(g&&Math.abs(g.t-e.t)<0.01)g.items.push(e);else groups.push({t:e.t,items:[e]});}
   groups.forEach((g,gi)=>{
@@ -236,7 +240,7 @@ const lastAt=(list,t,def)=>{let v=def;for(const x of list){if(x[0]<=t+1e-6)v=x[1
 const within=(list,t)=>list.filter(x=>t>=x[0]&&t<x[1]);
 
 /* ---------- 目的の状態に合わせる ---------- */
-let cur={product:null,view:null,site:false,media:null,note:null,left:false},loading=Promise.resolve(),wantProduct=null;
+let cur={product:null,view:null,site:false,media:null,note:null,mb:null,left:false},loading=Promise.resolve(),wantProduct=null;
 const presets=new Map();
 async function preset(p){if(!presets.has(p.id))presets.set(p.id,fetch(root+p.preset,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('構成データが見つかりません:'+p.preset);return r.json();}));return presets.get(p.id);}
 const withTimeout=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
@@ -301,6 +305,7 @@ function render(t){
   // 注釈の機種がまだシートに映っていなければ(3Dの読み込み中)、映るまで少し待つ(最大4秒)
   const note=nt&&(!nt[3]||nt[3]===loadedProduct||t-nt[0]>4)?nt[2]:(nt&&cur.note&&nt[2]===cur.note?nt[2]:null);
   showIn('notes',note,'note');
+  showIn('mbs',within(TL.mb,t).pop()?.[2]||null,'mb');
   const media=within(TL.media,t).pop()?.[2]||null;showIn('media',media,'media');
   const view=lastAt(TL.view,t,'stage'),left=!!note;
   if(view!==cur.view||left!==cur.left){cur.view=view;cur.left=left;applyView();}
@@ -308,7 +313,7 @@ function render(t){
 }
 
 /* ---------- 左右に分ける ---------- */
-let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card',notes:true,zoom:'case',lead:1.5};
+let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card',notes:true,mbs:true,zoom:'case',lead:1.5};
 try{Object.assign(LAY,JSON.parse(localStorage.getItem(LAYKEY)||'{}'));}catch(e){}
 const sheetRect=()=>{const w=Math.round(W*LAY.ratio/100);return LAY.side==='right'?{x:W-w,y:0,w,h:H}:{x:0,y:0,w,h:H};};
 const webRect=()=>{const sr=sheetRect();return LAY.side==='right'?{x:0,y:0,w:W-sr.w,h:H}:{x:sr.w,y:0,w:W-sr.w,h:H};};
@@ -348,15 +353,16 @@ function siteSelect(id){
 function saveLay(){try{localStorage.setItem(LAYKEY,JSON.stringify(LAY));}catch(e){}}
 function syncLayUI(){
   document.querySelector(`input[name=lay][value=${LAY.mode}]`).checked=true;$('lay-split').hidden=LAY.mode!=='split';
-  $('side').value=LAY.side;$('webview').value=LAY.webview;$('zoom').value=LAY.zoom||'case';$('lead').value=LAY.lead??1.5;$('leadv').textContent=(LAY.lead??1.5)+'秒';$('notesrec').checked=LAY.notes!==false;$('notes').style.visibility=LAY.notes===false?'hidden':'';$('ratio').value=LAY.ratio;$('webz').value=LAY.webz;
+  $('side').value=LAY.side;$('webview').value=LAY.webview;$('zoom').value=LAY.zoom||'case';$('lead').value=LAY.lead??1.5;$('leadv').textContent=(LAY.lead??1.5)+'秒';$('notesrec').checked=LAY.notes!==false;$('notes').style.visibility=LAY.notes===false?'hidden':'';$('mbrec').checked=LAY.mbs!==false;$('mbs').style.visibility=LAY.mbs===false?'hidden':'';$('ratio').value=LAY.ratio;$('webz').value=LAY.webz;
   $('ratiov').textContent=LAY.ratio+'%';$('webzv').textContent=LAY.webz+'%';
 }
 document.querySelectorAll('input[name=lay]').forEach(r=>r.onchange=()=>{LAY.mode=r.value;saveLay();syncLayUI();layoutSite();});
 $('lead').oninput=()=>{LAY.lead=+$('lead').value;saveLay();syncLayUI();};
 $('zoom').onchange=()=>{LAY.zoom=$('zoom').value;saveLay();applyView();};
 $('side').onchange=()=>{LAY.side=$('side').value;saveLay();syncLayUI();layoutSite();};
-$('webview').onchange=()=>{LAY.webview=$('webview').value;if(LAY.webview==='none')LAY.notes=false;saveLay();syncLayUI();layoutSite();setTimeout(()=>siteSelect(siteSel),200);};
+$('webview').onchange=()=>{LAY.webview=$('webview').value;if(LAY.webview==='none'){LAY.notes=false;LAY.mbs=false;}saveLay();syncLayUI();layoutSite();setTimeout(()=>siteSelect(siteSel),200);};
 $('notesrec').onchange=()=>{LAY.notes=$('notesrec').checked;saveLay();syncLayUI();};
+$('mbrec').onchange=()=>{LAY.mbs=$('mbrec').checked;saveLay();syncLayUI();};
 $('ratio').oninput=()=>{LAY.ratio=+$('ratio').value;saveLay();syncLayUI();layoutSite();};
 $('webz').oninput=()=>{LAY.webz=+$('webz').value;saveLay();syncLayUI();layoutSite();setTimeout(()=>siteSelect(siteSel),100);};
 $('site').addEventListener('load',()=>{siteReady=true;siteStyle();setTimeout(()=>siteSelect(wantProduct||siteSel),1500);});
@@ -390,22 +396,45 @@ $('cap').onclick=async()=>{
   updateStart();
 };
 function audioGraph(){if(actx)return;actx=new AudioContext();const src=actx.createMediaElementSource(audio);adest=actx.createMediaStreamDestination();aout=actx.createGain();src.connect(adest);src.connect(aout);aout.connect(actx.destination);}
-const MIMES=['video/mp4;codecs=avc1.640033,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+// MKV(H.264)は録りながら少しずつ保存できる。MP4は終わるまで全部メモリにためるので、長く録ると保存に失敗して空のファイルになることがある
+const FMTS={mkv:['video/x-matroska;codecs=avc1,pcm','video/x-matroska;codecs=avc1,opus','video/x-matroska;codecs=avc1'],
+  mp4:['video/mp4;codecs=avc1.640033,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4'],webm:['video/webm;codecs=vp9,opus','video/webm']};
+const MIMES=[...FMTS.mkv,...FMTS.mp4,...FMTS.webm];
+const extOf=m=>m.startsWith('video/x-matroska')?'mkv':m.startsWith('video/mp4')?'mp4':'webm';
+setTimeout(()=>{if(LAY.fmt&&FMTS[LAY.fmt])$('fmt').value=LAY.fmt;if(LAY.res!=null)$('res').value=LAY.res;
+  $('fmt').onchange=$('res').onchange=()=>{LAY.fmt=$('fmt').value;LAY.res=$('res').value;saveLay();};},0);   // 形式と大きさを覚えておく
+let recBytes=0,recErr=null,recWatch=0;
+window.__rec=()=>[recBytes,rec&&rec.mimeType,rec&&rec.state,String(recErr||'')];   // 確認用
+async function applyRes(){   // 録る大きさの上限(大きすぎるとエンコードに失敗して空のファイルになるPCがある)
+  const tr=capStream&&capStream.getVideoTracks()[0];if(!tr)return;const h=+$('res').value;
+  try{await tr.applyConstraints(h?{height:{max:h},width:{max:Math.round(h*16/9)},frameRate:{max:60}}:{frameRate:{max:60}});}catch(e){}
+}
 async function startRecording(name){
-  const mime=MIMES.find(m=>MediaRecorder.isTypeSupported(m))||'';const ext=mime.startsWith('video/mp4')?'mp4':'webm';recName=name+'.'+ext;
+  await applyRes();
+  const want=$('fmt').value||'mp4';
+  const mime=[...FMTS[want],...MIMES].find(m=>MediaRecorder.isTypeSupported(m))||'';const ext=extOf(mime);recName=name+'.'+ext;
   writer=null;chunks=[];
-  if(window.showSaveFilePicker){const h=await showSaveFilePicker({suggestedName:recName,types:[{description:'動画',accept:{[ext==='mp4'?'video/mp4':'video/webm']:['.'+ext]}}]});writer=await h.createWritable();recName=h.name;}
+  recBytes=0;recErr=null;
+  if(window.showSaveFilePicker){const h=await showSaveFilePicker({suggestedName:recName,types:[{description:'動画',accept:{[{mkv:'video/x-matroska',mp4:'video/mp4',webm:'video/webm'}[ext]]:['.'+ext]}}]});writer=await h.createWritable();recName=h.name;}
   audioGraph();await actx.resume();
   const stream=new MediaStream([...capStream.getVideoTracks(),...adest.stream.getAudioTracks()]);
   const hd=$('q').value==='hd';
   rec=new MediaRecorder(stream,{mimeType:mime||undefined,videoBitsPerSecond:hd?16e6:40e6,audioBitsPerSecond:192000});
-  rec.ondataavailable=e=>{if(!e.data||!e.data.size)return;if(writer)wq=wq.then(()=>writer.write(e.data));else chunks.push(e.data);};
+  rec.ondataavailable=e=>{if(!e.data||!e.data.size)return;recBytes+=e.data.size;
+    if(writer)wq=wq.then(()=>writer&&writer.write(e.data)).catch(err=>{recErr=err;chunks.push(e.data);});else chunks.push(e.data);};
+  rec.onerror=e=>{recErr=e.error||e;};
   return rec;
 }
 function stopRecording(){
   if(!rec)return;const r=rec;rec=null;
+  clearTimeout(recWatch);
   r.onstop=async()=>{
-    if(writer){await wq;await writer.close();writer=null;$('prepmsg').textContent=`録画を保存しました:${recName}。ずんだもん音声ツールの「第2部のタイムラインを作る.bat」で並べられます。`;}
+    if(!recBytes){if(writer){try{await writer.abort();}catch(e){}writer=null;}chunks=[];
+      $('prepmsg').innerHTML='<span class="warn">録画のデータが届かなかったため、保存できませんでした'+(recErr?'('+(recErr.message||recErr.name||recErr)+')':'')+'。</span>「形式」や「大きさ」を変えて、もう一度「収録開始」を押してください。';return;}
+    if(writer){try{await wq;await writer.close();}catch(e){recErr=e;}writer=null;
+      if(recErr&&chunks.length){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));a.download=recName;a.click();chunks=[];
+        $('prepmsg').innerHTML='<span class="warn">保存先への書き込みに失敗したので、ダウンロードに切り替えました('+(recErr.message||recErr)+')。</span>';return;}
+      $('prepmsg').textContent=`録画を保存しました:${recName}(${(recBytes/1048576).toFixed(0)}MB)。ずんだもん音声ツールの「第2部のタイムラインを作る.bat」で並べられます。`;}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));a.download=recName;a.click();chunks=[];$('prepmsg').textContent=`録画をダウンロードしました:${recName}。「出力」フォルダに移してください。`;}
   };
   if(r.state!=='inactive')r.stop();
@@ -424,7 +453,11 @@ async function play(from,flash,to=Infinity,record=false){
   useAudio=!!audio.src&&(record||$('sound').checked);
   if(aout)aout.gain.value=record?($('sound2').checked?1:0):1;
   if(useAudio){audio.currentTime=from;await new Promise(r=>{audio.onseeked=r;setTimeout(r,500);});}
-  if(record)rec.start(1000);
+  if(record){rec.start(1000);
+    // 数秒たってもデータが来なければ、このPCではこの形式・大きさが録れないので止めて切り替える
+    if(!rec.mimeType.startsWith('video/mp4'))recWatch=setTimeout(()=>{if(!playing||recBytes)return;stop(false);
+      if($('fmt').value==='mkv')$('fmt').value='mp4';else if($('res').value==='0')$('res').value='1440';else if($('res').value==='1440')$('res').value='1080';LAY.fmt=$('fmt').value;LAY.res=$('res').value;saveLay();
+      setTimeout(()=>{$('prepmsg').innerHTML='<span class="warn">録画のデータが来なかったので止めました'+(recErr?'('+(recErr.message||recErr.name||recErr)+')':'')+'。</span>形式を「'+$('fmt').selectedOptions[0].text+'」、大きさを「'+$('res').selectedOptions[0].text+'」に変えたので、もう一度「収録開始」を押してください。';},300);},8000);}
   if(useAudio)await audio.play();
   startAt=performance.now();playing=true;
 }
