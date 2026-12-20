@@ -1,0 +1,832 @@
+{
+ "page": "check-3d",
+ "at": "2026-12-20T05:12:27.934Z",
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/19.39161.4 Chrome/156.0.8078.129 Safari/537.36 MSIX",
+ "opts": {
+  "settle": 6,
+  "avg": 2
+ },
+ "rows": [
+  {
+   "id": "applied-katamen-453409-20261218",
+   "name": "アプライド Ryzen 7 5700X＋RX 9060 XT 16GB",
+   "saved": {
+    "vrm": 50.6,
+    "cpu": 60.3,
+    "gpu": 65.1,
+    "grade": "良",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 57.024,
+    "gpuPower": 144.95999999999998
+   },
+   "d2": {
+    "vrm": 50.6,
+    "cpu": 60.3,
+    "gpu": 65.1,
+    "grade": "良",
+    "score": 80,
+    "vrmV": 0.311,
+    "vrmT": 5.63,
+    "tIn": 4.03,
+    "intake": 6.52
+   },
+   "d3": {
+    "vrm": 61.5,
+    "cpu": 58.8,
+    "gpu": 62.4,
+    "grade": "良",
+    "score": 87,
+    "vrmV": 0.279,
+    "vrmT": 13.26,
+    "tIn": 4.75,
+    "intake": 4.84,
+    "vmax": 5.867562294006348
+   }
+  },
+  {
+   "id": "ark-ag-ar8b1tb55mrd6x-afm-20261218",
+   "name": "アーク Ryzen 7 5700X＋RX 9060 XT 16GB",
+   "saved": {
+    "vrm": 51.3,
+    "cpu": 54.1,
+    "gpu": 60.6,
+    "grade": "良",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 57.024,
+    "gpuPower": 144.95999999999998
+   },
+   "d2": {
+    "vrm": 51.3,
+    "cpu": 54.1,
+    "gpu": 60.6,
+    "grade": "良",
+    "score": 89,
+    "vrmV": 0.31,
+    "vrmT": 6.38,
+    "tIn": 2.4,
+    "intake": 3.55
+   },
+   "d3": {
+    "vrm": 48.2,
+    "cpu": 53.6,
+    "gpu": 57.7,
+    "grade": "優",
+    "score": 96,
+    "vrmV": 0.805,
+    "vrmT": 5.35,
+    "tIn": 2.04,
+    "intake": 2.7,
+    "vmax": 5.076635837554932
+   }
+  },
+  {
+   "id": "frontier-frghlb550-gbf-20261123",
+   "name": "FRONTIER Ryzen 7 5700X＋RX 9060 XT 16GB",
+   "saved": {
+    "vrm": 51.5,
+    "cpu": 59.2,
+    "gpu": 60.9,
+    "grade": "良",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 57.024,
+    "gpuPower": 144.95999999999998
+   },
+   "d2": {
+    "vrm": 51.5,
+    "cpu": 59.2,
+    "gpu": 60.9,
+    "grade": "良",
+    "score": 85,
+    "vrmV": 0.343,
+    "vrmT": 6.56,
+    "tIn": 3.32,
+    "intake": 5.92
+   },
+   "d3": {
+    "vrm": 51,
+    "cpu": 58.6,
+    "gpu": 59.2,
+    "grade": "良",
+    "score": 86,
+    "vrmV": 0.38,
+    "vrmT": 4.66,
+    "tIn": 3.02,
+    "intake": 4.81,
+    "vmax": 5.387345314025879
+   }
+  },
+  {
+   "id": "applied-katamen-453411-20261218",
+   "name": "アプライド Ryzen 7 5700X＋RTX 5060 Ti 16GB",
+   "saved": {
+    "vrm": 50.8,
+    "cpu": 60.3,
+    "gpu": 76.3,
+    "grade": "並",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 57.024,
+    "gpuPower": 163.07999999999998
+   },
+   "d2": {
+    "vrm": 50.8,
+    "cpu": 60.3,
+    "gpu": 76.3,
+    "grade": "並",
+    "score": 74,
+    "vrmV": 0.343,
+    "vrmT": 5.85,
+    "tIn": 4.58,
+    "intake": 6.86
+   },
+   "d3": {
+    "vrm": 61.7,
+    "cpu": 59.3,
+    "gpu": 75,
+    "grade": "良",
+    "score": 76,
+    "vrmV": 0.262,
+    "vrmT": 13.09,
+    "tIn": 5.78,
+    "intake": 5.9,
+    "vmax": 8.455504417419434
+   }
+  },
+  {
+   "id": "frontier-frghlab850-ws1219-20261218",
+   "name": "FRONTIER Ryzen 7 9700X＋RX 9070 GRE 12GB",
+   "saved": {
+    "vrm": 58.5,
+    "cpu": 68.8,
+    "gpu": 58.7,
+    "grade": "良",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 86,
+    "gpuPower": 199.32
+   },
+   "d2": {
+    "vrm": 58.5,
+    "cpu": 68.8,
+    "gpu": 58.7,
+    "grade": "良",
+    "score": 83,
+    "vrmV": 0.414,
+    "vrmT": 5.14,
+    "tIn": 3.77,
+    "intake": 6.35
+   },
+   "d3": {
+    "vrm": 56.6,
+    "cpu": 68.9,
+    "gpu": 58.4,
+    "grade": "良",
+    "score": 81,
+    "vrmV": 0.542,
+    "vrmT": 3.83,
+    "tIn": 4.37,
+    "intake": 6.68,
+    "vmax": 9.023767471313477
+   }
+  },
+  {
+   "id": "tsukumo-0409093060012-20261218",
+   "name": "ツクモ Ryzen 7 9700X＋RX 9070 GRE 12GB",
+   "saved": {
+    "vrm": 61,
+    "cpu": 71.4,
+    "gpu": 58.3,
+    "grade": "並",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 86,
+    "gpuPower": 199.32
+   },
+   "d2": {
+    "vrm": 61,
+    "cpu": 71.4,
+    "gpu": 58.3,
+    "grade": "並",
+    "score": 69,
+    "vrmV": 0.365,
+    "vrmT": 7.65,
+    "tIn": 5.2,
+    "intake": 8.26
+   },
+   "d3": {
+    "vrm": 64.5,
+    "cpu": 72.9,
+    "gpu": 63.9,
+    "grade": "並",
+    "score": 55,
+    "vrmV": 0.33,
+    "vrmT": 8.22,
+    "tIn": 9.12,
+    "intake": 11.69,
+    "vmax": 9.640606880187988
+   }
+  },
+  {
+   "id": "tsukumo-ge7a-l261bh-cp8-20261220",
+   "name": "ツクモ Ryzen 7 9800X3D＋RX 9070 XT 16GB",
+   "saved": {
+    "vrm": 66.8,
+    "cpu": 77.4,
+    "gpu": 68.9,
+    "grade": "要改善",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 82.6,
+    "gpuPower": 275.424
+   },
+   "d2": {
+    "vrm": 66.8,
+    "cpu": 77.4,
+    "gpu": 68.9,
+    "grade": "要改善",
+    "score": 54,
+    "vrmV": 0.254,
+    "vrmT": 14.39,
+    "tIn": 7.26,
+    "intake": 11.71
+   },
+   "d3": {
+    "vrm": 73.6,
+    "cpu": 80.4,
+    "gpu": 68.1,
+    "grade": "要改善",
+    "score": 44,
+    "vrmV": 0.261,
+    "vrmT": 16.44,
+    "tIn": 8.08,
+    "intake": 15.01,
+    "vmax": 7.7433695793151855
+   }
+  },
+  {
+   "id": "tsukumo-ge7a-l261bh-cp7-20261220",
+   "name": "ツクモ Ryzen 7 9800X3D＋RTX 5070 12GB",
+   "saved": {
+    "vrm": 63.3,
+    "cpu": 75.6,
+    "gpu": 72.8,
+    "grade": "並",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 82.6,
+    "gpuPower": 226.49999999999997
+   },
+   "d2": {
+    "vrm": 63.3,
+    "cpu": 75.6,
+    "gpu": 72.8,
+    "grade": "並",
+    "score": 63,
+    "vrmV": 0.252,
+    "vrmT": 10.95,
+    "tIn": 5.98,
+    "intake": 8.9
+   },
+   "d3": {
+    "vrm": 69.4,
+    "cpu": 77.4,
+    "gpu": 73.1,
+    "grade": "要改善",
+    "score": 51,
+    "vrmV": 0.269,
+    "vrmT": 12.54,
+    "tIn": 7.89,
+    "intake": 11.35,
+    "vmax": 8.037389755249023
+   }
+  },
+  {
+   "id": "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
+   "name": "アーク Ryzen 7 9800X3D＋RX 9070 GRE 12GB",
+   "saved": {
+    "vrm": 62,
+    "cpu": 69.7,
+    "gpu": 59.1,
+    "grade": "良",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 82.6,
+    "gpuPower": 199.32
+   },
+   "d2": {
+    "vrm": 62,
+    "cpu": 69.7,
+    "gpu": 59.1,
+    "grade": "良",
+    "score": 80,
+    "vrmV": 0.209,
+    "vrmT": 9.59,
+    "tIn": 3.5,
+    "intake": 5.7
+   },
+   "d3": {
+    "vrm": 60.3,
+    "cpu": 69.2,
+    "gpu": 56.4,
+    "grade": "良",
+    "score": 85,
+    "vrmV": 0.613,
+    "vrmT": 9.11,
+    "tIn": 2.85,
+    "intake": 5.75,
+    "vmax": 10.28577995300293
+   }
+  },
+  {
+   "id": "frontier-frghlb860-ws1219-20261218",
+   "name": "FRONTIER Core Ultra 5 250KF Plus＋RTX 5070 12GB",
+   "saved": {
+    "vrm": 63,
+    "cpu": 65.2,
+    "gpu": 71.1,
+    "grade": "良",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 103.03200000000001,
+    "gpuPower": 226.49999999999997
+   },
+   "d2": {
+    "vrm": 63,
+    "cpu": 65.2,
+    "gpu": 71.1,
+    "grade": "良",
+    "score": 77,
+    "vrmV": 0.453,
+    "vrmT": 5.12,
+    "tIn": 4.66,
+    "intake": 6.96
+   },
+   "d3": {
+    "vrm": 72.5,
+    "cpu": 64.7,
+    "gpu": 69.7,
+    "grade": "良",
+    "score": 75,
+    "vrmV": 0.322,
+    "vrmT": 11.1,
+    "tIn": 5.23,
+    "intake": 6.17,
+    "vmax": 8.730396270751953
+   }
+  },
+  {
+   "id": "frontier-frghlb860k-ws1217-20261219",
+   "name": "FRONTIER Core Ultra 7 270K Plus＋RTX 5070 12GB",
+   "saved": {
+    "vrm": 66.7,
+    "cpu": 70.8,
+    "gpu": 71.2,
+    "grade": "並",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 104,
+    "gpuPower": 226.49999999999997
+   },
+   "d2": {
+    "vrm": 66.7,
+    "cpu": 70.8,
+    "gpu": 71.2,
+    "grade": "並",
+    "score": 73,
+    "vrmV": 0.375,
+    "vrmT": 8.56,
+    "tIn": 5.27,
+    "intake": 7.98
+   },
+   "d3": {
+    "vrm": 71.3,
+    "cpu": 70.1,
+    "gpu": 69.6,
+    "grade": "並",
+    "score": 73,
+    "vrmV": 0.347,
+    "vrmT": 10.29,
+    "tIn": 5.34,
+    "intake": 6.53,
+    "vmax": 8.570425033569336
+   }
+  },
+  {
+   "id": "frontier-frghlb860k-ws1218-20261219",
+   "name": "FRONTIER Core Ultra 7 270K Plus＋Radeon RX 9070 XT 16GB",
+   "saved": {
+    "vrm": 69.7,
+    "cpu": 72.3,
+    "gpu": 67.2,
+    "grade": "並",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 104,
+    "gpuPower": 275.424
+   },
+   "d2": {
+    "vrm": 69.7,
+    "cpu": 72.3,
+    "gpu": 67.2,
+    "grade": "並",
+    "score": 70,
+    "vrmV": 0.378,
+    "vrmT": 11.57,
+    "tIn": 6.37,
+    "intake": 9.74
+   },
+   "d3": {
+    "vrm": 72.1,
+    "cpu": 72.4,
+    "gpu": 65.6,
+    "grade": "並",
+    "score": 69,
+    "vrmV": 0.356,
+    "vrmT": 11.29,
+    "tIn": 6.05,
+    "intake": 9.07,
+    "vmax": 10.827630996704102
+   }
+  },
+  {
+   "id": "frontier-frghlmb650-ws1211-tcg-20261218",
+   "name": "FRONTIER Ryzen 7 9700X＋RX 9070 XT 16GB",
+   "saved": {
+    "vrm": 60,
+    "cpu": 72,
+    "gpu": 66.4,
+    "grade": "並",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 86,
+    "gpuPower": 275.424
+   },
+   "d2": {
+    "vrm": 60,
+    "cpu": 72,
+    "gpu": 66.4,
+    "grade": "並",
+    "score": 70,
+    "vrmV": 0.418,
+    "vrmT": 6.64,
+    "tIn": 5.2,
+    "intake": 10.27
+   },
+   "d3": {
+    "vrm": 58.5,
+    "cpu": 71.3,
+    "gpu": 64.7,
+    "grade": "並",
+    "score": 71,
+    "vrmV": 0.505,
+    "vrmT": 5.25,
+    "tIn": 5.27,
+    "intake": 9.5,
+    "vmax": 8.095010757446289
+   }
+  },
+  {
+   "id": "frontier-frghlab850-ws1220-20261219",
+   "name": "FRONTIER Ryzen 7 7800X3D＋RTX 5070 12GB",
+   "saved": {
+    "vrm": 53.2,
+    "cpu": 73.8,
+    "gpu": 70.1,
+    "grade": "並",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 61.3,
+    "gpuPower": 226.49999999999997
+   },
+   "d2": {
+    "vrm": 53.2,
+    "cpu": 73.8,
+    "gpu": 70.1,
+    "grade": "並",
+    "score": 71,
+    "vrmV": 0.355,
+    "vrmT": 6.63,
+    "tIn": 4.53,
+    "intake": 9.43
+   },
+   "d3": {
+    "vrm": 54.9,
+    "cpu": 72.7,
+    "gpu": 68.7,
+    "grade": "並",
+    "score": 73,
+    "vrmV": 0.473,
+    "vrmT": 8.01,
+    "tIn": 4.64,
+    "intake": 7.88,
+    "vmax": 7.948099136352539
+   }
+  },
+  {
+   "id": "frontier-frghlmb650-ws1216-tcg-20261218",
+   "name": "FRONTIER Ryzen 7 9800X3D＋RX 9070 XT 16GB",
+   "saved": {
+    "vrm": 63.4,
+    "cpu": 76.3,
+    "gpu": 66.6,
+    "grade": "並",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 82.6,
+    "gpuPower": 275.424
+   },
+   "d2": {
+    "vrm": 63.4,
+    "cpu": 76.3,
+    "gpu": 66.6,
+    "grade": "並",
+    "score": 65,
+    "vrmV": 0.326,
+    "vrmT": 11,
+    "tIn": 6.03,
+    "intake": 11.14
+   },
+   "d3": {
+    "vrm": 61.2,
+    "cpu": 75.9,
+    "gpu": 64.8,
+    "grade": "並",
+    "score": 68,
+    "vrmV": 0.468,
+    "vrmT": 8.45,
+    "tIn": 5.45,
+    "intake": 9.87,
+    "vmax": 8.500421524047852
+   }
+  },
+  {
+   "id": "frontier-frghlab850-ws1217-20261218",
+   "name": "FRONTIER Ryzen 7 9800X3D＋RTX 5070 Ti 16GB",
+   "saved": {
+    "vrm": 61.7,
+    "cpu": 74.7,
+    "gpu": 74.1,
+    "grade": "並",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 82.6,
+    "gpuPower": 271.79999999999995
+   },
+   "d2": {
+    "vrm": 61.7,
+    "cpu": 74.7,
+    "gpu": 74.1,
+    "grade": "並",
+    "score": 69,
+    "vrmV": 0.325,
+    "vrmT": 9.32,
+    "tIn": 5.62,
+    "intake": 9.25
+   },
+   "d3": {
+    "vrm": 61.4,
+    "cpu": 75.8,
+    "gpu": 74.2,
+    "grade": "並",
+    "score": 64,
+    "vrmV": 0.472,
+    "vrmT": 8.71,
+    "tIn": 5.82,
+    "intake": 9.97,
+    "vmax": 8.889835357666016
+   }
+  },
+  {
+   "id": "frontier-frghlab850-ws1202-20261218",
+   "name": "FRONTIER Ryzen 7 9800X3D＋RTX 5080 16GB",
+   "saved": {
+    "vrm": 66.3,
+    "cpu": 70.2,
+    "gpu": 71.6,
+    "grade": "並",
+    "model": "sheet-v74-cpucurve"
+   },
+   "cond": {
+    "room": 25,
+    "cpuMode": "game",
+    "cpuLoad": 60,
+    "gpuLoad": 90,
+    "fanRpm": 70,
+    "cpuPower": 82.6,
+    "gpuPower": 326.15999999999997
+   },
+   "d2": {
+    "vrm": 66.3,
+    "cpu": 70.2,
+    "gpu": 71.6,
+    "grade": "並",
+    "score": 70,
+    "vrmV": 0.331,
+    "vrmT": 13.96,
+    "tIn": 6.39,
+    "intake": 6.78
+   },
+   "d3": {
+    "vrm": 59.8,
+    "cpu": 68,
+    "gpu": 70.5,
+    "grade": "良",
+    "score": 77,
+    "vrmV": 0.771,
+    "vrmT": 9.85,
+    "tIn": 5.53,
+    "intake": 4.62,
+    "vmax": 9.403434753417969
+   }
+  },
+  {
+   "id": "frontier-frghlab850-ws1220-20261219-rz620",
+   "name": "FRONTIER FRGHLAB850/WS1220(クーラーを RZ620Pro に変更)",
+   "saved": {},
+   "cond": null,
+   "d2": {
+    "vrm": 50.2,
+    "cpu": 69.6,
+    "gpu": 70.8,
+    "grade": "良",
+    "score": 78,
+    "vrmV": 0.463,
+    "vrmT": 3.56,
+    "tIn": 4.29,
+    "intake": 6.85
+   },
+   "d3": {
+    "vrm": 58.3,
+    "cpu": 69.3,
+    "gpu": 69.5,
+    "grade": "良",
+    "score": 76,
+    "vrmV": 0.318,
+    "vrmT": 8.98,
+    "tIn": 4.85,
+    "intake": 6.42,
+    "vmax": 9.35469913482666
+   }
+  },
+  {
+   "id": "frontier-frghlmb650-ws1216-tcg-20261218-rz620",
+   "name": "FRONTIER FRGHLMB650/WS1216/TCG(クーラーを RZ620Pro に変更)",
+   "saved": {},
+   "cond": null,
+   "d2": {
+    "vrm": 61.6,
+    "cpu": 73.3,
+    "gpu": 67,
+    "grade": "並",
+    "score": 68,
+    "vrmV": 0.412,
+    "vrmT": 9.21,
+    "tIn": 5.86,
+    "intake": 10.49
+   },
+   "d3": {
+    "vrm": 65,
+    "cpu": 72.4,
+    "gpu": 65.4,
+    "grade": "並",
+    "score": 71,
+    "vrmV": 0.342,
+    "vrmT": 10.06,
+    "tIn": 5.71,
+    "intake": 8.9,
+    "vmax": 9.519523620605469
+   }
+  },
+  {
+   "id": "frontier-frghlab850-ws1217-20261218-rz620",
+   "name": "FRONTIER FRGHLAB850/WS1217(クーラーを RZ620Pro に変更)",
+   "saved": {},
+   "cond": null,
+   "d2": {
+    "vrm": 61.6,
+    "cpu": 71.8,
+    "gpu": 74.7,
+    "grade": "並",
+    "score": 71,
+    "vrmV": 0.412,
+    "vrmT": 9.19,
+    "tIn": 5.55,
+    "intake": 8.75
+   },
+   "d3": {
+    "vrm": 64.5,
+    "cpu": 72.4,
+    "gpu": 74.9,
+    "grade": "並",
+    "score": 66,
+    "vrmV": 0.328,
+    "vrmT": 9.17,
+    "tIn": 5.98,
+    "intake": 9.05,
+    "vmax": 10.618764877319336
+   }
+  }
+ ],
+ "model": "sheet-v74-cpucurve",
+ "gpu": "nvidia blackwell",
+ "sec": 120
+}
