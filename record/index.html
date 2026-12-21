@@ -110,10 +110,11 @@ body.rec{cursor:none}
     <div class="row"><label><input type="checkbox" id="sound" checked> 音声も流す(OBSでデスクトップ音声を録る場合)</label></div>
     <div class="row"><label><input type="checkbox" id="obsauto"> OBSを自動で動かす(「収録開始」でOBSの録画が始まり、終わると止まる)</label></div>
     <div id="obsbox" hidden>
-      <p class="muted">OBSの「ツール」→「WebSocketサーバー設定」で「WebSocketサーバーを有効にする」にチェックを入れてください。パスワードはそこに出ているものです(このページには保存しません)。</p>
+      <p class="muted">OBSの「ツール」→「WebSocketサーバー設定」で「WebSocketサーバーを有効にする」にチェックを入れてください。パスワードはそこの「接続情報を表示」に出ているものです。</p>
       <div class="row"><label>ポート <input id="obsport" type="number" value="4455" style="width:6em"></label>
-        <label>パスワード <input id="obspass" type="password" autocomplete="off" style="width:12em"></label>
-        <button id="obsconn">OBSにつなぐ</button></div>
+        <label>パスワード <input id="obspass" type="password" autocomplete="new-password" style="width:12em"></label>
+        <button id="obsconn">OBSにつなぐ</button>
+        <label><input type="checkbox" id="obsremember" checked autocomplete="off"> このPCに覚えて、次から自動でつなぐ</label></div>
       <div class="row"><label>保存先(ツールの「出力」フォルダ。任意) <input id="obsdir" placeholder="C:\Users\…\ずんだもん音声ツール\出力" style="width:26em"></label></div>
       <p class="muted">保存先を入れると、録画の間だけOBSの保存先と名前を「出力/第2部_録画〜」に変えて、終わったら元に戻します。名前を変えずにそのまま並べられます。</p>
       <p id="obsmsg" class="muted"></p>
@@ -154,7 +155,7 @@ addEventListener('resize',fitScreen);fitScreen();
 const backup={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);backup[k]=localStorage.getItem(k);}
 let restored=false;
 const LAYKEY='record-layout-v1';
-const restore=()=>{if(restored)return;restored=true;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k!==LAYKEY&&!(k in backup))localStorage.removeItem(k);}for(const k in backup)if(localStorage.getItem(k)!==backup[k])localStorage.setItem(k,backup[k]);}catch(e){}};
+const restore=()=>{if(restored)return;restored=true;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k!==LAYKEY&&!(k in backup))localStorage.removeItem(k);}for(const k in backup)if(k!==LAYKEY&&localStorage.getItem(k)!==backup[k])localStorage.setItem(k,backup[k]);}catch(e){}};
 addEventListener('pagehide',restore);
 
 /* ---------- シートを読み込む(操作できるように小さな口を足す) ---------- */
@@ -323,7 +324,7 @@ function render(t){
 }
 
 /* ---------- 左右に分ける ---------- */
-let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card',notes:true,mbs:true,zoom:'case',lead:1.5,obsauto:false,obsport:4455,obsdir:''};
+let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card',notes:true,mbs:true,zoom:'case',lead:1.5,obsauto:false,obsport:4455,obsdir:'',obspass:'',obsremember:true};
 try{Object.assign(LAY,JSON.parse(localStorage.getItem(LAYKEY)||'{}'));}catch(e){}
 const sheetRect=()=>{const w=Math.round(W*LAY.ratio/100);return LAY.side==='right'?{x:W-w,y:0,w,h:H}:{x:0,y:0,w,h:H};};
 const webRect=()=>{const sr=sheetRect();return LAY.side==='right'?{x:0,y:0,w:W-sr.w,h:H}:{x:sr.w,y:0,w:W-sr.w,h:H};};
@@ -554,17 +555,23 @@ $('obsconn').onclick=async()=>{
   try{if(OBS.ws)try{OBS.ws.close();}catch(e){}
     const h=await obsConnect(+$('obsport').value||4455,$('obspass').value);
     const v=await obsReq('GetVersion').catch(()=>({}));
+    LAY.obsremember=$('obsremember').checked;LAY.obspass=LAY.obsremember?$('obspass').value:'';saveLay();   // 覚えるときは、このブラウザの中だけに保存
     obsMsg('OBSにつながりました'+(v.obsVersion?'(OBS '+v.obsVersion+')':'')+'。「収録開始」を押すと、OBSの録画も自動で始まります。');
   }catch(e){obsMsg('<span class="warn">'+e.message+'</span>');}
 };
-setTimeout(()=>{$('obsauto').checked=!!LAY.obsauto;$('obsport').value=LAY.obsport||4455;$('obsdir').value=LAY.obsdir||'';obsUI();},0);
+$('obsremember').onchange=()=>{LAY.obsremember=$('obsremember').checked;if(!LAY.obsremember)LAY.obspass='';else LAY.obspass=$('obspass').value;saveLay();};
+setTimeout(()=>{$('obsauto').checked=!!LAY.obsauto;$('obsport').value=LAY.obsport||4455;$('obsdir').value=LAY.obsdir||'';
+  $('obsremember').checked=LAY.obsremember!==false;$('obspass').value=LAY.obspass||'';obsUI();
+  if(LAY.obsauto&&LAY.obsremember!==false)$('obsconn').click();   // 覚えていれば、開いたときに自動でつなぐ(OBSが起動していなければ、あとで押す)
+},0);
 
 function recBaseName(){const v=$('part').value;return v==='all'?'第2部_録画':'第2部_録画_'+SECS[+v].t0.toFixed(1)+'s';}
 $('start').onclick=async()=>{
   const [a,b]=partRange();$('seek').value=String(a);
   try{
     if(how()==='obs'&&$('obsauto').checked){
-      if(!OBS.ok)throw new Error('OBSにつながっていません。「OBSにつなぐ」を押してください(自動で動かさないときはチェックを外す)');
+      if(!OBS.ok){try{await obsConnect(+$('obsport').value||4455,$('obspass').value);}catch(e){}}   // 開いたあとでOBSを起動したときも、ここでつなぐ
+      if(!OBS.ok)throw new Error('OBSにつながっていません。OBSを起動して「OBSにつなぐ」を押してください(自動で動かさないときはチェックを外す)');
       await obsStart(recBaseName());
     }
     await play(a,how()==='obs',b,how()==='browser');
