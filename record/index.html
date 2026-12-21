@@ -106,7 +106,7 @@ body.rec{cursor:none}
     <label><input type="radio" name="how" value="browser"> このブラウザで録る</label>
   </div>
   <div id="how-obs">
-    <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Esc(またはQ)で途中で止まります。</p>
+    <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Esc(またはQ)で途中で止まります。録画を「第2部_録画.mp4」(区切りなら「第2部_録画_開始秒s.mp4」)の名前で「出力」に入れて「第2部のタイムラインを作る.bat」を実行すると、ツールがこの光を見つけて頭を切り、正しい位置に並べます(ffmpeg が必要)。</p>
     <div class="row"><label><input type="checkbox" id="sound" checked> 音声も流す(OBSでデスクトップ音声を録る場合)</label></div>
   </div>
   <div id="how-browser" hidden>
@@ -450,12 +450,13 @@ requestAnimationFrame(loop);
 async function play(from,flash,to=Infinity,record=false){
   offset=from;endAt=Math.min(to,dur+1.5);render(from);await loading;
   if(record)await startRecording(recBaseName());
+  useAudio=!!audio.src&&(record||$('sound').checked);
+  if(aout)aout.gain.value=record?($('sound2').checked?1:0):1;
+  if(useAudio){audio.currentTime=from;await new Promise(r=>{audio.onseeked=r;setTimeout(r,500);});}   // 先に音声の位置を合わせておく(白い光から音声までの間を一定にするため)
+  // 白い光:最初のコマから0.52秒後に音声が始まる。ずんだもん音声ツールが録画の中の光を探して、頭を切って合わせる(FLASH_TO_AUDIO)
   if(flash){document.body.classList.add('rec');const f=$('flash');f.style.transition='none';f.style.opacity='1';await new Promise(r=>setTimeout(r,120));f.style.transition='opacity .25s';f.style.opacity='0';await new Promise(r=>setTimeout(r,400));}
   else document.body.classList.add('rec');
   for(const v of document.querySelectorAll('video'))if(v.classList.contains('on')){try{v.play();}catch(e){}}
-  useAudio=!!audio.src&&(record||$('sound').checked);
-  if(aout)aout.gain.value=record?($('sound2').checked?1:0):1;
-  if(useAudio){audio.currentTime=from;await new Promise(r=>{audio.onseeked=r;setTimeout(r,500);});}
   if(record){rec.start(1000);
     // 数秒たってもデータが来なければ、このPCではこの形式・大きさが録れないので止めて切り替える
     if(!rec.mimeType.startsWith('video/mp4'))recWatch=setTimeout(()=>{if(!playing||recBytes)return;stop(false);
