@@ -120,7 +120,7 @@ body.rec{cursor:none}
         <button id="obsconn">OBSにつなぐ</button>
         <label><input type="checkbox" id="obsremember" checked autocomplete="off"> このPCに覚えて、次から自動でつなぐ</label></div>
       <div class="row"><label>保存先(ツールの「出力」フォルダ。任意) <input id="obsdir" placeholder="C:\Users\…\ずんだもん音声ツール\出力" style="width:26em"></label></div>
-      <p class="muted">保存先を入れると、録画の間だけOBSの保存先と名前を「出力/第2部_録画〜」に変えて、終わったら元に戻します。名前を変えずにそのまま並べられます。</p>
+      <p class="muted">保存先を入れると、録画の間だけOBSの保存先と名前を「出力/第2部_録画〜_テイク日時」に変えて、終わったら元に戻します。撮り直しても前のテイクは消えません。名前を変えずにそのまま並べられ、同じ区間は新しいテイクを使います。</p>
       <p id="obsmsg" class="muted"></p>
     </div>
   </div>
@@ -276,10 +276,12 @@ const withTimeout=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
 let loadedProduct=null,switching=false;
 let shown={note:[],product:[]},shownFrom=0,clock0=null;   // 録画のあいだに、注釈と機種が実際に出た時刻
 /* 録画が終わったら、実際に出た時刻をファイルに残す。ずんだもん音声ツールが、出力フォルダかダウンロードフォルダから自動で読んで、効果音と注釈を合わせる */
+let logEnd=Infinity;   // 区切りの終わり。余分に録った分(次の区切りの頭)は記録に入れない
 function saveShown(to){
+  to=Math.min(to,logEnd);const own=l=>l.filter(x=>x[0]<logEnd-0.01);
   if(!TL||!TL.rev||to-shownFrom<3)return;
   const drift=useAudio&&clock0!=null?((performance.now()-startAt)/1000-(audio.currentTime-shownFrom))-clock0:0;   // 音声とPCの時計のずれ
-  const j={version:1,rev:TL.rev,made:Date.now(),from:+shownFrom.toFixed(3),to:+to.toFixed(3),lead:LAY.lead||0,notesRec:LAY.notes!==false,mbsRec:LAY.mbs!==false,drift:+drift.toFixed(3),note:shown.note,product:shown.product};
+  const j={version:1,rev:TL.rev,made:Date.now(),from:+shownFrom.toFixed(3),to:+to.toFixed(3),lead:LAY.lead||0,notesRec:LAY.notes!==false,mbsRec:LAY.mbs!==false,drift:+drift.toFixed(3),note:own(shown.note),product:own(shown.product)};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/json'}));a.download='第2部_表示時刻_'+shownFrom.toFixed(1)+'s.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 async function loadProduct(id){
@@ -348,7 +350,7 @@ function showIn(layer,path,key){
   if(!path)return;
   let el=box.querySelector(`[data-path="${CSS.escape(path)}"]`);
   if(!el){const u=url(path);if(!u)return;el=document.createElement(/\.mp4$/i.test(path)?'video':'img');el.dataset.path=path;if(el.tagName==='VIDEO'){el.muted=true;el.playsInline=true;el.preload='auto';}el.src=u;box.appendChild(el);}
-  if(el.tagName==='VIDEO'){try{el.currentTime=0;el.play();}catch(e){}}
+  if(el.tagName==='VIDEO'){el.currentTime=0;el.play().catch(()=>{});}
   requestAnimationFrame(()=>el.classList.add('on'));
 }
 function render(t){
@@ -510,14 +512,14 @@ function loop(){frameNo++;if(playing){const t=now();render(t);if(t>=endAt)stop(t
 requestAnimationFrame(loop);
 async function play(from,flash,to=Infinity,record=false){
   offset=from;endAt=Math.min(to,dur+1.5);render(from);await loading;
-  if(record)await startRecording(recBaseName());
+  if(record)await startRecording(recBaseName()+'_テイク'+takeStamp());   // 毎回ちがう名前なので、前のテイクに上書きしない
   useAudio=!!audio.src&&(record||$('sound').checked);
   if(aout)aout.gain.value=record?($('sound2').checked?1:0):1;
   if(useAudio){audio.currentTime=from;await new Promise(r=>{audio.onseeked=r;setTimeout(r,500);});}   // 先に音声の位置を合わせておく(白い光から音声までの間を一定にするため)
   // 白い光:最初のコマから0.52秒後に音声が始まる。ずんだもん音声ツールが録画の中の光を探して、頭を切って合わせる(FLASH_TO_AUDIO)
   if(flash){document.body.classList.add('rec');const f=$('flash');f.style.transition='none';f.style.opacity='1';await new Promise(r=>setTimeout(r,120));f.style.transition='opacity .25s';f.style.opacity='0';await new Promise(r=>setTimeout(r,400));}
   else document.body.classList.add('rec');
-  for(const v of document.querySelectorAll('video'))if(v.classList.contains('on')){try{v.play();}catch(e){}}
+  for(const v of document.querySelectorAll('video'))if(v.classList.contains('on'))v.play().catch(()=>{});
   if(record){rec.start(1000);
     // 数秒たってもデータが来なければ、このPCではこの形式・大きさが録れないので止めて切り替える
     if(!rec.mimeType.startsWith('video/mp4'))recWatch=setTimeout(()=>{if(!playing||recBytes)return;stop(false);
@@ -539,9 +541,9 @@ function showTime(){$('seektime').textContent=mmss(+$('seek').value)+' / '+mmss(
 $('seek').oninput=()=>{showTime();if(!playing)render(+$('seek').value);};
 $('play').onclick=()=>play(+$('seek').value,false);
 let SECS=[];
-function partRange(){const v=$('part').value;if(v==='all')return [0,dur+1.5];const s=SECS[+v];return [s.t0,s.t1+0.8];}
+function partRange(){const v=$('part').value;if(v==='all')return [0,dur+1.5];const s=SECS[+v],n=SECS[+v+1];return n?[s.t0,n.t0+0.3,n.t0]:[s.t0,dur+1.5];}   // 次の区切りの頭まで録る(止めたあとの操作画面が、つなぎ目に写らないように)
 /* ---------- OBS(obs-websocket 5)を動かす ---------- */
-const OBS={ws:null,ok:false,pending:new Map(),id:0,waiters:[],recording:false,saved:null};
+const OBS={ws:null,ok:false,pending:new Map(),id:0,waiters:[],recording:false,placed:{dir:false,name:false}};
 async function sha256b64(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return btoa(String.fromCharCode(...new Uint8Array(d)));}
 function obsMsg(h){$('obsmsg').innerHTML=h;}
 function obsConnect(port,pass){
@@ -550,9 +552,12 @@ function obsConnect(port,pass){
     try{ws=new WebSocket('ws://127.0.0.1:'+port);}catch(e){fail(e);return;}
     const to=setTimeout(()=>{fail(new Error('OBSから返事がありません'));try{ws.close();}catch(e){}},6000);
     ws.onerror=()=>{clearTimeout(to);fail(new Error('OBSにつながりません。OBSが起動していて、WebSocketサーバーが有効か、ポートが合っているか確かめてください'));};
-    ws.onclose=ev=>{clearTimeout(to);const was=OBS.ok;OBS.ok=false;OBS.ws=null;
+    ws.onclose=ev=>{clearTimeout(to);const was=OBS.ws===ws;if(OBS.ws&&!was){fail(new Error('OBSにつながりませんでした'));return;}   // つなぎ直したあとに届いた、前のつながりの終わりは無視
+      const rec=OBS.recording;OBS.ok=false;OBS.ws=null;
+      for(const q of OBS.pending.values())q.rej(new Error('OBSとのつながりが切れました'));OBS.pending.clear();
+      if(OBS.recording){OBS.recording=false;if(playing)stop(false);}
       if(!was)fail(new Error(ev.code===4009?'パスワードが違います':'OBSにつながりませんでした('+ev.code+')'));
-      else obsMsg('<span class="warn">OBSとのつながりが切れました。</span>もう一度「OBSにつなぐ」を押してください。');};
+      else obsMsg('<span class="warn">OBSとのつながりが切れました。</span>'+(rec?'録画が動いたままなら、OBSで止めてください。':'')+'もう一度「OBSにつなぐ」を押してください'+(LAY.obsback?'(保存先と名前の設定も、そのとき元に戻します)':'')+'。');};
     ws.onmessage=async ev=>{const m=JSON.parse(ev.data);
       if(m.op===0){const id={op:1,d:{rpcVersion:1,eventSubscriptions:64}};   // 64 = 録画などの出力のイベント
         if(m.d.authentication){if(!pass){clearTimeout(to);fail(new Error('OBSにパスワードが設定されています。パスワードを入れてください'));ws.close();return;}
@@ -561,7 +566,7 @@ function obsConnect(port,pass){
       else if(m.op===2){clearTimeout(to);OBS.ws=ws;OBS.ok=true;done=true;resolve(m.d);}
       else if(m.op===7){const q=OBS.pending.get(m.d.requestId);if(q){OBS.pending.delete(m.d.requestId);
         m.d.requestStatus.result?q.res(m.d.responseData||{}):q.rej(new Error(m.d.requestStatus.comment||('OBSのエラー '+m.d.requestStatus.code)));}}
-      else if(m.op===5){OBS.waiters=OBS.waiters.filter(w=>!w(m.d));}
+      else if(m.op===5){OBS.waiters=OBS.waiters.filter(w=>!w(m.d));obsEvent(m.d);}
     };
   });
 }
@@ -573,33 +578,88 @@ function obsReq(type,data){
 }
 function obsWaitEvent(test,ms){return new Promise(res=>{const to=setTimeout(()=>{OBS.waiters=OBS.waiters.filter(w=>w!==f);res(null);},ms);
   const f=d=>{if(test(d)){clearTimeout(to);res(d);return true;}return false;};OBS.waiters.push(f);});}
+/* 録画の間だけ変えるOBSの設定(保存先・ファイル名)の、元の値。途中でページやOBSが閉じても次につないだときに戻せるように、このブラウザに残しておく
+   {dir:[元の値, 変えた値], fmt:[元の値, 変えた値]} */
+const obsBack=v=>{LAY.obsback=v&&Object.keys(v).length?v:null;saveLay();};
+const samePath=(a,b)=>{const n=x=>String(x||'').replace(/\\/g,'/').replace(/\/+$/,'').toLowerCase();return n(a)===n(b);};
+const obsFmt={parameterCategory:'Output',parameterName:'FilenameFormatting'};
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+const isStopped=d=>d.eventType==='RecordStateChanged'&&d.eventData.outputState==='OBS_WEBSOCKET_OUTPUT_STOPPED';
+/* OBSの設定を元に戻す。録画中は変えられないので、止まってから呼ぶ。だめなら少し待って3回まで。戻せなければ元の値を残しておく */
+async function obsRestore(){
+  for(let k=0;k<3;k++){
+    const bk=LAY.obsback;if(!bk)return true;
+    if(!OBS.ok)return false;
+    if(k)await nap(1000);
+    const left={...bk};
+    try{if(bk.dir){const cur=(await obsReq('GetRecordDirectory')).recordDirectory;   // そのあと自分で変えた設定は触らない
+      if(samePath(cur,bk.dir[1]))await obsReq('SetRecordDirectory',{recordDirectory:bk.dir[0]});delete left.dir;}}catch(e){}
+    try{if(bk.fmt){const cur=(await obsReq('GetProfileParameter',obsFmt)).parameterValue;
+      if(cur===bk.fmt[1])await obsReq('SetProfileParameter',{...obsFmt,parameterValue:bk.fmt[0]});delete left.fmt;}}catch(e){}
+    obsBack(left);
+  }
+  return !LAY.obsback;
+}
+const backWarn='<span class="warn">OBSの保存先と名前を元に戻せませんでした。</span>次に「OBSにつなぐ」を押したときに、自動で戻します。';
+/* 動いている録画を止めて、本当に止まるまで待つ。返り値:保存したファイル(わからなければ '')。止められなければエラー */
+async function obsHalt(){
+  for(let k=0;;k++){
+    const ended=obsWaitEvent(isStopped,20000);
+    try{const r=await obsReq('StopRecord');const d=await ended;   // StopRecord の返事は「受け付けた」だけなので、止まった知らせを待つ
+      if(!d&&(await obsReq('GetRecordStatus')).outputActive)throw new Error('止まりません');
+      return (d&&d.eventData.outputPath)||r.outputPath||'';}
+    catch(e){
+      const st=await obsReq('GetRecordStatus').catch(()=>null);
+      if(st&&!st.outputActive)return '';   // もう止まっている(OBS側で止めたなど)
+      if(k>=1||!OBS.ok)throw e;
+      await nap(1000);}
+  }
+}
+const takeStamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return z(d.getFullYear()%100)+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds());};
 async function obsStart(name){
   const st=await obsReq('GetRecordStatus');if(st.outputActive)throw new Error('OBSはすでに録画中です。止めてからもう一度押してください');
-  OBS.saved=null;const dir=$('obsdir').value.trim();
-  if(dir){   // 録画の間だけ、保存先と名前をツールの「出力/第2部_録画〜」に
-    const sv={};
-    try{sv.dir=(await obsReq('GetRecordDirectory')).recordDirectory;await obsReq('SetRecordDirectory',{recordDirectory:dir});}catch(e){obsMsg('<span class="warn">保存先を変えられませんでした('+e.message+')。</span>OBSの保存先に録ります。');}
-    try{sv.fmt=(await obsReq('GetProfileParameter',{parameterCategory:'Output',parameterName:'FilenameFormatting'})).parameterValue;
-      await obsReq('SetProfileParameter',{parameterCategory:'Output',parameterName:'FilenameFormatting',parameterValue:name});
-      sv.ow=(await obsReq('GetProfileParameter',{parameterCategory:'Output',parameterName:'OverwriteIfExists'})).parameterValue;
-      await obsReq('SetProfileParameter',{parameterCategory:'Output',parameterName:'OverwriteIfExists',parameterValue:'true'});}catch(e){}
-    OBS.saved=sv;
+  if(LAY.obsback)await obsRestore();   // 前回戻せなかった分があれば、先に戻す
+  const dir=$('obsdir').value.trim();let asked=false;const put=OBS.placed={dir:false,name:false,base:name};
+  try{
+    if(dir){   // 録画の間だけ、保存先と名前をツールの「出力/第2部_録画〜_テイク日時」に。毎回ちがう名前なので、前のテイクは消えない
+      const bk={...(LAY.obsback||{})};
+      try{const cur=(await obsReq('GetRecordDirectory')).recordDirectory;
+        if(!samePath(cur,dir)){bk.dir=[cur,dir];obsBack(bk);await obsReq('SetRecordDirectory',{recordDirectory:dir});}put.dir=true;}
+      catch(e){delete bk.dir;obsBack(bk);obsMsg('<span class="warn">保存先を変えられませんでした('+e.message+')。</span>OBSの保存先に録ります。');}
+      const full=name+'_テイク'+takeStamp();
+      try{const cur=(await obsReq('GetProfileParameter',obsFmt)).parameterValue;bk.fmt=[cur||'%CCYY-%MM-%DD %hh-%mm-%ss',full];obsBack(bk);await obsReq('SetProfileParameter',{...obsFmt,parameterValue:full});put.name=true;}
+      catch(e){delete bk.fmt;obsBack(bk);obsMsg('<span class="warn">ファイル名を変えられませんでした('+e.message+')。</span>録画のあとで「'+name+'」に名前を変えてください。');}
+    }
+    const started=obsWaitEvent(d=>d.eventType==='RecordStateChanged'&&d.eventData.outputState==='OBS_WEBSOCKET_OUTPUT_STARTED',8000);
+    asked=true;await obsReq('StartRecord');
+    if(!await started)throw new Error('OBSの録画が始まりませんでした'+(dir?'。保存先のフォルダがあるか確かめてください':''));
+    OBS.recording=true;await nap(400);   // 録画の頭が落ち着くまで少し待つ
+  }catch(e){   // 始められなかったときも、動きかけた録画を止めて、設定を必ず戻す
+    OBS.recording=false;
+    if(asked){const s2=await obsReq('GetRecordStatus').catch(()=>null);if(s2&&s2.outputActive)await obsHalt().catch(()=>{});}
+    if(!await obsRestore())obsMsg(backWarn);
+    throw e;
   }
-  const started=obsWaitEvent(d=>d.eventType==='RecordStateChanged'&&d.eventData.outputState==='OBS_WEBSOCKET_OUTPUT_STARTED',8000);
-  await obsReq('StartRecord');
-  if(!await started)throw new Error('OBSの録画が始まりませんでした');
-  OBS.recording=true;await new Promise(r=>setTimeout(r,400));   // 録画の頭が落ち着くまで少し待つ
 }
-async function obsStop(){
-  if(!OBS.recording||!OBS.ok)return;OBS.recording=false;
-  let path='';
-  try{await new Promise(r=>setTimeout(r,800));const r=await obsReq('StopRecord');path=r.outputPath||'';}catch(e){obsMsg('<span class="warn">OBSの録画を止められませんでした('+e.message+')。</span>OBSで止めてください。');return;}
-  const sv=OBS.saved;OBS.saved=null;
-  if(sv){try{if(sv.dir!=null)await obsReq('SetRecordDirectory',{recordDirectory:sv.dir});
-    if(sv.fmt!=null)await obsReq('SetProfileParameter',{parameterCategory:'Output',parameterName:'FilenameFormatting',parameterValue:sv.fmt});
-    if(sv.ow!=null)await obsReq('SetProfileParameter',{parameterCategory:'Output',parameterName:'OverwriteIfExists',parameterValue:sv.ow});}catch(e){}}
-  $('prepmsg').textContent='OBSの録画を止めました'+(path?':'+path:'')+'。'+(sv?'「第2部のタイムラインを作る.bat」でそのまま並べられます。':'「第2部_録画.mp4」(区切りなら「第2部_録画_開始秒s.mp4」)の名前で「出力」に入れてください。');
+async function obsStop(quiet){
+  if(!OBS.recording)return;OBS.recording=false;
+  let path='',err=null;
+  try{await nap(800);path=await obsHalt();}catch(e){err=e;}
+  if(err){obsMsg('<span class="warn">OBSの録画を止められませんでした('+err.message+')。</span>OBSで止めてください。止まったら、保存先と名前の設定を自動で戻します。');obsRestoreLater();return;}
+  if(!await obsRestore())obsMsg(backWarn);
+  if(!quiet)obsDone(path);
 }
+function obsDone(path){const {dir,name,base}=OBS.placed;$('prepmsg').textContent='OBSの録画を止めました'+(path?':'+path:'')+'。'+(dir&&name?'「第2部のタイムラインを作る.bat」でそのまま並べられます(撮り直したときは新しいテイクを使います。前のテイクも残っています)。':name?'このファイルを「出力」に移してください(名前はこのままで大丈夫です)。':'名前を「'+(base||'第2部_録画')+'」に変えて'+(dir?'ください。':'「出力」に入れてください。'));}
+/* 録画がまだ動いているときは、止まった知らせを待ってから戻す */
+let backWait=false;
+async function obsRestoreLater(){if(backWait)return;backWait=true;try{while(OBS.ok&&LAY.obsback){const d=await obsWaitEvent(isStopped,60000);if(d||!(await obsReq('GetRecordStatus').catch(()=>({outputActive:true}))).outputActive){obsMsg(await obsRestore()?'OBSの録画が止まったので、保存先と名前を元に戻しました。':backWarn);break;}}}finally{backWait=false;}}
+/* OBS側で録画が止まったとき(OBSで停止を押した・ディスクがいっぱいなど):ここも止めて、設定を戻す */
+function obsEvent(d){
+  if(!isStopped(d)||!OBS.recording)return;
+  OBS.recording=false;if(playing)stop(false);
+  obsRestore().then(ok=>{if(!ok)obsMsg(backWarn);$('prepmsg').innerHTML='<span class="warn">OBSの録画が途中で止まったので、ここも止めました。</span>'+'ここまでの録画は'+(OBS.placed.dir?'「出力」':'OBSの保存先')+'に残っています。';});
+}
+addEventListener('pagehide',()=>{if(OBS.recording&&OBS.ws)try{OBS.ws.send(JSON.stringify({op:6,d:{requestType:'StopRecord',requestId:'bye',requestData:{}}}));}catch(e){}});   // 録画中にページを閉じたら、OBSの録画も止める(設定は次につないだときに戻す)
 function obsUI(){$('obsbox').hidden=!$('obsauto').checked;}
 $('obsauto').onchange=()=>{LAY.obsauto=$('obsauto').checked;saveLay();obsUI();};
 $('obsport').onchange=()=>{LAY.obsport=+$('obsport').value||4455;saveLay();};
@@ -611,6 +671,9 @@ $('obsconn').onclick=async()=>{
     const v=await obsReq('GetVersion').catch(()=>({}));
     LAY.obsremember=$('obsremember').checked;LAY.obspass=LAY.obsremember?$('obspass').value:'';saveLay();   // 覚えるときは、このブラウザの中だけに保存
     obsMsg('OBSにつながりました'+(v.obsVersion?'(OBS '+v.obsVersion+')':'')+'。「収録開始」を押すと、OBSの録画も自動で始まります。');
+    if(LAY.obsback){const st=await obsReq('GetRecordStatus').catch(()=>({outputActive:true}));
+      if(st.outputActive){obsMsg('<span class="warn">前回の録画がまだ動いているようです。</span>OBSで止めてください。止まったら、保存先と名前の設定を自動で戻します。');obsRestoreLater();}
+      else obsMsg(await obsRestore()?'OBSにつながりました。前回戻せなかったOBSの保存先と名前を、元に戻しました。':backWarn);}
   }catch(e){obsMsg('<span class="warn">'+e.message+'</span>');}
 };
 $('obsremember').onchange=()=>{LAY.obsremember=$('obsremember').checked;if(!LAY.obsremember)LAY.obspass='';else LAY.obspass=$('obspass').value;saveLay();};
@@ -620,8 +683,10 @@ setTimeout(()=>{$('obsauto').checked=!!LAY.obsauto;$('obsport').value=LAY.obspor
 },0);
 
 function recBaseName(){const v=$('part').value;return v==='all'?'第2部_録画':'第2部_録画_'+SECS[+v].t0.toFixed(1)+'s';}
+let starting=false;
 $('start').onclick=async()=>{
-  const [a,b]=partRange();$('seek').value=String(a);
+  if(starting||playing||OBS.recording)return;starting=true;   // 続けて押しても、2回始めない
+  const [a,b,c]=partRange();logEnd=c||Infinity;$('seek').value=String(a);
   try{
     if(how()==='obs'&&$('obsauto').checked){
       if(!OBS.ok){try{await obsConnect(+$('obsport').value||4455,$('obspass').value);}catch(e){}}   // 開いたあとでOBSを起動したときも、ここでつなぐ
@@ -630,7 +695,8 @@ $('start').onclick=async()=>{
     }
     await play(a,how()==='obs',b,how()==='browser');
   }
-  catch(e){document.body.classList.remove('rec');playing=false;obsStop();$('prepmsg').innerHTML='<span class="warn">録画を始められませんでした('+(e.message||e)+')。</span>';}
+  catch(e){document.body.classList.remove('rec');playing=false;await obsStop(true);$('prepmsg').innerHTML='<span class="warn">録画を始められませんでした('+(e.message||e)+')。</span>';}
+  finally{starting=false;}
 };
 
 /* ---------- フォルダを選ぶ ---------- */
