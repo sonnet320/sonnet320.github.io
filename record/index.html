@@ -22,6 +22,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .layer{position:absolute;inset:0;pointer-events:none}
 .layer img,.layer video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
 .layer .on{opacity:1}
+#media .slow{animation:slowpush 30s linear forwards}   /* 長く出す画像は、とてもゆっくり寄る */
+@keyframes slowpush{from{transform:scale(1)}to{transform:scale(1.045)}}
 #notes.toLeft img{transform:translateX(-1215px)}   /* 左右に分けてシートが右のときは、注釈を左下(Webの上)に出す */
 #media{background:transparent}
 #media.on{background:var(--bg)}
@@ -87,6 +89,7 @@ body.rec{cursor:none}
   </div>
   <div class="row"><label>シートの映し方 <select id="zoom"><option value="case">図と温度(大きく)</option><option value="stage">シート全体(構成表も)</option></select></label></div>
   <p class="muted">映す範囲は全部の機種で同じです(台本の「図を大きく」に関係なく、ここで選んだ大きさにそろえます)。</p>
+  <div class="row"><label><input type="checkbox" id="camon" checked> 話に合わせてゆっくり寄る(温度を言うときは温度の欄へ、ケースや冷え方の話ではケースの図へ)</label></div>
   <label class="muted">機種の切り替えを早める <span id="leadv"></span></label><input type="range" id="lead" min="0" max="5" step="0.5" value="1.5">
   <p class="muted">3Dは切り替えに1〜3秒かかるので、その分早めに読み込み始めます。注釈は、その機種がシートに映ってから出ます。</p>
   <div id="lay-split">
@@ -101,13 +104,25 @@ body.rec{cursor:none}
   <h2>3. 録画する</h2>
   <div class="row"><label>録る範囲 <select id="part"><option value="all">第2部を全部</option></select></label></div>
   <p class="muted">区切りを選ぶと、その区切りだけを録画できます(撮り直し用)。</p>
+  <p class="muted">録画が終わると、注釈と機種が実際に出た時刻を「第2部_表示時刻_○s.json」としてダウンロードフォルダに自動で残します(効果音と注釈を、録画の画面に合わせるため)。ずんだもん音声ツールが自動で読むので、動かす必要はありません。「複数のファイルのダウンロード」の確認が出たら「許可」を押してください。</p>
   <div class="row">
     <label><input type="radio" name="how" value="obs" checked> OBSで録る</label>
     <label><input type="radio" name="how" value="browser"> このブラウザで録る</label>
   </div>
   <div id="how-obs">
-    <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Esc(またはQ)で途中で止まります。</p>
+    <p class="muted">ブラウザを全画面(F11)にして、OBSで録画を始めてから「収録開始」を押します。始まると白い画面が一瞬光り(音声の合わせ目)、そこから音声と画面が進みます。Esc(またはQ)で途中で止まります。録画を「第2部_録画.mp4」(区切りなら「第2部_録画_開始秒s.mp4」)の名前で「出力」に入れて「第2部のタイムラインを作る.bat」を実行すると、ツールがこの光を見つけて頭を切り、正しい位置に並べます(ffmpeg が必要)。</p>
     <div class="row"><label><input type="checkbox" id="sound" checked> 音声も流す(OBSでデスクトップ音声を録る場合)</label></div>
+    <div class="row"><label><input type="checkbox" id="obsauto"> OBSを自動で動かす(「収録開始」でOBSの録画が始まり、終わると止まる)</label></div>
+    <div id="obsbox" hidden>
+      <p class="muted">OBSの「ツール」→「WebSocketサーバー設定」で「WebSocketサーバーを有効にする」にチェックを入れてください。パスワードはそこの「接続情報を表示」に出ているものです。</p>
+      <div class="row"><label>ポート <input id="obsport" type="number" value="4455" style="width:6em"></label>
+        <label>パスワード <input id="obspass" type="password" autocomplete="new-password" style="width:12em"></label>
+        <button id="obsconn">OBSにつなぐ</button>
+        <label><input type="checkbox" id="obsremember" checked autocomplete="off"> このPCに覚えて、次から自動でつなぐ</label></div>
+      <div class="row"><label>保存先(ツールの「出力」フォルダ。任意) <input id="obsdir" placeholder="C:\Users\…\ずんだもん音声ツール\出力" style="width:26em"></label></div>
+      <p class="muted">保存先を入れると、録画の間だけOBSの保存先と名前を「出力/第2部_録画〜_テイク日時」に変えて、終わったら元に戻します。撮り直しても前のテイクは消えません。名前を変えずにそのまま並べられ、同じ区間は新しいテイクを使います。</p>
+      <p id="obsmsg" class="muted"></p>
+    </div>
   </div>
   <div id="how-browser" hidden>
     <p class="muted">ブラウザを全画面(F11)にしてから「録画の準備」を押し(録れる大きさは画面に映っている大きさです。4Kモニターの全画面なら4K)、出てきた画面で「このタブ」を選んで共有します。次に「収録開始」を押すと保存先を聞かれるので、ずんだもん音声ツールの「出力」フォルダを選んでください(ファイル名はそのままにすると、タイムラインを作るときに自動で正しい位置に並びます)。Esc(またはQ)で途中で止めると、そこまでが保存されます。</p>
@@ -144,7 +159,7 @@ addEventListener('resize',fitScreen);fitScreen();
 const backup={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);backup[k]=localStorage.getItem(k);}
 let restored=false;
 const LAYKEY='record-layout-v1';
-const restore=()=>{if(restored)return;restored=true;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k!==LAYKEY&&!(k in backup))localStorage.removeItem(k);}for(const k in backup)if(localStorage.getItem(k)!==backup[k])localStorage.setItem(k,backup[k]);}catch(e){}};
+const restore=()=>{if(restored)return;restored=true;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k!==LAYKEY&&!(k in backup))localStorage.removeItem(k);}for(const k in backup)if(k!==LAYKEY&&localStorage.getItem(k)!==backup[k])localStorage.setItem(k,backup[k]);}catch(e){}};
 addEventListener('pagehide',restore);
 
 /* ---------- シートを読み込む(操作できるように小さな口を足す) ---------- */
@@ -183,10 +198,21 @@ function findProducts(text){
 let TL=null, files=new Map(), urls=new Map(), dur=0, base='';
 const fileAt=path=>files.get(base+path);   // 選んだフォルダの中の、ツールのフォルダからの位置
 const url=path=>{if(!path)return null;if(urls.has(path))return urls.get(path);const f=fileAt(path);if(!f)return null;const u=URL.createObjectURL(f);urls.set(path,u);return u;};
-function firstMention(tok,a,b,subs){const s=subs.find(x=>x.t0>=a-0.01&&x.t0<b&&x.text.toUpperCase().includes(tok));return s?s.t0:null;}
+/* 言葉を言い始める時刻:音声ツールが入れた marks([何文字目, 秒])から求める(ずんだもん音声ツールの say_time・first_mention と同じ決め方)。marks がない古いデータは字幕の時刻で */
+const CMP=/^\s*(?:[((][^))]*[))])?\s*(?:より|と同じ|とほぼ|と比べ|と並べ)/;
+function sayTime(sy,i){const ms=[...sy.marks,[sy.text.length,sy.t1-sy.t0]];for(let k=0;k+1<ms.length;k++){const [a,ta]=ms[k],[b,tb]=ms[k+1];if(a<=i&&i<b)return sy.t0+ta+(tb-ta)*(i-a)/(b-a);}return sy.t1;}
+function firstMention(tok,a,b,subs,says){
+  if(!says.every(x=>x.marks)){const s=subs.find(x=>x.t0>=a-0.01&&x.t0<b&&x.text.toUpperCase().includes(tok));return s?s.t0:null;}
+  let second=null;
+  for(const sy of says){if(sy.t1<=a||sy.t0>=b)continue;const up=sy.text.toUpperCase();
+    for(let i=up.indexOf(tok);i>=0;i=up.indexOf(tok,i+1)){const t=sayTime(sy,i);if(t<a-0.01||t>=b)continue;
+      if(CMP.test(sy.text.slice(i+tok.length,i+tok.length+12))){second??=t;continue;}   // 「WS1216より安い」のような比べる相手は後回し
+      return t;}}
+  return second;
+}
 function build(data){
   const ev=data.events.slice().sort((x,y)=>x.t-y.t), says=data.says, subs=data.subs;dur=data.duration;
-  const out={product:[],view:[],point:[],media:[],note:[],site:[],log:[],mb:(data.mbs||[]).map(([a,d,f])=>[a,a+d,f])};   // マザーボードの写真(ずんだもん音声ツールが時間を決める)
+  const out={product:[],view:[],point:[],media:[],note:[],site:[],log:[],mb:(data.mbs||[]).map(([a,d,f])=>[a,a+d,f]),cam:(data.cam||[]).slice(),rev:data.rev||''};   // マザーボードの写真(ずんだもん音声ツールが時間を決める)
   const shownAt={};
   const groups=[];for(const e of ev){const g=groups[groups.length-1];if(g&&Math.abs(g.t-e.t)<0.01)g.items.push(e);else groups.push({t:e.t,items:[e]});}
   groups.forEach((g,gi)=>{
@@ -213,7 +239,9 @@ function build(data){
       if(c.startsWith('シート')){
         if(/おすすめBTOを開く/.test(c)){out.site.push([a,b]);}
         const ps=findProducts(c);
-        ps.forEach((x,k)=>{let t=k===0?a:(firstMention(x.tok,a,b,subs)??a+(b-a)*k/ps.length);
+        ps.forEach((x,k)=>{const hit=k?firstMention(x.tok,a,b,subs,says):null;
+          if(k&&hit==null&&(b-a)/ps.length<12)return;   // 話に出てこない2台目は、短いあいだに行き来しないよう切り替えない
+          let t=k===0?a:(hit??a+(b-a)*k/ps.length);
           shownAt[x.p.id]=t;   // その機種がシートに映り始める時刻(注釈もここから出す)
           if(k===0){const m=out.media.filter(m=>Math.abs(m[1]-a)<0.05).pop();if(m)t=m[0]+0.3;}   // 前の画像を出しているあいだに読み込んでおく
           out.product.push([t,x.p.id]);});
@@ -221,7 +249,7 @@ function build(data){
         if(/指す/.test(c)){if(/グラボ|GPU/.test(c))out.point.push([a,b,'gpu']);if(/CPU/.test(c))out.point.push([a,b,'cpu']);}
       }else if(c.startsWith('注釈')){
         const ps=findProducts(c), n=e.files.length;let cuts=[a];
-        for(let k=1;k<n;k++){const tok=ps[k]?.tok;cuts.push((tok&&firstMention(tok,a,b,subs))??a+(b-a)*k/n);}
+        for(let k=1;k<n;k++){const tok=ps[k]?.tok;cuts.push((tok&&firstMention(tok,a,b,subs,says))??a+(b-a)*k/n);}
         cuts.push(b);
         e.files.forEach((f,k)=>out.note.push([cuts[k],cuts[k+1],f,ps[k]&&ps[k].p.id]));
         ps.forEach((x,k)=>{if(k<n)out.product.push([cuts[k],x.p.id]);});
@@ -231,7 +259,8 @@ function build(data){
     });
   });
   // 温度を言っているあいだは、その温度を指す
-  for(const s of subs){if(!/推定/.test(s.text)||!/℃/.test(s.text))continue;if(out.media.some(m=>s.t0<m[1]&&s.t1>m[0]))continue;
+  if(Array.isArray(data.points))for(const [a,b,k] of data.points)out.point.push([a,b,k]);   // 音声ツールが、数字を言う瞬間に合わせて決めた時間
+  else for(const s of subs){if(!/推定/.test(s.text)||!/℃/.test(s.text))continue;if(out.media.some(m=>s.t0<m[1]&&s.t1>m[0]))continue;
     if(/CPU/.test(s.text))out.point.push([s.t0,s.t1,'cpu']);if(/グラボ|GPU/.test(s.text))out.point.push([s.t0,s.t1,'gpu']);}
   out.product.sort((x,y)=>x[0]-y[0]);out.view.sort((x,y)=>x[0]-y[0]);out.log.sort((x,y)=>x[0]-y[0]);
   return out;
@@ -245,8 +274,19 @@ const presets=new Map();
 async function preset(p){if(!presets.has(p.id))presets.set(p.id,fetch(root+p.preset,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('構成データが見つかりません:'+p.preset);return r.json();}));return presets.get(p.id);}
 const withTimeout=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
 let loadedProduct=null,switching=false;
+let shown={note:[],product:[]},shownFrom=0,clock0=null;   // 録画のあいだに、注釈と機種が実際に出た時刻
+/* 録画が終わったら、実際に出た時刻をファイルに残す。ずんだもん音声ツールが、出力フォルダかダウンロードフォルダから自動で読んで、効果音と注釈を合わせる */
+let logEnd=Infinity;   // 区切りの終わり。余分に録った分(次の区切りの頭)は記録に入れない
+function saveShown(to){
+  to=Math.min(to,logEnd);const own=l=>l.filter(x=>x[0]<logEnd-0.01);
+  if(!TL||!TL.rev||to-shownFrom<3)return;
+  const drift=useAudio&&clock0!=null?((performance.now()-startAt)/1000-(audio.currentTime-shownFrom))-clock0:0;   // 音声とPCの時計のずれ
+  const j={version:1,rev:TL.rev,made:Date.now(),from:+shownFrom.toFixed(3),to:+to.toFixed(3),lead:LAY.lead||0,notesRec:LAY.notes!==false,mbsRec:LAY.mbs!==false,drift:+drift.toFixed(3),note:own(shown.note),product:own(shown.product)};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/json'}));a.download='第2部_表示時刻_'+shownFrom.toFixed(1)+'s.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
 async function loadProduct(id){
-  switching=true;try{await loadProduct2(id);}finally{switching=false;loadedProduct=id;setTimeout(applyView,350);}
+  switching=true;try{await loadProduct2(id);}finally{switching=false;loadedProduct=id;setTimeout(applyView,350);
+    if(playing){const t=now(),e=TL.product.filter(x=>x[1]===id&&x[0]<=t+(LAY.lead||0)+0.05).pop();if(e)shown.product.push([+e[0].toFixed(3),+t.toFixed(3),id]);}}
 }
 async function loadProduct2(id){
   const p=config.products.find(x=>x.id===id);if(!p)return;
@@ -270,16 +310,33 @@ function setProduct(id){if(!id||id===wantProduct)return;wantProduct=id;loading=l
 function rectIn(sel){const d=S.document;const el=typeof sel==='string'?d.querySelector(sel):sel;if(!el)return null;const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height};}
 function union(a,b){if(!a)return b;if(!b)return a;const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);return {x,y,w:Math.max(a.x+a.w,b.x+b.w)-x,h:Math.max(a.y+a.h,b.y+b.h)-y};}
 let tf={s:1,x:0,y:0};
+/* 話に合わせてゆっくり寄る:TL.cam([始まり, 終わり, 'temp'|'case'])のあいだ、温度の欄やケースの図へ寄る。
+   動きは CSS の transition に任せる(毎コマ計算すると、シートの文字を描き直して重くなるため) */
+let camOn='all',camPush=0,camAt=0;
+const CAM={temp:1.55,case:1.22,push:1.1};   // 寄る倍率(全体を映す大きさに対して)。case はさらに push 倍までゆっくり寄り続ける
+function chipOf(id){const b=S.document.querySelector(id);return b&&b.closest('.chip');}
 function applyView(){
-  if(!S||switching)return;   // 機種を切り替えている途中は、レイアウトが一瞬変わるので枠を動かさないconst chip=id=>{const b=S.document.querySelector(id);return b&&b.closest('.chip');};
+  if(!S||switching)return;   // 機種を切り替えている途中は、レイアウトが一瞬変わるので枠を動かさない
   // 映す範囲は全部の機種で同じにする:「図と温度」= 右側の列(上のバッジ・図・温度・注意書き)、「シート全体」= 構成表も含めた全体
   let r=LAY.zoom==='stage'?rectIn('#stage'):(rectIn('#stage .case')||rectIn('#cbox'));
-  if(!r)return;
+  if(!r||!r.w||!r.h)return;
   const pad=16;r={x:r.x-pad,y:r.y-pad,w:r.w+pad*2,h:r.h+pad*2};
   const SR=sheetRect();
   const area=LAY.mode==='split'?SR:(cur.left?{x:0,y:0,w:W*0.655,h:H}:{x:0,y:0,w:W,h:H});   // シートだけのときは、注釈(右下)のあいだシートを左に寄せる
-  const s=Math.min(area.w/r.w,area.h/r.h);tf={s,x:area.x+area.w/2-(r.x+r.w/2)*s,y:area.y+area.h/2-(r.y+r.h/2)*s};
+  let s=Math.min(area.w/r.w,area.h/r.h),cx=r.x+r.w/2,cy=r.y+r.h/2;
+  let f=null,z=1;
+  if(camOn==='temp'){const a=chipOf('#m-ctemp'),b=chipOf('#m-gtemp');f=union(a&&rectIn(a),b&&rectIn(b));z=CAM.temp;}
+  else if(camOn==='case'){f=rectIn('#cbox');z=CAM.case*(camPush?CAM.push:1);}
+  if(f&&f.w){s*=z;
+    // 寄ったときも、映す範囲(r)の外が見えないように中心を抑える
+    const vw=area.w/s,vh=area.h/s,cl=(v,lo,hi)=>lo>hi?(lo+hi)/2:Math.min(hi,Math.max(lo,v));
+    cx=cl(f.x+f.w/2,r.x+vw/2,r.x+r.w-vw/2);cy=cl(f.y+f.h/2,r.y+vh/2,r.y+r.h-vh/2);}
+  tf={s,x:area.x+area.w/2-cx*s,y:area.y+area.h/2-cy*s};
   const v=`translate(${tf.x.toFixed(1)}px,${tf.y.toFixed(1)}px) scale(${tf.s.toFixed(4)})`;if($('sheet').style.transform!==v)$('sheet').style.transform=v;
+}
+function setCam(name,t){   // 寄り先が変わったら 1.1秒で動き、ケースの図はそのあともゆっくり寄り続ける
+  if(name!==camOn){camOn=name;camPush=0;camAt=t;$('sheet').style.transition='transform 1.1s cubic-bezier(.45,0,.2,1)';applyView();}
+  else if(camOn==='case'&&!camPush&&(t-camAt>1.2||t<camAt)){camPush=1;$('sheet').style.transition='transform 14s linear';applyView();}
 }
 function liveTf(){const m=getComputedStyle($('sheet')).transform;if(!m||m==='none')return tf;const v=m.match(/matrix\(([^)]+)\)/);if(!v)return tf;const n=v[1].split(',').map(Number);return {s:n[0],x:n[4],y:n[5]};}
 const ringEls={};
@@ -293,7 +350,7 @@ function showIn(layer,path,key){
   if(!path)return;
   let el=box.querySelector(`[data-path="${CSS.escape(path)}"]`);
   if(!el){const u=url(path);if(!u)return;el=document.createElement(/\.mp4$/i.test(path)?'video':'img');el.dataset.path=path;if(el.tagName==='VIDEO'){el.muted=true;el.playsInline=true;el.preload='auto';}el.src=u;box.appendChild(el);}
-  if(el.tagName==='VIDEO'){try{el.currentTime=0;el.play();}catch(e){}}
+  if(el.tagName==='VIDEO'){el.currentTime=0;el.play().catch(()=>{});}
   requestAnimationFrame(()=>el.classList.add('on'));
 }
 function render(t){
@@ -304,16 +361,20 @@ function render(t){
   const nt=within(TL.note,t).pop();
   // 注釈の機種がまだシートに映っていなければ(3Dの読み込み中)、映るまで少し待つ(最大4秒)
   const note=nt&&(!nt[3]||nt[3]===loadedProduct||t-nt[0]>4)?nt[2]:(nt&&cur.note&&nt[2]===cur.note?nt[2]:null);
+  if(playing&&note&&note!==cur.note&&nt)shown.note.push([+nt[0].toFixed(3),+t.toFixed(3),nt[2]]);
   showIn('notes',note,'note');
   showIn('mbs',within(TL.mb,t).pop()?.[2]||null,'mb');
-  const media=within(TL.media,t).pop()?.[2]||null;showIn('media',media,'media');
+  const ms=within(TL.media,t).pop(),media=ms?.[2]||null;
+  if(media!==cur.media&&media){const slow=LAY.cam!==false&&ms[1]-ms[0]>12;showIn('media',media,'media');for(const el of $('media').children)el.classList.toggle('slow',slow&&el.dataset.path===media);}
+  else showIn('media',media,'media');
+  setCam(LAY.cam===false||media||LAY.zoom==='stage'?'all':within(TL.cam,t).pop()?.[2]||'all',t);
   const view=lastAt(TL.view,t,'stage'),left=!!note;
   if(view!==cur.view||left!==cur.left){cur.view=view;cur.left=left;applyView();}
   const pts=within(TL.point,t).map(x=>x[2]);ring('cpu',pts.includes('cpu')&&!media&&!site);ring('gpu',pts.includes('gpu')&&!media&&!site);
 }
 
 /* ---------- 左右に分ける ---------- */
-let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card',notes:true,mbs:true,zoom:'case',lead:1.5};
+let LAY={mode:'split',side:'right',ratio:55,webz:170,webview:'card',notes:true,mbs:true,cam:true,zoom:'case',lead:1.5,obsauto:false,obsport:4455,obsdir:'',obspass:'',obsremember:true};
 try{Object.assign(LAY,JSON.parse(localStorage.getItem(LAYKEY)||'{}'));}catch(e){}
 const sheetRect=()=>{const w=Math.round(W*LAY.ratio/100);return LAY.side==='right'?{x:W-w,y:0,w,h:H}:{x:0,y:0,w,h:H};};
 const webRect=()=>{const sr=sheetRect();return LAY.side==='right'?{x:0,y:0,w:W-sr.w,h:H}:{x:sr.w,y:0,w:W-sr.w,h:H};};
@@ -353,11 +414,12 @@ function siteSelect(id){
 function saveLay(){try{localStorage.setItem(LAYKEY,JSON.stringify(LAY));}catch(e){}}
 function syncLayUI(){
   document.querySelector(`input[name=lay][value=${LAY.mode}]`).checked=true;$('lay-split').hidden=LAY.mode!=='split';
-  $('side').value=LAY.side;$('webview').value=LAY.webview;$('zoom').value=LAY.zoom||'case';$('lead').value=LAY.lead??1.5;$('leadv').textContent=(LAY.lead??1.5)+'秒';$('notesrec').checked=LAY.notes!==false;$('notes').style.visibility=LAY.notes===false?'hidden':'';$('mbrec').checked=LAY.mbs!==false;$('mbs').style.visibility=LAY.mbs===false?'hidden':'';$('ratio').value=LAY.ratio;$('webz').value=LAY.webz;
+  $('side').value=LAY.side;$('webview').value=LAY.webview;$('zoom').value=LAY.zoom||'case';$('camon').checked=LAY.cam!==false;$('lead').value=LAY.lead??1.5;$('leadv').textContent=(LAY.lead??1.5)+'秒';$('notesrec').checked=LAY.notes!==false;$('notes').style.visibility=LAY.notes===false?'hidden':'';$('mbrec').checked=LAY.mbs!==false;$('mbs').style.visibility=LAY.mbs===false?'hidden':'';$('ratio').value=LAY.ratio;$('webz').value=LAY.webz;
   $('ratiov').textContent=LAY.ratio+'%';$('webzv').textContent=LAY.webz+'%';
 }
 document.querySelectorAll('input[name=lay]').forEach(r=>r.onchange=()=>{LAY.mode=r.value;saveLay();syncLayUI();layoutSite();});
 $('lead').oninput=()=>{LAY.lead=+$('lead').value;saveLay();syncLayUI();};
+$('camon').onchange=()=>{LAY.cam=$('camon').checked;saveLay();};
 $('zoom').onchange=()=>{LAY.zoom=$('zoom').value;saveLay();applyView();};
 $('side').onchange=()=>{LAY.side=$('side').value;saveLay();syncLayUI();layoutSite();};
 $('webview').onchange=()=>{LAY.webview=$('webview').value;if(LAY.webview==='none'){LAY.notes=false;LAY.mbs=false;}saveLay();syncLayUI();layoutSite();setTimeout(()=>siteSelect(siteSel),200);};
@@ -404,6 +466,7 @@ const extOf=m=>m.startsWith('video/x-matroska')?'mkv':m.startsWith('video/mp4')?
 setTimeout(()=>{if(LAY.fmt&&FMTS[LAY.fmt])$('fmt').value=LAY.fmt;if(LAY.res!=null)$('res').value=LAY.res;
   $('fmt').onchange=$('res').onchange=()=>{LAY.fmt=$('fmt').value;LAY.res=$('res').value;saveLay();};},0);   // 形式と大きさを覚えておく
 let recBytes=0,recErr=null,recWatch=0,recSize='';
+window.__tl=()=>({TL,cur,camOn,tf,shown,loadedProduct});   // 確認用
 window.__rec=()=>[recBytes,rec&&rec.mimeType,rec&&rec.state,String(recErr||'')];   // 確認用
 async function applyRes(){   // 録る大きさの上限(大きすぎるとエンコードに失敗して空のファイルになるPCがある)
   const tr=capStream&&capStream.getVideoTracks()[0];if(!tr)return;
@@ -449,13 +512,14 @@ function loop(){frameNo++;if(playing){const t=now();render(t);if(t>=endAt)stop(t
 requestAnimationFrame(loop);
 async function play(from,flash,to=Infinity,record=false){
   offset=from;endAt=Math.min(to,dur+1.5);render(from);await loading;
-  if(record)await startRecording(recBaseName());
-  if(flash){document.body.classList.add('rec');const f=$('flash');f.style.transition='none';f.style.opacity='1';await new Promise(r=>setTimeout(r,120));f.style.transition='opacity .25s';f.style.opacity='0';await new Promise(r=>setTimeout(r,400));}
-  else document.body.classList.add('rec');
-  for(const v of document.querySelectorAll('video'))if(v.classList.contains('on')){try{v.play();}catch(e){}}
+  if(record)await startRecording(recBaseName()+'_テイク'+takeStamp());   // 毎回ちがう名前なので、前のテイクに上書きしない
   useAudio=!!audio.src&&(record||$('sound').checked);
   if(aout)aout.gain.value=record?($('sound2').checked?1:0):1;
-  if(useAudio){audio.currentTime=from;await new Promise(r=>{audio.onseeked=r;setTimeout(r,500);});}
+  if(useAudio){audio.currentTime=from;await new Promise(r=>{audio.onseeked=r;setTimeout(r,500);});}   // 先に音声の位置を合わせておく(白い光から音声までの間を一定にするため)
+  // 白い光:最初のコマから0.52秒後に音声が始まる。ずんだもん音声ツールが録画の中の光を探して、頭を切って合わせる(FLASH_TO_AUDIO)
+  if(flash){document.body.classList.add('rec');const f=$('flash');f.style.transition='none';f.style.opacity='1';await new Promise(r=>setTimeout(r,120));f.style.transition='opacity .25s';f.style.opacity='0';await new Promise(r=>setTimeout(r,400));}
+  else document.body.classList.add('rec');
+  for(const v of document.querySelectorAll('video'))if(v.classList.contains('on'))v.play().catch(()=>{});
   if(record){rec.start(1000);
     // 数秒たってもデータが来なければ、このPCではこの形式・大きさが録れないので止めて切り替える
     if(!rec.mimeType.startsWith('video/mp4'))recWatch=setTimeout(()=>{if(!playing||recBytes)return;stop(false);
@@ -464,21 +528,175 @@ async function play(from,flash,to=Infinity,record=false){
       else $('fmt').value='mp4';LAY.fmt=$('fmt').value;LAY.res=$('res').value;saveLay();
       setTimeout(()=>{$('prepmsg').innerHTML='<span class="warn">録画のデータが来なかったので止めました'+(recErr?'('+(recErr.message||recErr.name||recErr)+')':'')+'(録った大きさ '+recSize+')。</span>形式を「'+$('fmt').selectedOptions[0].text+'」、大きさを「'+$('res').selectedOptions[0].text+'」に変えたので、もう一度「収録開始」を押してください。';},300);},8000);}
   if(useAudio)await audio.play();
-  startAt=performance.now();playing=true;
+  startAt=performance.now();playing=true;shown={note:[],product:[]};shownFrom=from;clock0=null;logging=flash||record;
+  if(loadedProduct){const e=TL.product.filter(x=>x[1]===loadedProduct&&x[0]<=from+(LAY.lead||0)+0.05).pop();if(e)shown.product.push([+e[0].toFixed(3),+Math.max(from,e[0]).toFixed(3),loadedProduct]);}
+  if(cur.note){const n=within(TL.note,from).pop();if(n)shown.note.push([+n[0].toFixed(3),+Math.max(from,n[0]).toFixed(3),n[2]]);}
+  setTimeout(()=>{if(playing&&useAudio)clock0=(performance.now()-startAt)/1000-(audio.currentTime-shownFrom);},1500);
 }
-function stop(end){playing=false;offset=now();audio.pause();stopRecording();document.body.classList.remove('rec');for(const v of document.querySelectorAll('video'))v.pause();$('seek').value=String(Math.min(dur,offset));showTime();if(end&&how()==='obs')$('prepmsg').textContent='最後まで再生しました。OBSの録画を止めてください。';}
+let logging=false;
+function stop(end){const at=now();if(playing&&logging)saveShown(at);logging=false;playing=false;offset=at;audio.pause();stopRecording();if(OBS.recording){obsStop();end=false;}document.body.classList.remove('rec');for(const v of document.querySelectorAll('video'))v.pause();$('seek').value=String(Math.min(dur,offset));showTime();if(end&&how()==='obs')$('prepmsg').textContent='最後まで再生しました。OBSの録画を止めてください。';}
 addEventListener('keydown',e=>{if((e.key==='Escape'||e.key==='q'||e.key==='Q')&&playing){e.preventDefault();stop(false);}});   // Esc か Q で止める
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function showTime(){$('seektime').textContent=mmss(+$('seek').value)+' / '+mmss(dur);}
 $('seek').oninput=()=>{showTime();if(!playing)render(+$('seek').value);};
 $('play').onclick=()=>play(+$('seek').value,false);
 let SECS=[];
-function partRange(){const v=$('part').value;if(v==='all')return [0,dur+1.5];const s=SECS[+v];return [s.t0,s.t1+0.8];}
+function partRange(){const v=$('part').value;if(v==='all')return [0,dur+1.5];const s=SECS[+v],n=SECS[+v+1];return n?[s.t0,n.t0+0.3,n.t0]:[s.t0,dur+1.5];}   // 次の区切りの頭まで録る(止めたあとの操作画面が、つなぎ目に写らないように)
+/* ---------- OBS(obs-websocket 5)を動かす ---------- */
+const OBS={ws:null,ok:false,pending:new Map(),id:0,waiters:[],recording:false,placed:{dir:false,name:false}};
+async function sha256b64(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return btoa(String.fromCharCode(...new Uint8Array(d)));}
+function obsMsg(h){$('obsmsg').innerHTML=h;}
+function obsConnect(port,pass){
+  return new Promise((resolve,reject)=>{
+    let ws,done=false;const fail=e=>{if(!done){done=true;reject(e);}};
+    try{ws=new WebSocket('ws://127.0.0.1:'+port);}catch(e){fail(e);return;}
+    const to=setTimeout(()=>{fail(new Error('OBSから返事がありません'));try{ws.close();}catch(e){}},6000);
+    ws.onerror=()=>{clearTimeout(to);fail(new Error('OBSにつながりません。OBSが起動していて、WebSocketサーバーが有効か、ポートが合っているか確かめてください'));};
+    ws.onclose=ev=>{clearTimeout(to);const was=OBS.ws===ws;if(OBS.ws&&!was){fail(new Error('OBSにつながりませんでした'));return;}   // つなぎ直したあとに届いた、前のつながりの終わりは無視
+      const rec=OBS.recording;OBS.ok=false;OBS.ws=null;
+      for(const q of OBS.pending.values())q.rej(new Error('OBSとのつながりが切れました'));OBS.pending.clear();
+      if(OBS.recording){OBS.recording=false;if(playing)stop(false);}
+      if(!was)fail(new Error(ev.code===4009?'パスワードが違います':'OBSにつながりませんでした('+ev.code+')'));
+      else obsMsg('<span class="warn">OBSとのつながりが切れました。</span>'+(rec?'録画が動いたままなら、OBSで止めてください。':'')+'もう一度「OBSにつなぐ」を押してください'+(LAY.obsback?'(保存先と名前の設定も、そのとき元に戻します)':'')+'。');};
+    ws.onmessage=async ev=>{const m=JSON.parse(ev.data);
+      if(m.op===0){const id={op:1,d:{rpcVersion:1,eventSubscriptions:64}};   // 64 = 録画などの出力のイベント
+        if(m.d.authentication){if(!pass){clearTimeout(to);fail(new Error('OBSにパスワードが設定されています。パスワードを入れてください'));ws.close();return;}
+          id.d.authentication=await sha256b64((await sha256b64(pass+m.d.authentication.salt))+m.d.authentication.challenge);}
+        ws.send(JSON.stringify(id));}
+      else if(m.op===2){clearTimeout(to);OBS.ws=ws;OBS.ok=true;done=true;resolve(m.d);}
+      else if(m.op===7){const q=OBS.pending.get(m.d.requestId);if(q){OBS.pending.delete(m.d.requestId);
+        m.d.requestStatus.result?q.res(m.d.responseData||{}):q.rej(new Error(m.d.requestStatus.comment||('OBSのエラー '+m.d.requestStatus.code)));}}
+      else if(m.op===5){OBS.waiters=OBS.waiters.filter(w=>!w(m.d));obsEvent(m.d);}
+    };
+  });
+}
+function obsReq(type,data){
+  return new Promise((res,rej)=>{if(!OBS.ok)return rej(new Error('OBSにつながっていません'));
+    const id='r'+(++OBS.id);OBS.pending.set(id,{res,rej});
+    setTimeout(()=>{if(OBS.pending.delete(id))rej(new Error('OBSから返事がありません('+type+')'));},10000);
+    OBS.ws.send(JSON.stringify({op:6,d:{requestType:type,requestId:id,requestData:data||{}}}));});
+}
+function obsWaitEvent(test,ms){return new Promise(res=>{const to=setTimeout(()=>{OBS.waiters=OBS.waiters.filter(w=>w!==f);res(null);},ms);
+  const f=d=>{if(test(d)){clearTimeout(to);res(d);return true;}return false;};OBS.waiters.push(f);});}
+/* 録画の間だけ変えるOBSの設定(保存先・ファイル名)の、元の値。途中でページやOBSが閉じても次につないだときに戻せるように、このブラウザに残しておく
+   {dir:[元の値, 変えた値], fmt:[元の値, 変えた値]} */
+const obsBack=v=>{LAY.obsback=v&&Object.keys(v).length?v:null;saveLay();};
+const samePath=(a,b)=>{const n=x=>String(x||'').replace(/\\/g,'/').replace(/\/+$/,'').toLowerCase();return n(a)===n(b);};
+const obsFmt={parameterCategory:'Output',parameterName:'FilenameFormatting'};
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+const isStopped=d=>d.eventType==='RecordStateChanged'&&d.eventData.outputState==='OBS_WEBSOCKET_OUTPUT_STOPPED';
+/* OBSの設定を元に戻す。録画中は変えられないので、止まってから呼ぶ。だめなら少し待って3回まで。戻せなければ元の値を残しておく */
+async function obsRestore(){
+  for(let k=0;k<3;k++){
+    const bk=LAY.obsback;if(!bk)return true;
+    if(!OBS.ok)return false;
+    if(k)await nap(1000);
+    const left={...bk};
+    try{if(bk.dir){const cur=(await obsReq('GetRecordDirectory')).recordDirectory;   // そのあと自分で変えた設定は触らない
+      if(samePath(cur,bk.dir[1]))await obsReq('SetRecordDirectory',{recordDirectory:bk.dir[0]});delete left.dir;}}catch(e){}
+    try{if(bk.fmt){const cur=(await obsReq('GetProfileParameter',obsFmt)).parameterValue;
+      if(cur===bk.fmt[1])await obsReq('SetProfileParameter',{...obsFmt,parameterValue:bk.fmt[0]});delete left.fmt;}}catch(e){}
+    obsBack(left);
+  }
+  return !LAY.obsback;
+}
+const backWarn='<span class="warn">OBSの保存先と名前を元に戻せませんでした。</span>次に「OBSにつなぐ」を押したときに、自動で戻します。';
+/* 動いている録画を止めて、本当に止まるまで待つ。返り値:保存したファイル(わからなければ '')。止められなければエラー */
+async function obsHalt(){
+  for(let k=0;;k++){
+    const ended=obsWaitEvent(isStopped,20000);
+    try{const r=await obsReq('StopRecord');const d=await ended;   // StopRecord の返事は「受け付けた」だけなので、止まった知らせを待つ
+      if(!d&&(await obsReq('GetRecordStatus')).outputActive)throw new Error('止まりません');
+      return (d&&d.eventData.outputPath)||r.outputPath||'';}
+    catch(e){
+      const st=await obsReq('GetRecordStatus').catch(()=>null);
+      if(st&&!st.outputActive)return '';   // もう止まっている(OBS側で止めたなど)
+      if(k>=1||!OBS.ok)throw e;
+      await nap(1000);}
+  }
+}
+const takeStamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return z(d.getFullYear()%100)+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds());};
+async function obsStart(name){
+  const st=await obsReq('GetRecordStatus');if(st.outputActive)throw new Error('OBSはすでに録画中です。止めてからもう一度押してください');
+  if(LAY.obsback)await obsRestore();   // 前回戻せなかった分があれば、先に戻す
+  const dir=$('obsdir').value.trim();let asked=false;const put=OBS.placed={dir:false,name:false,base:name};
+  try{
+    if(dir){   // 録画の間だけ、保存先と名前をツールの「出力/第2部_録画〜_テイク日時」に。毎回ちがう名前なので、前のテイクは消えない
+      const bk={...(LAY.obsback||{})};
+      try{const cur=(await obsReq('GetRecordDirectory')).recordDirectory;
+        if(!samePath(cur,dir)){bk.dir=[cur,dir];obsBack(bk);await obsReq('SetRecordDirectory',{recordDirectory:dir});}put.dir=true;}
+      catch(e){delete bk.dir;obsBack(bk);obsMsg('<span class="warn">保存先を変えられませんでした('+e.message+')。</span>OBSの保存先に録ります。');}
+      const full=name+'_テイク'+takeStamp();
+      try{const cur=(await obsReq('GetProfileParameter',obsFmt)).parameterValue;bk.fmt=[cur||'%CCYY-%MM-%DD %hh-%mm-%ss',full];obsBack(bk);await obsReq('SetProfileParameter',{...obsFmt,parameterValue:full});put.name=true;}
+      catch(e){delete bk.fmt;obsBack(bk);obsMsg('<span class="warn">ファイル名を変えられませんでした('+e.message+')。</span>録画のあとで「'+name+'」に名前を変えてください。');}
+    }
+    const started=obsWaitEvent(d=>d.eventType==='RecordStateChanged'&&d.eventData.outputState==='OBS_WEBSOCKET_OUTPUT_STARTED',8000);
+    asked=true;await obsReq('StartRecord');
+    if(!await started)throw new Error('OBSの録画が始まりませんでした'+(dir?'。保存先のフォルダがあるか確かめてください':''));
+    OBS.recording=true;await nap(400);   // 録画の頭が落ち着くまで少し待つ
+  }catch(e){   // 始められなかったときも、動きかけた録画を止めて、設定を必ず戻す
+    OBS.recording=false;
+    if(asked){const s2=await obsReq('GetRecordStatus').catch(()=>null);if(s2&&s2.outputActive)await obsHalt().catch(()=>{});}
+    if(!await obsRestore())obsMsg(backWarn);
+    throw e;
+  }
+}
+async function obsStop(quiet){
+  if(!OBS.recording)return;OBS.recording=false;
+  let path='',err=null;
+  try{await nap(800);path=await obsHalt();}catch(e){err=e;}
+  if(err){obsMsg('<span class="warn">OBSの録画を止められませんでした('+err.message+')。</span>OBSで止めてください。止まったら、保存先と名前の設定を自動で戻します。');obsRestoreLater();return;}
+  if(!await obsRestore())obsMsg(backWarn);
+  if(!quiet)obsDone(path);
+}
+function obsDone(path){const {dir,name,base}=OBS.placed;$('prepmsg').textContent='OBSの録画を止めました'+(path?':'+path:'')+'。'+(dir&&name?'「第2部のタイムラインを作る.bat」でそのまま並べられます(撮り直したときは新しいテイクを使います。前のテイクも残っています)。':name?'このファイルを「出力」に移してください(名前はこのままで大丈夫です)。':'名前を「'+(base||'第2部_録画')+'」に変えて'+(dir?'ください。':'「出力」に入れてください。'));}
+/* 録画がまだ動いているときは、止まった知らせを待ってから戻す */
+let backWait=false;
+async function obsRestoreLater(){if(backWait)return;backWait=true;try{while(OBS.ok&&LAY.obsback){const d=await obsWaitEvent(isStopped,60000);if(d||!(await obsReq('GetRecordStatus').catch(()=>({outputActive:true}))).outputActive){obsMsg(await obsRestore()?'OBSの録画が止まったので、保存先と名前を元に戻しました。':backWarn);break;}}}finally{backWait=false;}}
+/* OBS側で録画が止まったとき(OBSで停止を押した・ディスクがいっぱいなど):ここも止めて、設定を戻す */
+function obsEvent(d){
+  if(!isStopped(d)||!OBS.recording)return;
+  OBS.recording=false;if(playing)stop(false);
+  obsRestore().then(ok=>{if(!ok)obsMsg(backWarn);$('prepmsg').innerHTML='<span class="warn">OBSの録画が途中で止まったので、ここも止めました。</span>'+'ここまでの録画は'+(OBS.placed.dir?'「出力」':'OBSの保存先')+'に残っています。';});
+}
+addEventListener('pagehide',()=>{if(OBS.recording&&OBS.ws)try{OBS.ws.send(JSON.stringify({op:6,d:{requestType:'StopRecord',requestId:'bye',requestData:{}}}));}catch(e){}});   // 録画中にページを閉じたら、OBSの録画も止める(設定は次につないだときに戻す)
+function obsUI(){$('obsbox').hidden=!$('obsauto').checked;}
+$('obsauto').onchange=()=>{LAY.obsauto=$('obsauto').checked;saveLay();obsUI();};
+$('obsport').onchange=()=>{LAY.obsport=+$('obsport').value||4455;saveLay();};
+$('obsdir').onchange=()=>{LAY.obsdir=$('obsdir').value.trim();saveLay();};
+$('obsconn').onclick=async()=>{
+  obsMsg('つないでいます…');
+  try{if(OBS.ws)try{OBS.ws.close();}catch(e){}
+    const h=await obsConnect(+$('obsport').value||4455,$('obspass').value);
+    const v=await obsReq('GetVersion').catch(()=>({}));
+    LAY.obsremember=$('obsremember').checked;LAY.obspass=LAY.obsremember?$('obspass').value:'';saveLay();   // 覚えるときは、このブラウザの中だけに保存
+    obsMsg('OBSにつながりました'+(v.obsVersion?'(OBS '+v.obsVersion+')':'')+'。「収録開始」を押すと、OBSの録画も自動で始まります。');
+    if(LAY.obsback){const st=await obsReq('GetRecordStatus').catch(()=>({outputActive:true}));
+      if(st.outputActive){obsMsg('<span class="warn">前回の録画がまだ動いているようです。</span>OBSで止めてください。止まったら、保存先と名前の設定を自動で戻します。');obsRestoreLater();}
+      else obsMsg(await obsRestore()?'OBSにつながりました。前回戻せなかったOBSの保存先と名前を、元に戻しました。':backWarn);}
+  }catch(e){obsMsg('<span class="warn">'+e.message+'</span>');}
+};
+$('obsremember').onchange=()=>{LAY.obsremember=$('obsremember').checked;if(!LAY.obsremember)LAY.obspass='';else LAY.obspass=$('obspass').value;saveLay();};
+setTimeout(()=>{$('obsauto').checked=!!LAY.obsauto;$('obsport').value=LAY.obsport||4455;$('obsdir').value=LAY.obsdir||'';
+  $('obsremember').checked=LAY.obsremember!==false;$('obspass').value=LAY.obspass||'';obsUI();
+  if(LAY.obsauto&&LAY.obsremember!==false)$('obsconn').click();   // 覚えていれば、開いたときに自動でつなぐ(OBSが起動していなければ、あとで押す)
+},0);
+
 function recBaseName(){const v=$('part').value;return v==='all'?'第2部_録画':'第2部_録画_'+SECS[+v].t0.toFixed(1)+'s';}
+let starting=false;
 $('start').onclick=async()=>{
-  const [a,b]=partRange();$('seek').value=String(a);
-  try{await play(a,how()==='obs',b,how()==='browser');}
-  catch(e){document.body.classList.remove('rec');playing=false;$('prepmsg').innerHTML='<span class="warn">録画を始められませんでした('+(e.message||e)+')。</span>';}
+  if(starting||playing||OBS.recording)return;starting=true;   // 続けて押しても、2回始めない
+  const [a,b,c]=partRange();logEnd=c||Infinity;$('seek').value=String(a);
+  try{
+    if(how()==='obs'&&$('obsauto').checked){
+      if(!OBS.ok){try{await obsConnect(+$('obsport').value||4455,$('obspass').value);}catch(e){}}   // 開いたあとでOBSを起動したときも、ここでつなぐ
+      if(!OBS.ok)throw new Error('OBSにつながっていません。OBSを起動して「OBSにつなぐ」を押してください(自動で動かさないときはチェックを外す)');
+      await obsStart(recBaseName());
+    }
+    await play(a,how()==='obs',b,how()==='browser');
+  }
+  catch(e){document.body.classList.remove('rec');playing=false;await obsStop(true);$('prepmsg').innerHTML='<span class="warn">録画を始められませんでした('+(e.message||e)+')。</span>';}
+  finally{starting=false;}
 };
 
 /* ---------- フォルダを選ぶ ---------- */
