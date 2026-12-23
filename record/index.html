@@ -155,12 +155,19 @@ const SAFE=/^presets\/[a-zA-Z0-9_-]{1,64}\.json$/;
 function fitScreen(){const s=Math.min(innerWidth/W,innerHeight/H);const el=$('screen');el.style.transform=`translate(${-W*s/2}px,${-H*s/2}px) scale(${s})`;}
 addEventListener('resize',fitScreen);fitScreen();
 
-/* ---------- シートの保存データを守る(録画が終わったら元に戻す) ---------- */
-const backup={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);backup[k]=localStorage.getItem(k);}
-let restored=false;
+/* ---------- シートの保存データを守る ----------
+   このページの中のシート(大きく映すもの・サイトの中の小さいもの)は、本物の保存データを読むだけで、書き込みは自分のメモリの中だけにする(3Dの確認に答えたことだけは残す)。
+   (前は、閉じるときに開いた時点の内容へ戻していたので、録画中に別のタブで直したシートまで元に戻ってしまうことがあった) */
 const LAYKEY='record-layout-v1';
-const restore=()=>{if(restored)return;restored=true;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k!==LAYKEY&&!(k in backup))localStorage.removeItem(k);}for(const k in backup)if(k!==LAYKEY&&localStorage.getItem(k)!==backup[k])localStorage.setItem(k,backup[k]);}catch(e){}};
-addEventListener('pagehide',restore);
+function guardStorage(w){
+  if(!w||w.__guard)return;
+  const real=w.localStorage,mem=new Map(),names=()=>{const a=[];for(let i=0;i<real.length;i++)a.push(real.key(i));return [...new Set([...a,...mem.keys()])].filter(k=>!(mem.has(k)&&mem.get(k)===null));};
+  Object.defineProperty(w,'localStorage',{configurable:true,value:{getItem:k=>mem.has(k)?mem.get(k):real.getItem(k),setItem:(k,v)=>{if(k==='bto-sheet-3d-ok-v1')real.setItem(k,v);else mem.set(String(k),String(v));},removeItem:k=>{mem.set(String(k),null);},clear:()=>{for(const k of names())mem.set(k,null);},key:i=>names()[i]??null,get length(){return names().length;}}});
+  w.__guard=true;
+}
+window.__guardStorage=guardStorage;
+/* サイトの中のシートは、読み込みの途中で見つけしだい守る(スクリプトが保存を始める前に) */
+(function watch(){try{const f=$('site').contentDocument?.getElementById('pc-sheet'),w=f&&f.contentWindow;if(w&&/\/pc-sheet\//.test(w.location.pathname))guardStorage(w);}catch(e){}setTimeout(watch,25);})();
 
 /* ---------- シートを読み込む(操作できるように小さな口を足す) ---------- */
 let S=null;   // シートの window
@@ -170,7 +177,7 @@ async function loadSheet(){
   const r=await fetch(base+'index.html',{cache:'no-cache'});if(!r.ok)throw new Error('シートを開けませんでした。');
   let html=await r.text();const cut=html.lastIndexOf('})();');if(cut<0)throw new Error('シートの形が想定と違います。');
   html=html.slice(0,cut)+'window.__dbg=s=>eval(s);'+html.slice(cut);
-  html=html.replace('<head>','<head><base href="'+base+'"><style>#recbar{visibility:hidden!important}</style>');
+  html=html.replace('<head>','<head><script>parent.__guardStorage(window)<\/script><base href="'+base+'"><style>#recbar{visibility:hidden!important}</style>');
   html=html.replace('if(window.parent!==window)window.parent.postMessage(','if(false)window.parent.postMessage(');
   const fr=$('sheet');await new Promise(res=>{fr.onload=res;fr.srcdoc=html;});
   S=fr.contentWindow;for(let i=0;i<150&&!S.__dbg;i++)await new Promise(r=>setTimeout(r,100));
@@ -274,13 +281,13 @@ const presets=new Map();
 async function preset(p){if(!presets.has(p.id))presets.set(p.id,fetch(root+p.preset,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('構成データが見つかりません:'+p.preset);return r.json();}));return presets.get(p.id);}
 const withTimeout=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
 let loadedProduct=null,switching=false;
-let shown={note:[],product:[]},shownFrom=0,clock0=null;   // 録画のあいだに、注釈と機種が実際に出た時刻
+let shown={note:[],product:[]},shownFrom=0,clock0=null,driftNow=0;   // 録画のあいだに、注釈と機種が実際に出た時刻
 /* 録画が終わったら、実際に出た時刻をファイルに残す。ずんだもん音声ツールが、出力フォルダかダウンロードフォルダから自動で読んで、効果音と注釈を合わせる */
 let logEnd=Infinity;   // 区切りの終わり。余分に録った分(次の区切りの頭)は記録に入れない
 function saveShown(to){
   to=Math.min(to,logEnd);const own=l=>l.filter(x=>x[0]<logEnd-0.01);
   if(!TL||!TL.rev||to-shownFrom<3)return;
-  const drift=useAudio&&clock0!=null?((performance.now()-startAt)/1000-(audio.currentTime-shownFrom))-clock0:0;   // 音声とPCの時計のずれ
+  const drift=useAudio&&clock0!=null?driftNow:0;   // 音声とPCの時計のずれ
   const j={version:1,rev:TL.rev,made:Date.now(),from:+shownFrom.toFixed(3),to:+to.toFixed(3),lead:LAY.lead||0,notesRec:LAY.notes!==false,mbsRec:LAY.mbs!==false,drift:+drift.toFixed(3),note:own(shown.note),product:own(shown.product)};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/json'}));a.download='第2部_表示時刻_'+shownFrom.toFixed(1)+'s.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
@@ -432,7 +439,10 @@ syncLayUI();
 
 /* ---------- 再生 ---------- */
 const audio=new Audio();let playing=false,startAt=0,offset=0,endAt=Infinity,useAudio=false;
-function now(){return playing?(useAudio?audio.currentTime:offset+(performance.now()-startAt)/1000):offset;}
+let audioEnd=0;   // 音声の最後まで行ったときのPCの時計。そのあとはPCの時計で進める(音声の時刻は最後で止まるので、これがないと最後の区切りと通しの録画が自動で止まらない)
+audio.addEventListener('ended',()=>{if(playing&&useAudio)audioEnd=performance.now();});
+audio.addEventListener('pause',()=>{if(playing&&useAudio&&!audio.ended)setTimeout(()=>{if(playing&&audio.paused&&!audio.ended)audio.play().catch(()=>{});},100);});   // 録画中に、メディアキーなどで音声だけ止まったときは続ける
+function now(){return playing?(useAudio?(audioEnd?audio.duration+(performance.now()-audioEnd)/1000:audio.currentTime):offset+(performance.now()-startAt)/1000):offset;}
 const how=()=>document.querySelector('input[name=how]:checked').value;
 document.querySelectorAll('input[name=how]').forEach(r=>r.onchange=()=>{$('how-obs').hidden=how()!=='obs';$('how-browser').hidden=how()!=='browser';updateStart();});
 function updateStart(){$('start').disabled=!prepared||(how()==='browser'&&!capStream);}
@@ -506,12 +516,12 @@ function stopRecording(){
   if(r.state!=='inactive')r.stop();
 }
 let frameNo=0;
-function loop(){frameNo++;if(playing){const t=now();render(t);if(t>=endAt)stop(true);}else if(frameNo%30===0&&TL)render(+$('seek').value);
+function loop(){frameNo++;if(playing){const t=now();if(useAudio&&clock0!=null&&!audioEnd&&audio.currentTime<audio.duration-0.5&&frameNo%15===0)driftNow=((performance.now()-startAt)/1000-(audio.currentTime-shownFrom))-clock0;render(t);if(t>=endAt)stop(true);}else if(frameNo%30===0&&TL)render(+$('seek').value);
   if(frameNo%20===0)applyView();   // シートの表示が変わったとき(読み込み直後など)も枠に合わせ直す
   requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 async function play(from,flash,to=Infinity,record=false){
-  offset=from;endAt=Math.min(to,dur+1.5);render(from);await loading;
+  offset=from;audioEnd=0;endAt=Math.min(to,dur+1.5);render(from);await loading;
   if(record)await startRecording(recBaseName()+'_テイク'+takeStamp());   // 毎回ちがう名前なので、前のテイクに上書きしない
   useAudio=!!audio.src&&(record||$('sound').checked);
   if(aout)aout.gain.value=record?($('sound2').checked?1:0):1;
@@ -528,13 +538,18 @@ async function play(from,flash,to=Infinity,record=false){
       else $('fmt').value='mp4';LAY.fmt=$('fmt').value;LAY.res=$('res').value;saveLay();
       setTimeout(()=>{$('prepmsg').innerHTML='<span class="warn">録画のデータが来なかったので止めました'+(recErr?'('+(recErr.message||recErr.name||recErr)+')':'')+'(録った大きさ '+recSize+')。</span>形式を「'+$('fmt').selectedOptions[0].text+'」、大きさを「'+$('res').selectedOptions[0].text+'」に変えたので、もう一度「収録開始」を押してください。';},300);},8000);}
   if(useAudio)await audio.play();
-  startAt=performance.now();playing=true;shown={note:[],product:[]};shownFrom=from;clock0=null;logging=flash||record;
+  startAt=performance.now();playing=true;hidAt=null;if(flash||record)keepAwake(true);shown={note:[],product:[]};shownFrom=from;clock0=null;driftNow=0;logging=flash||record;
   if(loadedProduct){const e=TL.product.filter(x=>x[1]===loadedProduct&&x[0]<=from+(LAY.lead||0)+0.05).pop();if(e)shown.product.push([+e[0].toFixed(3),+Math.max(from,e[0]).toFixed(3),loadedProduct]);}
   if(cur.note){const n=within(TL.note,from).pop();if(n)shown.note.push([+n[0].toFixed(3),+Math.max(from,n[0]).toFixed(3),n[2]]);}
   setTimeout(()=>{if(playing&&useAudio)clock0=(performance.now()-startAt)/1000-(audio.currentTime-shownFrom);},1500);
 }
 let logging=false;
-function stop(end){const at=now();if(playing&&logging)saveShown(at);logging=false;playing=false;offset=at;audio.pause();stopRecording();if(OBS.recording){obsStop();end=false;}document.body.classList.remove('rec');for(const v of document.querySelectorAll('video'))v.pause();$('seek').value=String(Math.min(dur,offset));showTime();if(end&&how()==='obs')$('prepmsg').textContent='最後まで再生しました。OBSの録画を止めてください。';}
+/* 録画中は、PCの画面が自動で消えないようにする。別のウィンドウの後ろに隠れると画面の動きが止まるので、終わったら知らせる */
+let wake=null,hidAt=null;
+async function keepAwake(on){try{if(on){if(!wake)wake=await navigator.wakeLock.request('screen');}else if(wake){const w=wake;wake=null;await w.release();}}catch(e){wake=null;}}
+document.addEventListener('visibilitychange',()=>{if(!playing||!logging)return;if(document.hidden){hidAt??=now();}else{wake=null;keepAwake(true);}});
+function hidNote(){if(hidAt==null)return;const m=$('prepmsg'),d=document.createElement('div');d.className='warn';d.textContent='※ '+mmss(hidAt)+' ごろ、このページが別のタブや最小化で隠れて、画面の動きが止まったところがあります。その区切りを録り直してください。';hidAt=null;setTimeout(()=>m.append(d),4000);}
+function stop(end){const at=now();if(playing&&logging){saveShown(at);hidNote();keepAwake(false);}logging=false;playing=false;offset=at;audio.pause();stopRecording();if(OBS.recording){obsStop();end=false;}document.body.classList.remove('rec');for(const v of document.querySelectorAll('video'))v.pause();$('seek').value=String(Math.min(dur,offset));showTime();if(end&&how()==='obs')$('prepmsg').textContent='最後まで再生しました。OBSの録画を止めてください。';}
 addEventListener('keydown',e=>{if((e.key==='Escape'||e.key==='q'||e.key==='Q')&&playing){e.preventDefault();stop(false);}});   // Esc か Q で止める
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function showTime(){$('seektime').textContent=mmss(+$('seek').value)+' / '+mmss(dur);}
