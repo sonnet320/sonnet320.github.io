@@ -67,10 +67,10 @@ body.rec{cursor:none}
 
 <section id="panel" aria-label="収録の操作">
   <h1>収録モード(第2部)</h1>
-  <p class="muted">ずんだもん音声ツールが作った第2部の音声に合わせて、シートの機種の切り替え・図の拡大・温度の指し示し・画像と注釈の表示を自動で行います。OBSでこのウィンドウを録画してください。</p>
+  <p class="muted">ツールが作った第2部の音声(ずんだもん、または自分の声)に合わせて、シートの機種の切り替え・図の拡大・温度の指し示し・画像と注釈の表示を自動で行います。OBSでこのウィンドウを録画してください。</p>
 
-  <h2>1. ずんだもん音声ツールのフォルダを選ぶ</h2>
-  <p class="muted">「音声を作る.bat」を実行したあとの「ずんだもん音声ツール」フォルダを選びます(中の 出力/第2部_収録.json・第2部_通し.wav と、画像・アニメーションを使います)。ファイルはこのPCの中で読むだけで、どこにも送りません。</p>
+  <h2>1. ツールのフォルダを選ぶ</h2>
+  <p class="muted">ずんだもんの声:「音声を作る.bat」を実行したあとの「ずんだもん音声ツール」フォルダ。自分の声:「1_録音から準備する.bat」を実行したあとの「自分の声で収録ツール」フォルダを選びます(中の 出力/第2部_収録.json・第2部_通し.wav と、画像・アニメーションを使います)。ファイルはこのPCの中で読むだけで、どこにも送りません。</p>
   <div class="row"><input type="file" id="pick" webkitdirectory multiple></div>
   <p id="pickmsg" class="muted"></p>
 
@@ -202,6 +202,7 @@ function findProducts(text){
 }
 
 /* ---------- 台本の時刻表から、画面の動きを組み立てる ---------- */
+let TOOL={out:'',bat:'第2部のタイムラインを作る.bat'};   // 選んだフォルダのツールが決める、録画の保存先と、録ったあとに動かす bat(自分の声で収録ツールは、ずんだもん音声ツールと別の場所に保存するため)
 let TL=null, files=new Map(), urls=new Map(), dur=0, base='';
 const fileAt=path=>files.get(base+path);   // 選んだフォルダの中の、ツールのフォルダからの位置
 const url=path=>{if(!path)return null;if(urls.has(path))return urls.get(path);const f=fileAt(path);if(!f)return null;const u=URL.createObjectURL(f);urls.set(path,u);return u;};
@@ -510,7 +511,7 @@ function stopRecording(){
     if(writer){try{await wq;await writer.close();}catch(e){recErr=e;}writer=null;
       if(recErr&&chunks.length){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));a.download=recName;a.click();chunks=[];
         $('prepmsg').innerHTML='<span class="warn">保存先への書き込みに失敗したので、ダウンロードに切り替えました('+(recErr.message||recErr)+')。</span>';return;}
-      $('prepmsg').textContent=`録画を保存しました:${recName}(${(recBytes/1048576).toFixed(0)}MB)。ずんだもん音声ツールの「第2部のタイムラインを作る.bat」で並べられます。`;}
+      $('prepmsg').textContent=`録画を保存しました:${recName}(${(recBytes/1048576).toFixed(0)}MB)。ツールの「${TOOL.bat}」で並べられます。`;}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));a.download=recName;a.click();chunks=[];$('prepmsg').textContent=`録画をダウンロードしました:${recName}。「出力」フォルダに移してください。`;}
   };
   if(r.state!=='inactive')r.stop();
@@ -664,7 +665,7 @@ async function obsStop(quiet){
   if(!await obsRestore())obsMsg(backWarn);
   if(!quiet)obsDone(path);
 }
-function obsDone(path){const {dir,name,base}=OBS.placed;$('prepmsg').textContent='OBSの録画を止めました'+(path?':'+path:'')+'。'+(dir&&name?'「第2部のタイムラインを作る.bat」でそのまま並べられます(撮り直したときは新しいテイクを使います。前のテイクも残っています)。':name?'このファイルを「出力」に移してください(名前はこのままで大丈夫です)。':'名前を「'+(base||'第2部_録画')+'」に変えて'+(dir?'ください。':'「出力」に入れてください。'));}
+function obsDone(path){const {dir,name,base}=OBS.placed;$('prepmsg').textContent='OBSの録画を止めました'+(path?':'+path:'')+'。'+(dir&&name?'「'+TOOL.bat+'」でそのまま並べられます(撮り直したときは新しいテイクを使います。前のテイクも残っています)。':name?'このファイルを「出力」に移してください(名前はこのままで大丈夫です)。':'名前を「'+(base||'第2部_録画')+'」に変えて'+(dir?'ください。':'「出力」に入れてください。'));}
 /* 録画がまだ動いているときは、止まった知らせを待ってから戻す */
 let backWait=false;
 async function obsRestoreLater(){if(backWait)return;backWait=true;try{while(OBS.ok&&LAY.obsback){const d=await obsWaitEvent(isStopped,60000);if(d||!(await obsReq('GetRecordStatus').catch(()=>({outputActive:true}))).outputActive){obsMsg(await obsRestore()?'OBSの録画が止まったので、保存先と名前を元に戻しました。':backWarn);break;}}}finally{backWait=false;}}
@@ -678,7 +679,7 @@ addEventListener('pagehide',()=>{if(OBS.recording&&OBS.ws)try{OBS.ws.send(JSON.s
 function obsUI(){$('obsbox').hidden=!$('obsauto').checked;}
 $('obsauto').onchange=()=>{LAY.obsauto=$('obsauto').checked;saveLay();obsUI();};
 $('obsport').onchange=()=>{LAY.obsport=+$('obsport').value||4455;saveLay();};
-$('obsdir').onchange=()=>{LAY.obsdir=$('obsdir').value.trim();saveLay();};
+$('obsdir').onchange=()=>{if(TOOL.out)return;LAY.obsdir=$('obsdir').value.trim();saveLay();};   // ツールが決めた保存先のときは、覚えている保存先を書き換えない
 $('obsconn').onclick=async()=>{
   obsMsg('つないでいます…');
   try{if(OBS.ws)try{OBS.ws.close();}catch(e){}
@@ -692,7 +693,7 @@ $('obsconn').onclick=async()=>{
   }catch(e){obsMsg('<span class="warn">'+e.message+'</span>');}
 };
 $('obsremember').onchange=()=>{LAY.obsremember=$('obsremember').checked;if(!LAY.obsremember)LAY.obspass='';else LAY.obspass=$('obspass').value;saveLay();};
-setTimeout(()=>{$('obsauto').checked=!!LAY.obsauto;$('obsport').value=LAY.obsport||4455;$('obsdir').value=LAY.obsdir||'';
+setTimeout(()=>{$('obsauto').checked=!!LAY.obsauto;$('obsport').value=LAY.obsport||4455;$('obsdir').value=TOOL.out||LAY.obsdir||'';
   $('obsremember').checked=LAY.obsremember!==false;$('obspass').value=LAY.obspass||'';obsUI();
   if(LAY.obsauto&&LAY.obsremember!==false)$('obsconn').click();   // 覚えていれば、開いたときに自動でつなぐ(OBSが起動していなければ、あとで押す)
 },0);
@@ -720,15 +721,16 @@ $('pick').onchange=async e=>{
   // ツールのフォルダの1つ上や中を選んでも見つかるように、出力/第2部_収録.json を探して、そこを基準にする(複数あれば新しいもの)
   const jfs=[...files.keys()].filter(k=>/(^|\/)出力\/第2部_収録\.json$/.test(k)).sort((a,b)=>files.get(b).lastModified-files.get(a).lastModified);
   const jf=jfs[0];base=jf?jf.replace(/出力\/第2部_収録\.json$/,''):'';
-  if(!jf){$('pickmsg').innerHTML='<span class="warn">出力/第2部_収録.json が見つかりません。</span>先に「音声を作る.bat」を実行してから、「出力」フォルダが入っている「ずんだもん音声ツール」フォルダを選んでください。';return;}
+  if(!jf){$('pickmsg').innerHTML='<span class="warn">出力/第2部_収録.json が見つかりません。</span>先に「音声を作る.bat」(自分の声なら「1_録音から準備する.bat」)を実行してから、「出力」フォルダが入っているツールのフォルダを選んでください。';return;}
   try{
     const data=JSON.parse(await files.get(jf).text());if(data.version!==1)throw new Error('第2部_収録.json の形式が違います。');
     if(!config)await loadConfig();
+    TOOL={out:typeof data.outDir==='string'?data.outDir:'',bat:typeof data.nextBat==='string'?data.nextBat:'第2部のタイムラインを作る.bat'};$('obsdir').value=TOOL.out||LAY.obsdir||'';
     TL=build(data);
     const af=fileAt(data.audio)||fileAt('出力/第2部_通し.wav');
     if(af)audio.src=URL.createObjectURL(af);
     const miss=TL.log.filter(x=>!x[2]).length;
-    $('pickmsg').innerHTML=(base?`(選んだフォルダの中の「${base.replace(/\/$/,'')}」を使います)<br>`:'')+`読み込みました:第2部 ${mmss(dur)}・画面の指示 ${TL.log.length}か所`+(af?'':'<br><span class="warn">第2部_通し.wav が見つかりません(音声なしで進みます)。</span>')+(miss?`<br><span class="warn">見つからない画像・機種が ${miss} か所あります(赤い行)。</span>`:'');
+    $('pickmsg').innerHTML=(base?`(選んだフォルダの中の「${base.replace(/\/$/,'')}」を使います)<br>`:'')+`読み込みました:第2部 ${mmss(dur)}・画面の指示 ${TL.log.length}か所`+(data.voice?'・声:'+String(data.voice).replace(/[<>&]/g,''):'')+(TOOL.out?'<br>OBSを自動で動かすときの保存先は、このツールの「出力」にしました。':'')+(af?'':'<br><span class="warn">第2部_通し.wav が見つかりません(音声なしで進みます)。</span>')+(miss?`<br><span class="warn">見つからない画像・機種が ${miss} か所あります(赤い行)。</span>`:'');
     $('list').replaceChildren(...TL.log.map(([t,c,ok])=>{const d=document.createElement('div');if(!ok)d.className='miss';const b=document.createElement('b');b.textContent=mmss(t);const s=document.createElement('span');s.textContent=c;d.append(b,s);return d;}));
     SECS=Array.isArray(data.sections)?data.sections.filter(x=>x&&Number.isFinite(x.t0)&&Number.isFinite(x.t1)):[];
     $('part').replaceChildren(new Option('第2部を全部('+mmss(dur)+')','all'),...SECS.map((x,i)=>new Option(x.title.replace(/[((]約.*?[))]/,'')+'('+mmss(x.t0)+'〜'+mmss(x.t1)+')',String(i))));
