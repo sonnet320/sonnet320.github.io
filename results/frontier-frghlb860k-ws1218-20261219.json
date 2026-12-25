@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "modelVersion": "sheet-v74-cpucurve",
   "mode": "2d",
-  "computedAt": "2026-12-19T13:34:34.492Z",
+  "computedAt": "2026-12-25T11:38:24.935Z",
   "simulatedSeconds": 8,
   "settled": true,
   "state": {
     "title": "FRONTIER FRGHLB860K/WS1218",
-    "price": "¥379,800",
-    "note": "税込379,800円(2026-12-19 商品ページで確認)。Wi-Fi 6E・Bluetooth 5.3。",
+    "price": "¥374,800",
+    "note": "税込374,800円(年末年始セール 2027/1/8 15:00まで。送料3,300円は別)。受注生産。",
     "specs": [
       {
         "label": "CPU",
@@ -37,8 +37,8 @@
       },
       {
         "label": "マザーボード",
-        "name": "MSI製 B860(ATX、Intel B860)",
-        "detail": "Wi-Fi 6E・Bluetooth 5.3"
+        "name": "MSI PRO B860-S01 WIFI(ATX、Intel B860。市販されていないボード)",
+        "detail": "販売ページの表記(2026-12-20 確認)。M.2×3(PCIe5.0 x4・4.0 x4・4.0 x2)・Wi-Fi 6E・5GbE。自作の比較は、M.2・PCIe・LANの構成が同じ MSI B860 GAMING PLUS WIFI(Wi-Fi 7・Thunderbolt 4 付き)で行う"
       },
       {
         "label": "電源",
@@ -112,9 +112,9 @@
     "pricing": {
       "other": 0,
       "base": {
-        "price": 379800,
-        "parts": 371420,
-        "pv": "2026-11-29"
+        "price": 374800,
+        "parts": 362120,
+        "pv": "2026-12-19"
       },
       "show": true,
       "track": {

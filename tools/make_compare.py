@@ -98,6 +98,8 @@ EXACT = [
     ('マザーボード', r'TUF\s*GAMING\s*B850-?PLUS\s*WIFI', 'mb-asus-tuf-gaming-b850-plus-wifi', 'ASUS TUF GAMING B850-PLUS WIFI'),
     ('マザーボード', r'B650\s*GAMING\s*PLUS\s*WIFI', 'mb-msi-b650-gaming-plus-wifi', 'MSI B650 GAMING PLUS WIFI'),
     ('マザーボード', r'B550\s*GAMING\s*PLUS', 'mb-msi-mpg-b550-gaming-plus', 'MSI MPG B550 GAMING PLUS'),
+    ('マザーボード', r'B850M\s*Rock\s*WiFi', 'mb-asrock-b850m-rock-wifi', 'ASRock B850M Rock WIFI'),
+    ('電源', r'CGRBA-?650', 'psu-cougar-cgrba-650', 'Cougar CGRBA650(650W 80PLUS BRONZE)'),
     ('電源', r'CGRVG-?750', 'psu-cougar-cgrvg-750', 'Cougar CGRVG-750(750W 80PLUS BRONZE)'),
     ('電源', r'GR\s*850|GDN-?850', 'psu-cougar-gr-850', 'COUGAR GR 850(CGR GDN-850、850W 80PLUS GOLD)'),
     ('ケース', r'FLUX\s*M', 'case-antec-flux-m', 'Antec FLUX M'),
@@ -105,6 +107,7 @@ EXACT = [
     ('CPUクーラー', r'Skeleton\s*360', 'cooler-antec-skeleton-360-argb', 'Antec Skeleton 360 ARGB'),
     ('CPUクーラー', r'CR-?1400\s*EVO', 'cooler-jonsbo-cr-1400-evo', 'JONSBO CR-1400 EVO'),
     ('CPUクーラー', r'RZ620\s*Pro\s*TC', 'cooler-pccooler-rz620pro-tc', 'PCCOOLER CPS RZ620Pro TC'),
+    ('CPUクーラー', r'FROZN[\s-]*A410', 'eq-cooler-frozn-a410', 'ID-COOLING FROZN A410(V2 の価格)'),   # 無印は3店で見つからないため、同じシリーズの V2 で比べる(2026-12-25)
 ]
 # 型番の書いていない部品(相当品)。キー → (種類, 名前, 条件, 価格データの候補の製品ID)
 EQUIV = {
@@ -117,6 +120,7 @@ EQUIV = {
     'eq-psu-850w-platinum': ('電源', '850W 80PLUS PLATINUM', '850W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応が望ましい)', []),
     'eq-psu-1000w-platinum': ('電源', '1000W 80PLUS PLATINUM', '1000W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応)',
                               ['psu-msi-pro-a1000pl']),
+    'eq-psu-750w-bronze': ('電源', '750W 80PLUS BRONZE', '750W 以上・80PLUS BRONZE 以上・ATX の電源で一番安いもの', []),
     'eq-psu-750w-gold': ('電源', '750W 80PLUS GOLD', '750W 以上・80PLUS GOLD・ATX3.x・12V-2x6 対応の電源で一番安いもの', []),
     'eq-cooler-air-basic': ('CPUクーラー', '120mm シングルタワー空冷', 'ファン1基・ヒートパイプ4本程度のサイドフロー空冷(価格データの候補の最安)', None),
 }
@@ -183,7 +187,7 @@ def classify(cat, text, prods):
             return None, 'メモリの規格・容量が分からない'
         cap = gb.group(1) + 'GB'
         return f'mem-{gen.lower()}-{cap.lower()}', dict(category=cat, label=f'{gen} {cap}({gb.group(2)}GB×{gb.group(3)})', kind='equivalent',
-                                                        condition=f'{gen} {cap}(2枚組)で一番安いもの(速度は問わない)',
+                                                        condition=f'{gen} {cap}で一番安いもの(1枚・2枚組、速度は問わない)' if gb.group(3) == '1' else f'{gen} {cap}(2枚組)で一番安いもの(速度は問わない)',
                                                         rule={'category': 'メモリ', 'group': gen, 'capacity': cap})
     if cat == 'SSD':
         m = re.search(r'(\d+)\s*(TB|GB)', t, re.I)
@@ -209,7 +213,7 @@ def classify(cat, text, prods):
         return None, 'マザーボードが決められない(EXACT か overrides に足す)'
     if cat == '電源':
         w = re.search(r'(\d{3,4})\s*W', t)
-        g = 'platinum' if re.search(r'PLATINUM|プラチナ', t, re.I) else 'gold' if re.search(r'GOLD|ゴールド', t, re.I) else None
+        g = 'platinum' if re.search(r'PLATINUM|プラチナ', t, re.I) else 'gold' if re.search(r'GOLD|ゴールド', t, re.I) else 'bronze' if re.search(r'BRONZE|ブロンズ', t, re.I) else None
         k = f'eq-psu-{w.group(1)}w-{g}' if w and g else None
         if k in EQUIV:
             return k, None

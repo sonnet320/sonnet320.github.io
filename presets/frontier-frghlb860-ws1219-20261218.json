@@ -9,7 +9,7 @@
   "state": {
     "title": "FRONTIER FRGHLB860/WS1219",
     "price": "¥339,800",
-    "note": "税込339,800円(クリスマス本番セール 12/25 15:00まで)。Wi-Fi 6E・Bluetooth 5.3。",
+    "note": "税込339,800円(年末年始セール 2027/1/8 15:00まで。送料3,300円は別)。受注生産。",
     "specs": [
       {
         "label": "CPU",
@@ -299,9 +299,9 @@
     "shop": "FRONTIER",
     "model": "FRGHLB860/WS1219",
     "grade": "標準構成",
-    "url": "https://www.frontier-direct.jp/direct/g/g124866-Dec3/",
+    "url": "https://www.frontier-direct.jp/direct/g/g124866-Dec4/",
     "price": 339800,
-    "priceDate": "2026-12-18",
+    "priceDate": "2026-12-25",
     "parts": {
       "CPU": "Core Ultra 5 250KF Plus",
       "CPUクーラー": "CPS RZ620Pro TC BK(空冷)",
@@ -312,9 +312,9 @@
       "電源": "750W ATX 80PLUS PLATINUM(静音電源)",
       "ケース": "FRONTIER GHL シリーズ(230×500×465mm)"
     },
-    "note": "税込339,800円(クリスマス本番セール 12/25 15:00まで)。Wi-Fi 6E・Bluetooth 5.3。1年間センドバック保証。",
-    "informationSource": "2026-12-18 FRONTIER クリスマス本番セールの一覧ページ(1回だけ開いて確認)の内容と価格。GHLシリーズの外寸は同じセールの FRGHLAB850/WS1219 の商品ページ(1回だけ開いて確認)",
-    "date": "2026-12-18",
+    "note": "税込339,800円(年末年始セール 2027/1/8 15:00まで。送料3,300円は別)。受注生産。",
+    "informationSource": "2026-12-25 セール一覧ページの内容と価格(FRONTIERのページを1回だけ開いて確認)",
+    "date": "2026-12-25",
     "unknown": [
       "ケースファン(GHLシリーズと仮定)",
       "GPUのカード型番・寸法",
@@ -322,9 +322,9 @@
       "CPUクーラーの性能(シート未登録)"
     ],
     "sources": [
-      "https://www.frontier-direct.jp/direct/g/g124866-Dec3/"
+      "https://www.frontier-direct.jp/direct/g/g124866-Dec4/"
     ],
-    "sale": "FRONTIER クリスマス本番セール(12/18 15:00〜12/25 15:00)"
+    "sale": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)"
   },
   "simulation": {
     "status": "assumed",

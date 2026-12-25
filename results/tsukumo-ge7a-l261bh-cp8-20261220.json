@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "modelVersion": "sheet-v74-cpucurve",
   "mode": "2d",
-  "computedAt": "2026-12-20T00:22:00.542Z",
+  "computedAt": "2026-12-25T11:39:11.046Z",
   "simulatedSeconds": 8,
   "settled": true,
   "state": {
     "title": "ツクモ G-GEAR GE7A-L261BH/CP8",
     "price": "¥389,980",
-    "note": "税込389,980円・送料無料(作者の確認、2026-12-20。ツクモのページは開いていない)。Wi-Fi 7・Bluetooth 5.4・2.5GbE。",
+    "note": "税込389,980円・送料無料(作者の確認、2026-12-25。ツクモのページは開いていない)。在庫あり。Wi-Fi 7・Bluetooth 5.4・2.5GbE。",
     "specs": [
       {
         "label": "CPU",

@@ -8,8 +8,8 @@
   "buildReady": true,
   "state": {
     "title": "FRONTIER FRGHLB860K/WS1217",
-    "price": "¥359,800",
-    "note": "税込359,800円(2026-12-19 商品ページで確認)。Wi-Fi 6E・Bluetooth 5.3。",
+    "price": "¥355,800",
+    "note": "税込355,800円(年末年始セール 2027/1/8 15:00まで。送料3,300円は別)。受注生産。",
     "specs": [
       {
         "label": "CPU",
@@ -112,7 +112,7 @@
     "pricing": {
       "other": 0,
       "base": {
-        "price": 359800,
+        "price": 355800,
         "parts": null,
         "pending": true
       },
@@ -299,9 +299,9 @@
     "shop": "FRONTIER",
     "model": "FRGHLB860K/WS1217",
     "grade": "標準構成",
-    "url": "https://www.frontier-direct.jp/direct/g/g124864-Dec3/",
-    "price": 359800,
-    "priceDate": "2026-12-19",
+    "url": "https://www.frontier-direct.jp/direct/g/g124864-Dec4/",
+    "price": 355800,
+    "priceDate": "2026-12-25",
     "parts": {
       "CPU": "Core Ultra 7 270K Plus",
       "CPUクーラー": "CPS RZ620Pro TC BK(空冷)",
@@ -312,9 +312,9 @@
       "電源": "750W ATX 80PLUS PLATINUM(静音電源)",
       "ケース": "FRONTIER GHL シリーズ(230×500×465mm)"
     },
-    "note": "税込359,800円(2026-12-19 商品ページで確認)。Wi-Fi 6E・Bluetooth 5.3。1年間センドバック保証。",
-    "informationSource": "2026-12-19 FRONTIER の商品ページ(1回だけ開いて確認)の内容と価格",
-    "date": "2026-12-19",
+    "note": "税込355,800円(年末年始セール 2027/1/8 15:00まで。送料3,300円は別)。受注生産。",
+    "informationSource": "2026-12-25 セール一覧ページの内容と価格(FRONTIERのページを1回だけ開いて確認)",
+    "date": "2026-12-25",
     "unknown": [
       "ケースファン(GHLシリーズと仮定)",
       "GPUのカード型番・寸法",
@@ -322,8 +322,9 @@
       "CPUクーラーの性能(シート未登録)"
     ],
     "sources": [
-      "https://www.frontier-direct.jp/direct/g/g124864-Dec3/"
-    ]
+      "https://www.frontier-direct.jp/direct/g/g124864-Dec4/"
+    ],
+    "sale": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)"
   },
   "simulation": {
     "status": "assumed",

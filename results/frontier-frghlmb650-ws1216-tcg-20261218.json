@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "modelVersion": "sheet-v74-cpucurve",
   "mode": "2d",
-  "computedAt": "2026-12-18T07:33:08.278Z",
+  "computedAt": "2026-12-25T11:38:47.837Z",
   "simulatedSeconds": 8,
   "settled": true,
   "state": {
     "title": "FRONTIER FRGHLMB650/WS1216/TCG",
     "price": "¥404,800",
-    "note": "税込404,800円(クリスマス本番セール 12/25 15:00まで)。Wi-Fi 6E・Bluetooth 5.3。",
+    "note": "税込404,800円(年末年始セール 2027/1/8 15:00まで。送料3,300円は別)。受注生産。",
     "specs": [
       {
         "label": "CPU",
@@ -113,8 +113,8 @@
       "other": 0,
       "base": {
         "price": 404800,
-        "parts": 418151,
-        "pv": "2026-11-29"
+        "parts": 421560,
+        "pv": "2026-12-19"
       },
       "show": true,
       "track": {

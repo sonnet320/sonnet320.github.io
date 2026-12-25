@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "modelVersion": "sheet-v74-cpucurve",
   "mode": "2d",
-  "computedAt": "2026-12-18T07:42:19.079Z",
+  "computedAt": "2026-12-25T11:37:32.344Z",
   "simulatedSeconds": 8,
   "settled": true,
   "state": {
     "title": "アプライド Katamen-453409",
     "price": "¥219,800",
-    "note": "税込219,800円(2026-12-18 販売ページ。メモリは32GB(16GB×2、差額なし)。最短即日出荷)。1GbE。32GBはメモリテストのため出荷まで1〜3営業日。",
+    "note": "税込219,800円(2026-12-25 販売ページ。メモリは32GB(16GB×2、差額なし)。最短即日出荷)。1GbE。32GBはメモリテストのため出荷まで1〜3営業日。",
     "specs": [
       {
         "label": "CPU",
@@ -118,8 +118,8 @@
       "other": 0,
       "base": {
         "price": 219800,
-        "parts": 225880,
-        "pv": "2026-11-29"
+        "parts": 226160,
+        "pv": "2026-12-19"
       },
       "show": true,
       "track": {
