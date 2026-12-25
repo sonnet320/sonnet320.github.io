@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-20",
+ "generated": "2026-12-25",
  "source": "config.json",
  "order": [
   "CPU",
@@ -53,7 +53,6 @@
    "key": "cpu-ryzen-7-5700x",
    "usedBy": [
     "applied-katamen-453409-20261218",
-    "ark-ag-ar8b1tb55mrd6x-afm-20261218",
     "frontier-frghlb550-gbf-20261123",
     "applied-katamen-453411-20261218"
    ],
@@ -72,7 +71,8 @@
   "cpu-ryzen-7-7800x3d": {
    "key": "cpu-ryzen-7-7800x3d",
    "usedBy": [
-    "frontier-frghlab850-ws1220-20261219"
+    "tsukumo-ge7a-g261bh-cp1-20261225",
+    "frontier-frghlmb650-ws1229-20261225"
    ],
    "category": "CPU",
    "label": "Ryzen 7 7800X3D",
@@ -89,9 +89,11 @@
   "cpu-ryzen-7-9700x": {
    "key": "cpu-ryzen-7-9700x",
    "usedBy": [
-    "frontier-frghlab850-ws1219-20261218",
+    "frontier-frghlmb650-ws1225-20261225",
     "tsukumo-0409093060012-20261218",
-    "frontier-frghlmb650-ws1211-tcg-20261218"
+    "tsukumo-ge7a-d264b-c-cp7-20261225",
+    "frontier-frghlmb650-ws1211-tcg-20261218",
+    "frontier-frghlmb650-ws1228-ntk-20261225"
    ],
    "category": "CPU",
    "label": "Ryzen 7 9700X",
@@ -111,9 +113,10 @@
     "tsukumo-ge7a-l261bh-cp8-20261220",
     "tsukumo-ge7a-l261bh-cp7-20261220",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
+    "frontier-frghlmb650-ws1230-20261225",
     "frontier-frghlmb650-ws1216-tcg-20261218",
-    "frontier-frghlab850-ws1217-20261218",
-    "frontier-frghlab850-ws1202-20261218"
+    "frontier-frghlmb650-ws1117-20261225",
+    "frontier-frghlmb650-ws1226-tcg-20261225"
    ],
    "category": "CPU",
    "label": "Ryzen 7 9800X3D",
@@ -130,7 +133,6 @@
   "cooler-antec-skeleton-360-argb": {
    "key": "cooler-antec-skeleton-360-argb",
    "usedBy": [
-    "ark-ag-ar8b1tb55mrd6x-afm-20261218",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218"
    ],
    "category": "CPUクーラー",
@@ -167,6 +169,7 @@
    "key": "cooler-deepcool-ak400",
    "usedBy": [
     "applied-katamen-453411-20261218",
+    "tsukumo-ge7a-g261bh-cp1-20261225",
     "tsukumo-ge7a-l261bh-cp8-20261220"
    ],
    "category": "CPUクーラー",
@@ -180,6 +183,21 @@
     "cooler-deepcool-ak400"
    ],
    "needsResearch": false
+  },
+  "cooler-id-cooling-frozn-a410": {
+   "key": "cooler-id-cooling-frozn-a410",
+   "usedBy": [
+    "tsukumo-ge7a-d264b-c-cp7-20261225"
+   ],
+   "category": "CPUクーラー",
+   "label": "ID-COOLING FROZN A410",
+   "kind": "exact",
+   "condition": "",
+   "ids": [
+    "cooler-id-cooling-frozn-a410"
+   ],
+   "priced": [],
+   "needsResearch": true
   },
   "cooler-jonsbo-cr-1400-evo": {
    "key": "cooler-jonsbo-cr-1400-evo",
@@ -201,7 +219,7 @@
   "cooler-pccooler-cps-da360-v2-argb": {
    "key": "cooler-pccooler-cps-da360-v2-argb",
    "usedBy": [
-    "frontier-frghlab850-ws1202-20261218"
+    "frontier-frghlmb650-ws1226-tcg-20261225"
    ],
    "category": "CPUクーラー",
    "label": "PCCOOLER CPS DA360 V2 ARGB",
@@ -219,8 +237,9 @@
    "key": "cooler-pccooler-cps-rt400",
    "usedBy": [
     "frontier-frghlb550-gbf-20261123",
-    "frontier-frghlab850-ws1219-20261218",
-    "frontier-frghlmb650-ws1211-tcg-20261218"
+    "frontier-frghlmb650-ws1225-20261225",
+    "frontier-frghlmb650-ws1211-tcg-20261218",
+    "frontier-frghlmb650-ws1228-ntk-20261225"
    ],
    "category": "CPUクーラー",
    "label": "PCCOOLER CPS RT400",
@@ -240,9 +259,10 @@
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlb860k-ws1217-20261219",
     "frontier-frghlb860k-ws1218-20261219",
-    "frontier-frghlab850-ws1220-20261219",
+    "frontier-frghlmb650-ws1229-20261225",
+    "frontier-frghlmb650-ws1230-20261225",
     "frontier-frghlmb650-ws1216-tcg-20261218",
-    "frontier-frghlab850-ws1217-20261218"
+    "frontier-frghlmb650-ws1117-20261225"
    ],
    "category": "CPUクーラー",
    "label": "PCCOOLER CPS RZ620Pro TC",
@@ -291,47 +311,12 @@
    ],
    "needsResearch": false
   },
-  "mb-asrock-b850-rock-wifi7": {
-   "key": "mb-asrock-b850-rock-wifi7",
-   "usedBy": [
-    "frontier-frghlab850-ws1219-20261218",
-    "frontier-frghlab850-ws1220-20261219",
-    "frontier-frghlab850-ws1217-20261218",
-    "frontier-frghlab850-ws1202-20261218"
-   ],
-   "category": "マザーボード",
-   "label": "ASRock B850 Rock WiFi7",
-   "kind": "exact",
-   "condition": "",
-   "ids": [
-    "mb-asrock-b850-rock-wifi7"
-   ],
-   "priced": [
-    "mb-asrock-b850-rock-wifi7"
-   ],
-   "needsResearch": false
-  },
-  "mb-asus-prime-b550m-a-wifi-ii": {
-   "key": "mb-asus-prime-b550m-a-wifi-ii",
-   "usedBy": [
-    "ark-ag-ar8b1tb55mrd6x-afm-20261218"
-   ],
-   "category": "マザーボード",
-   "label": "ASUS PRIME B550M-A WIFI II",
-   "kind": "exact",
-   "condition": "",
-   "ids": [
-    "mb-asus-prime-b550m-a-wifi-ii"
-   ],
-   "priced": [
-    "mb-asus-prime-b550m-a-wifi-ii"
-   ],
-   "needsResearch": false
-  },
   "mb-asus-tuf-gaming-b850-plus-wifi": {
    "key": "mb-asus-tuf-gaming-b850-plus-wifi",
    "usedBy": [
     "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-d264b-c-cp7-20261225",
+    "tsukumo-ge7a-g261bh-cp1-20261225",
     "tsukumo-ge7a-l261bh-cp8-20261220",
     "tsukumo-ge7a-l261bh-cp7-20261220"
    ],
@@ -350,8 +335,14 @@
   "mb-msi-b650-gaming-plus-wifi": {
    "key": "mb-msi-b650-gaming-plus-wifi",
    "usedBy": [
+    "frontier-frghlmb650-ws1225-20261225",
     "frontier-frghlmb650-ws1211-tcg-20261218",
-    "frontier-frghlmb650-ws1216-tcg-20261218"
+    "frontier-frghlmb650-ws1229-20261225",
+    "frontier-frghlmb650-ws1228-ntk-20261225",
+    "frontier-frghlmb650-ws1230-20261225",
+    "frontier-frghlmb650-ws1216-tcg-20261218",
+    "frontier-frghlmb650-ws1117-20261225",
+    "frontier-frghlmb650-ws1226-tcg-20261225"
    ],
    "category": "マザーボード",
    "label": "MSI B650 GAMING PLUS WIFI",
@@ -405,7 +396,6 @@
    "key": "mem-ddr4-32gb",
    "usedBy": [
     "applied-katamen-453409-20261218",
-    "ark-ag-ar8b1tb55mrd6x-afm-20261218",
     "frontier-frghlb550-gbf-20261123",
     "applied-katamen-453411-20261218"
    ],
@@ -435,8 +425,10 @@
   "mem-ddr5-32gb": {
    "key": "mem-ddr5-32gb",
    "usedBy": [
-    "frontier-frghlab850-ws1219-20261218",
+    "frontier-frghlmb650-ws1225-20261225",
     "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-d264b-c-cp7-20261225",
+    "tsukumo-ge7a-g261bh-cp1-20261225",
     "tsukumo-ge7a-l261bh-cp8-20261220",
     "tsukumo-ge7a-l261bh-cp7-20261220",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
@@ -444,10 +436,12 @@
     "frontier-frghlb860k-ws1217-20261219",
     "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
-    "frontier-frghlab850-ws1220-20261219",
+    "frontier-frghlmb650-ws1229-20261225",
+    "frontier-frghlmb650-ws1228-ntk-20261225",
+    "frontier-frghlmb650-ws1230-20261225",
     "frontier-frghlmb650-ws1216-tcg-20261218",
-    "frontier-frghlab850-ws1217-20261218",
-    "frontier-frghlab850-ws1202-20261218"
+    "frontier-frghlmb650-ws1117-20261225",
+    "frontier-frghlmb650-ws1226-tcg-20261225"
    ],
    "category": "メモリ",
    "label": "DDR5 32GB(16GB×2)",
@@ -515,10 +509,13 @@
   "gpu-rtx-5070": {
    "key": "gpu-rtx-5070",
    "usedBy": [
+    "tsukumo-ge7a-d264b-c-cp7-20261225",
+    "tsukumo-ge7a-g261bh-cp1-20261225",
     "tsukumo-ge7a-l261bh-cp7-20261220",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlb860k-ws1217-20261219",
-    "frontier-frghlab850-ws1220-20261219"
+    "frontier-frghlmb650-ws1229-20261225",
+    "frontier-frghlmb650-ws1228-ntk-20261225"
    ],
    "category": "GPU",
    "label": "RTX 5070 12GB",
@@ -561,7 +558,7 @@
   "gpu-rtx-5070-ti": {
    "key": "gpu-rtx-5070-ti",
    "usedBy": [
-    "frontier-frghlab850-ws1217-20261218"
+    "frontier-frghlmb650-ws1117-20261225"
    ],
    "category": "GPU",
    "label": "RTX 5070 Ti 16GB",
@@ -609,7 +606,7 @@
   "gpu-rtx-5080": {
    "key": "gpu-rtx-5080",
    "usedBy": [
-    "frontier-frghlab850-ws1202-20261218"
+    "frontier-frghlmb650-ws1226-tcg-20261225"
    ],
    "category": "GPU",
    "label": "RTX 5080 16GB",
@@ -656,7 +653,6 @@
    "key": "gpu-rx-9060-xt-16gb",
    "usedBy": [
     "applied-katamen-453409-20261218",
-    "ark-ag-ar8b1tb55mrd6x-afm-20261218",
     "frontier-frghlb550-gbf-20261123"
    ],
    "category": "GPU",
@@ -693,7 +689,7 @@
   "gpu-rx-9070-gre": {
    "key": "gpu-rx-9070-gre",
    "usedBy": [
-    "frontier-frghlab850-ws1219-20261218",
+    "frontier-frghlmb650-ws1225-20261225",
     "tsukumo-0409093060012-20261218",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218"
    ],
@@ -722,6 +718,7 @@
     "tsukumo-ge7a-l261bh-cp8-20261220",
     "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
+    "frontier-frghlmb650-ws1230-20261225",
     "frontier-frghlmb650-ws1216-tcg-20261218"
    ],
    "category": "GPU",
@@ -762,11 +759,12 @@
    "key": "ssd-gen4-1tb",
    "usedBy": [
     "applied-katamen-453409-20261218",
-    "ark-ag-ar8b1tb55mrd6x-afm-20261218",
     "frontier-frghlb550-gbf-20261123",
     "applied-katamen-453411-20261218",
-    "frontier-frghlab850-ws1219-20261218",
+    "frontier-frghlmb650-ws1225-20261225",
     "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-d264b-c-cp7-20261225",
+    "tsukumo-ge7a-g261bh-cp1-20261225",
     "tsukumo-ge7a-l261bh-cp8-20261220",
     "tsukumo-ge7a-l261bh-cp7-20261220",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
@@ -774,7 +772,9 @@
     "frontier-frghlb860k-ws1217-20261219",
     "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
-    "frontier-frghlab850-ws1220-20261219"
+    "frontier-frghlmb650-ws1229-20261225",
+    "frontier-frghlmb650-ws1228-ntk-20261225",
+    "frontier-frghlmb650-ws1230-20261225"
    ],
    "category": "SSD",
    "label": "M.2 NVMe Gen4 1TB",
@@ -808,8 +808,8 @@
    "key": "ssd-gen4-2tb",
    "usedBy": [
     "frontier-frghlmb650-ws1216-tcg-20261218",
-    "frontier-frghlab850-ws1217-20261218",
-    "frontier-frghlab850-ws1202-20261218"
+    "frontier-frghlmb650-ws1117-20261225",
+    "frontier-frghlmb650-ws1226-tcg-20261225"
    ],
    "category": "SSD",
    "label": "M.2 NVMe Gen4 2TB",
@@ -840,7 +840,7 @@
   "eq-psu-1000w-platinum": {
    "key": "eq-psu-1000w-platinum",
    "usedBy": [
-    "frontier-frghlab850-ws1202-20261218"
+    "frontier-frghlmb650-ws1226-tcg-20261225"
    ],
    "category": "電源",
    "label": "1000W 80PLUS PLATINUM",
@@ -889,10 +889,48 @@
    ],
    "needsResearch": false
   },
+  "eq-psu-750w-bronze": {
+   "key": "eq-psu-750w-bronze",
+   "usedBy": [
+    "tsukumo-ge7a-d264b-c-cp7-20261225"
+   ],
+   "category": "電源",
+   "label": "750W 80PLUS BRONZE",
+   "kind": "equivalent",
+   "condition": "750W 以上・80PLUS BRONZE 以上の ATX 電源で一番安いもの",
+   "ids": [
+    "eq-psu-750w-bronze",
+    "eq-psu-850w-platinum",
+    "psu-antec-ne850-platinum-atx31",
+    "psu-asrock-challenger-cl-750g",
+    "psu-asus-prime-750w-gold",
+    "psu-cougar-cgrvg-750",
+    "psu-cougar-gr-850",
+    "psu-cougar-pv-850",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
+    "psu-msi-pro-a1000pl",
+    "psu-msi-pro-a850pl",
+    "psu-segotep-pm850w-white"
+   ],
+   "priced": [
+    "psu-antec-ne850-platinum-atx31",
+    "psu-asrock-challenger-cl-750g",
+    "psu-cougar-cgrvg-750",
+    "psu-cougar-gr-850",
+    "psu-cougar-pv-850",
+    "psu-kuroutoshikou-krpw-pa1200w-92",
+    "psu-kuroutoshikou-krpw-pk1000w-92",
+    "psu-msi-pro-a1000pl",
+    "psu-msi-pro-a850pl"
+   ],
+   "needsResearch": false
+  },
   "eq-psu-750w-gold": {
    "key": "eq-psu-750w-gold",
    "usedBy": [
     "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-g261bh-cp1-20261225",
     "tsukumo-ge7a-l261bh-cp8-20261220",
     "tsukumo-ge7a-l261bh-cp7-20261220"
    ],
@@ -929,13 +967,15 @@
   "eq-psu-750w-platinum": {
    "key": "eq-psu-750w-platinum",
    "usedBy": [
-    "frontier-frghlab850-ws1219-20261218",
+    "frontier-frghlmb650-ws1225-20261225",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlb860k-ws1217-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
-    "frontier-frghlab850-ws1220-20261219",
+    "frontier-frghlmb650-ws1229-20261225",
+    "frontier-frghlmb650-ws1228-ntk-20261225",
+    "frontier-frghlmb650-ws1230-20261225",
     "frontier-frghlmb650-ws1216-tcg-20261218",
-    "frontier-frghlab850-ws1217-20261218"
+    "frontier-frghlmb650-ws1117-20261225"
    ],
    "category": "電源",
    "label": "750W 80PLUS PLATINUM",
@@ -1012,7 +1052,6 @@
   "psu-cougar-gr-850": {
    "key": "psu-cougar-gr-850",
    "usedBy": [
-    "ark-ag-ar8b1tb55mrd6x-afm-20261218",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218"
    ],
    "category": "電源",
@@ -1044,39 +1083,26 @@
    ],
    "needsResearch": false
   },
-  "case-antec-flux-m": {
-   "key": "case-antec-flux-m",
-   "usedBy": [
-    "ark-ag-ar8b1tb55mrd6x-afm-20261218"
-   ],
-   "category": "ケース",
-   "label": "Antec FLUX M",
-   "kind": "exact",
-   "condition": "",
-   "ids": [
-    "case-antec-flux-m"
-   ],
-   "priced": [
-    "case-antec-flux-m"
-   ],
-   "needsResearch": false
-  },
   "fixed-case-bto-only": {
    "key": "fixed-case-bto-only",
    "usedBy": [
     "frontier-frghlb550-gbf-20261123",
-    "frontier-frghlab850-ws1219-20261218",
+    "frontier-frghlmb650-ws1225-20261225",
     "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-d264b-c-cp7-20261225",
+    "tsukumo-ge7a-g261bh-cp1-20261225",
     "tsukumo-ge7a-l261bh-cp8-20261220",
     "tsukumo-ge7a-l261bh-cp7-20261220",
     "frontier-frghlb860-ws1219-20261218",
     "frontier-frghlb860k-ws1217-20261219",
     "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
-    "frontier-frghlab850-ws1220-20261219",
+    "frontier-frghlmb650-ws1229-20261225",
+    "frontier-frghlmb650-ws1228-ntk-20261225",
+    "frontier-frghlmb650-ws1230-20261225",
     "frontier-frghlmb650-ws1216-tcg-20261218",
-    "frontier-frghlab850-ws1217-20261218",
-    "frontier-frghlab850-ws1202-20261218"
+    "frontier-frghlmb650-ws1117-20261225",
+    "frontier-frghlmb650-ws1226-tcg-20261225"
    ],
    "category": "ケース",
    "label": "BTO専用ケース(一律 7,000円)",
@@ -1106,11 +1132,12 @@
    "key": "os-windows-11-home",
    "usedBy": [
     "applied-katamen-453409-20261218",
-    "ark-ag-ar8b1tb55mrd6x-afm-20261218",
     "frontier-frghlb550-gbf-20261123",
     "applied-katamen-453411-20261218",
-    "frontier-frghlab850-ws1219-20261218",
+    "frontier-frghlmb650-ws1225-20261225",
     "tsukumo-0409093060012-20261218",
+    "tsukumo-ge7a-d264b-c-cp7-20261225",
+    "tsukumo-ge7a-g261bh-cp1-20261225",
     "tsukumo-ge7a-l261bh-cp8-20261220",
     "tsukumo-ge7a-l261bh-cp7-20261220",
     "ark-ag-ag8c1tb65mrd7g-ac2-20261218",
@@ -1118,10 +1145,12 @@
     "frontier-frghlb860k-ws1217-20261219",
     "frontier-frghlb860k-ws1218-20261219",
     "frontier-frghlmb650-ws1211-tcg-20261218",
-    "frontier-frghlab850-ws1220-20261219",
+    "frontier-frghlmb650-ws1229-20261225",
+    "frontier-frghlmb650-ws1228-ntk-20261225",
+    "frontier-frghlmb650-ws1230-20261225",
     "frontier-frghlmb650-ws1216-tcg-20261218",
-    "frontier-frghlab850-ws1217-20261218",
-    "frontier-frghlab850-ws1202-20261218"
+    "frontier-frghlmb650-ws1117-20261225",
+    "frontier-frghlmb650-ws1226-tcg-20261225"
    ],
    "category": "OS",
    "label": "Windows 11 Home",
@@ -1145,9 +1174,9 @@
    "model": "Katamen-453409",
    "grade": "標準構成",
    "price": 219800,
-   "priceDate": "2026-12-18",
+   "priceDate": "2026-12-25",
    "url": "https://shop.applied-net.co.jp/view/item/000000453409",
-   "priceNote": "税込・2026-12-18 確認(メモリ32GB「今だけメモリが倍」は差額なし)",
+   "priceNote": "税込・2026-12-25 確認(メモリ32GB「今だけメモリが倍」は差額なし)",
    "saleNote": "",
    "parts": [
     {
@@ -1199,78 +1228,17 @@
    "options": []
   },
   {
-   "id": "ark-ag-ar8b1tb55mrd6x-afm-20261218",
-   "tier": "30",
-   "name": "Ryzen 7 5700X＋RX 9060 XT 16GB",
-   "shop": "アーク",
-   "model": "arkhive Gaming Custom GC-A7R96M AG-AR8B1TB55MRD6X-AFM",
-   "grade": "メモリ32GBに変更",
-   "price": 223180,
-   "priceDate": "2026-12-18",
-   "url": "https://www.ark-pc.co.jp/bto/customizer/?pc_id=3493&custom_id=0bc362b1d9d4eff48eefe049da3b9154",
-   "priceNote": "税込・2026-12-18 確認(メモリ32GB +28,380円。標準構成は194,800円)",
-   "saleNote": "アーク クリスマスフェア2026(値引き-35,000円、残り台数限定の表示あり)",
-   "parts": [
-    {
-     "category": "CPU",
-     "written": "Ryzen 7 5700X",
-     "slot": "cpu-ryzen-7-5700x"
-    },
-    {
-     "category": "CPUクーラー",
-     "written": "Antec Skeleton 360 ARGB(360mm簡易水冷)",
-     "slot": "cooler-antec-skeleton-360-argb"
-    },
-    {
-     "category": "マザーボード",
-     "written": "ASUS PRIME B550M-A WIFI II(MicroATX)",
-     "slot": "mb-asus-prime-b550m-a-wifi-ii"
-    },
-    {
-     "category": "メモリ",
-     "written": "32GB(16GB×2)CFD DDR4-3200(カスタマイズ +28,380円。標準は16GB(8GB×2)DDR4-2666)",
-     "slot": "mem-ddr4-32gb"
-    },
-    {
-     "category": "GPU",
-     "written": "Radeon RX 9060 XT 16GB(メーカー指定不可)",
-     "slot": "gpu-rx-9060-xt-16gb"
-    },
-    {
-     "category": "SSD",
-     "written": "Kingston NV3 1TB(M.2 NVMe Gen4)",
-     "slot": "ssd-gen4-1tb"
-    },
-    {
-     "category": "電源",
-     "written": "COUGAR GR 850(850W 80PLUS GOLD)",
-     "slot": "psu-cougar-gr-850"
-    },
-    {
-     "category": "ケース",
-     "written": "Antec FLUX M",
-     "slot": "case-antec-flux-m"
-    },
-    {
-     "category": "OS",
-     "written": "Windows 11 Home(どのBTOにも付属)",
-     "slot": "os-windows-11-home"
-    }
-   ],
-   "options": []
-  },
-  {
    "id": "frontier-frghlb550-gbf-20261123",
    "tier": "30",
    "name": "Ryzen 7 5700X＋RX 9060 XT 16GB",
    "shop": "FRONTIER",
    "model": "FRGHLB550/GBF",
    "grade": "GRANBLUE FANTASY: Relink - Endless Ragnarok 推奨PC",
-   "price": 229800,
-   "priceDate": "2026-12-18",
+   "price": 226800,
+   "priceDate": "2026-12-25",
    "url": "https://www.frontier-direct.jp/direct/g/g124694/",
-   "priceNote": "税込・2026-12-18 確認(11/27 は 234,800円)",
-   "saleNote": "FRONTIER クリスマス本番セール(12/18 15:00〜12/25 15:00)",
+   "priceNote": "税込・2026-12-25 確認(12/18 は 229,800円)",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
    "parts": [
     {
      "category": "CPU",
@@ -1392,17 +1360,17 @@
    "options": []
   },
   {
-   "id": "frontier-frghlab850-ws1219-20261218",
+   "id": "frontier-frghlmb650-ws1225-20261225",
    "tier": "30",
    "name": "Ryzen 7 9700X＋RX 9070 GRE 12GB",
    "shop": "FRONTIER",
-   "model": "FRGHLAB850/WS1219",
+   "model": "FRGHLMB650/WS1225",
    "grade": "標準構成",
    "price": 299800,
-   "priceDate": "2026-12-18",
-   "url": "https://www.frontier-direct.jp/direct/g/g124862-Dec3/",
-   "priceNote": "税込・2026-12-18 確認",
-   "saleNote": "FRONTIER クリスマス本番セール(12/18 15:00〜12/25 15:00)",
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124918-Dec4/",
+   "priceNote": "税込・2026-12-25 確認",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
    "parts": [
     {
      "category": "CPU",
@@ -1416,8 +1384,8 @@
     },
     {
      "category": "マザーボード",
-     "written": "ASRock製 B850(ATX、AMD B850)",
-     "slot": "mb-asrock-b850-rock-wifi7"
+     "written": "MSI B650 GAMING PLUS WIFI(ATX、AMD B650)",
+     "slot": "mb-msi-b650-gaming-plus-wifi"
     },
     {
      "category": "メモリ",
@@ -1426,7 +1394,7 @@
     },
     {
      "category": "GPU",
-     "written": "ASRock製 Radeon RX 9070 GRE 12GB",
+     "written": "GIGABYTE製 Radeon RX 9070 GRE 12GB",
      "slot": "gpu-rx-9070-gre"
     },
     {
@@ -1526,6 +1494,128 @@
    ]
   },
   {
+   "id": "tsukumo-ge7a-d264b-c-cp7-20261225",
+   "tier": "40",
+   "name": "Ryzen 7 9700X＋RTX 5070 12GB",
+   "shop": "ツクモ",
+   "model": "G-GEAR GE7A-D264B/C/CP7",
+   "grade": "標準構成",
+   "price": 359980,
+   "priceDate": "2026-12-25",
+   "url": "https://shop.tsukumo.co.jp/goods/0409092989017/",
+   "priceNote": "税込・送料無料・2026-12-25 作者の確認",
+   "saleNote": "ツクモ 年末年始セール",
+   "parts": [
+    {
+     "category": "CPU",
+     "written": "Ryzen 7 9700X",
+     "slot": "cpu-ryzen-7-9700x"
+    },
+    {
+     "category": "CPUクーラー",
+     "written": "ID-COOLING FROZN A410(静音FAN)",
+     "slot": "cooler-id-cooling-frozn-a410"
+    },
+    {
+     "category": "マザーボード",
+     "written": "ASUS TUF GAMING B850-PLUS WIFI(ATX)",
+     "slot": "mb-asus-tuf-gaming-b850-plus-wifi"
+    },
+    {
+     "category": "メモリ",
+     "written": "DDR5-5600 32GB(16GB×2)",
+     "slot": "mem-ddr5-32gb"
+    },
+    {
+     "category": "GPU",
+     "written": "GeForce RTX 5070 12GB(約2.6スロット厚)",
+     "slot": "gpu-rtx-5070"
+    },
+    {
+     "category": "SSD",
+     "written": "KIOXIA EXCERIA BASIC 1TB(M.2 NVMe Gen4)",
+     "slot": "ssd-gen4-1tb"
+    },
+    {
+     "category": "電源",
+     "written": "750W 80PLUS BRONZE",
+     "slot": "eq-psu-750w-bronze"
+    },
+    {
+     "category": "ケース",
+     "written": "G-GEAR プレミアムミドルタワーケース(66JD)",
+     "slot": "fixed-case-bto-only"
+    },
+    {
+     "category": "OS",
+     "written": "Windows 11 Home(どのBTOにも付属)",
+     "slot": "os-windows-11-home"
+    }
+   ],
+   "options": []
+  },
+  {
+   "id": "tsukumo-ge7a-g261bh-cp1-20261225",
+   "tier": "40",
+   "name": "Ryzen 7 7800X3D＋RTX 5070 12GB",
+   "shop": "ツクモ",
+   "model": "G-GEAR GE7A-G261BH/CP1",
+   "grade": "標準構成",
+   "price": 369980,
+   "priceDate": "2026-12-25",
+   "url": "https://shop.tsukumo.co.jp/goods/0409093091016/",
+   "priceNote": "税込・送料無料・2026-12-25 作者の確認",
+   "saleNote": "",
+   "parts": [
+    {
+     "category": "CPU",
+     "written": "Ryzen 7 7800X3D",
+     "slot": "cpu-ryzen-7-7800x3d"
+    },
+    {
+     "category": "CPUクーラー",
+     "written": "DeepCool AK400",
+     "slot": "cooler-deepcool-ak400"
+    },
+    {
+     "category": "マザーボード",
+     "written": "ASUS TUF GAMING B850-PLUS WIFI(ATX)",
+     "slot": "mb-asus-tuf-gaming-b850-plus-wifi"
+    },
+    {
+     "category": "メモリ",
+     "written": "DDR5-4800 32GB(16GB×2)",
+     "slot": "mem-ddr5-32gb"
+    },
+    {
+     "category": "GPU",
+     "written": "GeForce RTX 5070 12GB(2スロット)",
+     "slot": "gpu-rtx-5070"
+    },
+    {
+     "category": "SSD",
+     "written": "Lexar NM790 1TB(LNM790X001T-RNNNG、M.2 NVMe Gen4)",
+     "slot": "ssd-gen4-1tb"
+    },
+    {
+     "category": "電源",
+     "written": "CWT GPW750SB 750W 80PLUS GOLD",
+     "slot": "eq-psu-750w-gold"
+    },
+    {
+     "category": "ケース",
+     "written": "G-GEAR プレミアムミドルタワーケース(66JD)",
+     "slot": "fixed-case-bto-only"
+    },
+    {
+     "category": "OS",
+     "written": "Windows 11 Home(どのBTOにも付属)",
+     "slot": "os-windows-11-home"
+    }
+   ],
+   "options": []
+  },
+  {
    "id": "tsukumo-ge7a-l261bh-cp8-20261220",
    "tier": "40",
    "name": "Ryzen 7 9800X3D＋RX 9070 XT 16GB",
@@ -1533,9 +1623,9 @@
    "model": "G-GEAR GE7A-L261BH/CP8",
    "grade": "標準構成",
    "price": 389980,
-   "priceDate": "2026-12-20",
-   "url": "",
-   "priceNote": "税込・送料無料・2026-12-20 作者の確認",
+   "priceDate": "2026-12-25",
+   "url": "https://shop.tsukumo.co.jp/goods/0409093140011/",
+   "priceNote": "税込・送料無料・2026-12-25 作者の確認",
    "saleNote": "",
    "parts": [
     {
@@ -1594,10 +1684,10 @@
    "model": "G-GEAR GE7A-L261BH/CP7",
    "grade": "標準構成",
    "price": 389980,
-   "priceDate": "2026-12-20",
-   "url": "",
-   "priceNote": "税込・送料無料・2026-12-20 作者の確認",
-   "saleNote": "",
+   "priceDate": "2026-12-25",
+   "url": "https://shop.tsukumo.co.jp/goods/0409093110014/",
+   "priceNote": "税込・送料無料・2026-12-25 作者の確認",
+   "saleNote": "ツクモ 年末年始セール",
    "parts": [
     {
      "category": "CPU",
@@ -1716,10 +1806,10 @@
    "model": "FRGHLB860/WS1219",
    "grade": "標準構成",
    "price": 339800,
-   "priceDate": "2026-12-18",
-   "url": "https://www.frontier-direct.jp/direct/g/g124866-Dec3/",
-   "priceNote": "税込・2026-12-18 確認",
-   "saleNote": "FRONTIER クリスマス本番セール(12/18 15:00〜12/25 15:00)",
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124866-Dec4/",
+   "priceNote": "税込・2026-12-25 確認",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
    "parts": [
     {
      "category": "CPU",
@@ -1782,11 +1872,11 @@
    "shop": "FRONTIER",
    "model": "FRGHLB860K/WS1217",
    "grade": "標準構成",
-   "price": 359800,
-   "priceDate": "2026-12-19",
-   "url": "https://www.frontier-direct.jp/direct/u/g124864-Dec3/",
-   "priceNote": "税込・2026-12-19 確認",
-   "saleNote": null,
+   "price": 355800,
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124864-Dec4/",
+   "priceNote": "税込・2026-12-25 確認(12/19 は 359,800円)",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
    "parts": [
     {
      "category": "CPU",
@@ -1849,11 +1939,11 @@
    "shop": "FRONTIER",
    "model": "FRGHLB860K/WS1218",
    "grade": "標準構成",
-   "price": 379800,
-   "priceDate": "2026-12-19",
-   "url": "https://www.frontier-direct.jp/direct/u/g124865-Dec3/",
-   "priceNote": "税込・2026-12-19 確認",
-   "saleNote": null,
+   "price": 374800,
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124865-Dec4/",
+   "priceNote": "税込・2026-12-25 確認(12/19 は 379,800円)",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
    "parts": [
     {
      "category": "CPU",
@@ -1917,10 +2007,10 @@
    "model": "FRGHLMB650/WS1211/TCG",
    "grade": "標準構成",
    "price": 349800,
-   "priceDate": "2026-12-18",
-   "url": "https://www.frontier-direct.jp/direct/g/g124812-Dec3/",
-   "priceNote": "税込・2026-12-18 確認",
-   "saleNote": "FRONTIER クリスマス本番セール(12/18 15:00〜12/25 15:00)",
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124812-Dec4/",
+   "priceNote": "税込・2026-12-25 確認",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
    "parts": [
     {
      "category": "CPU",
@@ -1977,17 +2067,17 @@
    ]
   },
   {
-   "id": "frontier-frghlab850-ws1220-20261219",
+   "id": "frontier-frghlmb650-ws1229-20261225",
    "tier": "40",
    "name": "Ryzen 7 7800X3D＋RTX 5070 12GB",
    "shop": "FRONTIER",
-   "model": "FRGHLAB850/WS1220",
+   "model": "FRGHLMB650/WS1229",
    "grade": "標準構成",
-   "price": 359800,
-   "priceDate": "2026-12-19",
-   "url": "https://www.frontier-direct.jp/direct/g/g124863-Dec3/",
-   "priceNote": "税込・2026-12-18 確認",
-   "saleNote": "FRONTIER クリスマス本番セール(12/18 15:00〜12/25 15:00)",
+   "price": 349800,
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124919-Dec4/",
+   "priceNote": "税込・2026-12-25 確認",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
    "parts": [
     {
      "category": "CPU",
@@ -2001,18 +2091,156 @@
     },
     {
      "category": "マザーボード",
-     "written": "ASRock製 B850(ATX、AMD B850)",
-     "slot": "mb-asrock-b850-rock-wifi7"
+     "written": "MSI B650 GAMING PLUS WIFI(ATX、AMD B650)",
+     "slot": "mb-msi-b650-gaming-plus-wifi"
     },
     {
      "category": "メモリ",
-     "written": "DDR5 32GB(32GB×1)",
+     "written": "DDR5 32GB(16GB×2)",
      "slot": "mem-ddr5-32gb"
     },
     {
      "category": "GPU",
      "written": "MSI製 GeForce RTX 5070 12GB",
      "slot": "gpu-rtx-5070"
+    },
+    {
+     "category": "SSD",
+     "written": "1TB M.2 NVMe SSD Gen4",
+     "slot": "ssd-gen4-1tb"
+    },
+    {
+     "category": "電源",
+     "written": "750W ATX 80PLUS PLATINUM(静音電源)",
+     "slot": "eq-psu-750w-platinum"
+    },
+    {
+     "category": "ケース",
+     "written": "FRONTIER GHL シリーズ(230×500×465mm)",
+     "slot": "fixed-case-bto-only"
+    },
+    {
+     "category": "OS",
+     "written": "Windows 11 Home(どのBTOにも付属)",
+     "slot": "os-windows-11-home"
+    }
+   ],
+   "options": [
+    {
+     "label": "CPUクーラーを CPS RZ620Pro TC BK に変更",
+     "price": 7700
+    },
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
+    }
+   ]
+  },
+  {
+   "id": "frontier-frghlmb650-ws1228-ntk-20261225",
+   "tier": "40",
+   "name": "Ryzen 7 9700X＋RTX 5070 12GB",
+   "shop": "FRONTIER",
+   "model": "FRGHLMB650/WS1228/NTK",
+   "grade": "標準構成",
+   "price": 334800,
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124917-Dec4/",
+   "priceNote": "税込・2026-12-25 確認",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
+   "parts": [
+    {
+     "category": "CPU",
+     "written": "Ryzen 7 9700X",
+     "slot": "cpu-ryzen-7-9700x"
+    },
+    {
+     "category": "CPUクーラー",
+     "written": "CPS RT400-BK(空冷)",
+     "slot": "cooler-pccooler-cps-rt400"
+    },
+    {
+     "category": "マザーボード",
+     "written": "MSI B650 GAMING PLUS WIFI(ATX、AMD B650)",
+     "slot": "mb-msi-b650-gaming-plus-wifi"
+    },
+    {
+     "category": "メモリ",
+     "written": "DDR5 32GB(16GB×2)",
+     "slot": "mem-ddr5-32gb"
+    },
+    {
+     "category": "GPU",
+     "written": "MSI製 GeForce RTX 5070 12GB",
+     "slot": "gpu-rtx-5070"
+    },
+    {
+     "category": "SSD",
+     "written": "1TB M.2 NVMe SSD Gen4",
+     "slot": "ssd-gen4-1tb"
+    },
+    {
+     "category": "電源",
+     "written": "750W ATX 80PLUS PLATINUM(静音電源)",
+     "slot": "eq-psu-750w-platinum"
+    },
+    {
+     "category": "ケース",
+     "written": "FRONTIER GHL シリーズ(230×500×465mm)",
+     "slot": "fixed-case-bto-only"
+    },
+    {
+     "category": "OS",
+     "written": "Windows 11 Home(どのBTOにも付属)",
+     "slot": "os-windows-11-home"
+    }
+   ],
+   "options": [
+    {
+     "label": "送料",
+     "price": 3300,
+     "kind": "shipping"
+    }
+   ]
+  },
+  {
+   "id": "frontier-frghlmb650-ws1230-20261225",
+   "tier": "40",
+   "name": "Ryzen 7 9800X3D＋RX 9070 XT 16GB",
+   "shop": "FRONTIER",
+   "model": "FRGHLMB650/WS1230",
+   "grade": "標準構成",
+   "price": 389800,
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124920-Dec4/",
+   "priceNote": "税込・2026-12-25 確認",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
+   "parts": [
+    {
+     "category": "CPU",
+     "written": "Ryzen 7 9800X3D",
+     "slot": "cpu-ryzen-7-9800x3d"
+    },
+    {
+     "category": "CPUクーラー",
+     "written": "CPS RZ620Pro TC BK(オプション +7,700円。標準は「CPS RT400-BK(空冷)」)",
+     "slot": "cooler-pccooler-rz620pro-tc"
+    },
+    {
+     "category": "マザーボード",
+     "written": "MSI B650 GAMING PLUS WIFI(ATX、AMD B650)",
+     "slot": "mb-msi-b650-gaming-plus-wifi"
+    },
+    {
+     "category": "メモリ",
+     "written": "DDR5 32GB(16GB×2)",
+     "slot": "mem-ddr5-32gb"
+    },
+    {
+     "category": "GPU",
+     "written": "ASRock製 Radeon RX 9070 XT 16GB",
+     "slot": "gpu-rx-9070-xt"
     },
     {
      "category": "SSD",
@@ -2055,10 +2283,10 @@
    "model": "FRGHLMB650/WS1216/TCG",
    "grade": "標準構成",
    "price": 404800,
-   "priceDate": "2026-12-18",
-   "url": "https://www.frontier-direct.jp/direct/g/g124841-Dec3/",
-   "priceNote": "税込・2026-12-18 確認",
-   "saleNote": "FRONTIER クリスマス本番セール(12/18 15:00〜12/25 15:00)",
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124841-Dec4/",
+   "priceNote": "税込・2026-12-25 確認",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
    "parts": [
     {
      "category": "CPU",
@@ -2119,17 +2347,17 @@
    ]
   },
   {
-   "id": "frontier-frghlab850-ws1217-20261218",
+   "id": "frontier-frghlmb650-ws1117-20261225",
    "tier": "plus",
    "name": "Ryzen 7 9800X3D＋RTX 5070 Ti 16GB",
    "shop": "FRONTIER",
-   "model": "FRGHLAB850/WS1217",
+   "model": "FRGHLMB650/WS1117",
    "grade": "標準構成",
    "price": 499800,
-   "priceDate": "2026-12-18",
-   "url": "https://www.frontier-direct.jp/direct/g/g124858-Dec3/",
-   "priceNote": "税込・2026-12-18 確認",
-   "saleNote": "FRONTIER クリスマス本番セール(12/18 15:00〜12/25 15:00)",
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124677-Dec4/",
+   "priceNote": "税込・2026-12-25 確認",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
    "parts": [
     {
      "category": "CPU",
@@ -2143,8 +2371,8 @@
     },
     {
      "category": "マザーボード",
-     "written": "ASRock製 B850(ATX、AMD B850)",
-     "slot": "mb-asrock-b850-rock-wifi7"
+     "written": "MSI B650 GAMING PLUS WIFI(ATX、AMD B650)",
+     "slot": "mb-msi-b650-gaming-plus-wifi"
     },
     {
      "category": "メモリ",
@@ -2190,17 +2418,17 @@
    ]
   },
   {
-   "id": "frontier-frghlab850-ws1202-20261218",
+   "id": "frontier-frghlmb650-ws1226-tcg-20261225",
    "tier": "plus",
    "name": "Ryzen 7 9800X3D＋RTX 5080 16GB",
    "shop": "FRONTIER",
-   "model": "FRGHLAB850/WS1202",
+   "model": "FRGHLMB650/WS1226/TCG",
    "grade": "標準構成",
-   "price": 575800,
-   "priceDate": "2026-12-18",
-   "url": "https://www.frontier-direct.jp/direct/g/g124774-Dec3/",
-   "priceNote": "税込・2026-12-18 確認",
-   "saleNote": "FRONTIER クリスマス本番セール(12/18 15:00〜12/25 15:00)",
+   "price": 569800,
+   "priceDate": "2026-12-25",
+   "url": "https://www.frontier-direct.jp/direct/g/g124932-Dec4/",
+   "priceNote": "税込・2026-12-25 確認",
+   "saleNote": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)",
    "parts": [
     {
      "category": "CPU",
@@ -2214,8 +2442,8 @@
     },
     {
      "category": "マザーボード",
-     "written": "ASRock製 B850(ATX、AMD B850)",
-     "slot": "mb-asrock-b850-rock-wifi7"
+     "written": "MSI B650 GAMING PLUS WIFI(ATX、AMD B650)",
+     "slot": "mb-msi-b650-gaming-plus-wifi"
     },
     {
      "category": "メモリ",

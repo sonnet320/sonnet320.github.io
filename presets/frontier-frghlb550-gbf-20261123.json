@@ -10,7 +10,7 @@
   "state": {
     "title": "FRONTIER FRGHLB550/GBF",
     "price": "¥226,800",
-    "note": "税込226,800円(2026-11-23 販売ページの内容と価格(提供情報。FRONTIERのページは開いていない))",
+    "note": "税込226,800円(年末年始セール 2027/1/8 15:00まで。送料3,300円は別)。受注生産。",
     "specs": [
       {
         "label": "CPU",
@@ -298,7 +298,7 @@
     "model": "FRGHLB550/GBF",
     "url": "https://www.frontier-direct.jp/direct/g/g124694/",
     "price": 226800,
-    "priceDate": "2026-11-23",
+    "priceDate": "2026-12-25",
     "parts": {
       "CPU": "AMD Ryzen 7 5700X",
       "CPUクーラー": "空冷CPUクーラー(メーカー・型番記載なし)",
@@ -309,15 +309,19 @@
       "電源": "600W ATX 80PLUS PLATINUM(静音電源・日本製コンデンサ仕様)",
       "ケース": "FRONTIER GHL シリーズ(230×500×465mm)"
     },
-    "note": "税込226,800円。",
-    "informationSource": "2026-11-23 販売ページの内容と価格(提供情報。FRONTIERのページは開いていない)",
-    "date": "2026-11-23",
+    "note": "税込226,800円(年末年始セール 2027/1/8 15:00まで。送料3,300円は別)。受注生産。",
+    "informationSource": "2026-12-25 セール一覧ページの内容と価格(FRONTIERのページを1回だけ開いて確認)",
+    "date": "2026-12-25",
     "unknown": [
       "CPUクーラーの型番",
       "ケース・ケースファン(GHLシリーズと仮定)",
       "GPUのカード型番・寸法",
       "送料・セールの期限・納期"
-    ]
+    ],
+    "sources": [
+      "https://www.frontier-direct.jp/direct/g/g124694/"
+    ],
+    "sale": "FRONTIER 年末年始セール(12/25 15:00〜2027/1/8 15:00)"
   },
   "simulation": {
     "status": "assumed",

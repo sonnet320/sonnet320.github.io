@@ -105,6 +105,7 @@ EXACT = [
     ('CPUクーラー', r'Skeleton\s*360', 'cooler-antec-skeleton-360-argb', 'Antec Skeleton 360 ARGB'),
     ('CPUクーラー', r'CR-?1400\s*EVO', 'cooler-jonsbo-cr-1400-evo', 'JONSBO CR-1400 EVO'),
     ('CPUクーラー', r'RZ620\s*Pro\s*TC', 'cooler-pccooler-rz620pro-tc', 'PCCOOLER CPS RZ620Pro TC'),
+    ('CPUクーラー', r'FROZN[\s-]*A410', 'cooler-id-cooling-frozn-a410', 'ID-COOLING FROZN A410'),
 ]
 # 型番の書いていない部品(相当品)。キー → (種類, 名前, 条件, 価格データの候補の製品ID)
 EQUIV = {
@@ -117,6 +118,7 @@ EQUIV = {
     'eq-psu-850w-platinum': ('電源', '850W 80PLUS PLATINUM', '850W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応が望ましい)', []),
     'eq-psu-1000w-platinum': ('電源', '1000W 80PLUS PLATINUM', '1000W 以上・80PLUS PLATINUM・ATX の電源で一番安いもの(ATX3.x・12V-2x6 対応)',
                               ['psu-msi-pro-a1000pl']),
+    'eq-psu-750w-bronze': ('電源', '750W 80PLUS BRONZE', '750W 以上・80PLUS BRONZE 以上・ATX の電源で一番安いもの', []),
     'eq-psu-750w-gold': ('電源', '750W 80PLUS GOLD', '750W 以上・80PLUS GOLD・ATX3.x・12V-2x6 対応の電源で一番安いもの', []),
     'eq-cooler-air-basic': ('CPUクーラー', '120mm シングルタワー空冷', 'ファン1基・ヒートパイプ4本程度のサイドフロー空冷(価格データの候補の最安)', None),
 }
@@ -209,7 +211,7 @@ def classify(cat, text, prods):
         return None, 'マザーボードが決められない(EXACT か overrides に足す)'
     if cat == '電源':
         w = re.search(r'(\d{3,4})\s*W', t)
-        g = 'platinum' if re.search(r'PLATINUM|プラチナ', t, re.I) else 'gold' if re.search(r'GOLD|ゴールド', t, re.I) else None
+        g = 'platinum' if re.search(r'PLATINUM|プラチナ', t, re.I) else 'gold' if re.search(r'GOLD|ゴールド', t, re.I) else 'bronze' if re.search(r'BRONZE|ブロンズ', t, re.I) else None
         k = f'eq-psu-{w.group(1)}w-{g}' if w and g else None
         if k in EQUIV:
             return k, None
