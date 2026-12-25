@@ -341,7 +341,8 @@ config.json に載せているBTOのケースは、すべてシートの「ケ�
 - アプライド Katamen-453409 は 219,800円のまま(12/25 に販売ページを1回確認、在庫あり)
 - アーク AG-AR8B1TB55MRD6X-AFM は掲載から外した(値引きが終わり、標準構成が 194,800→229,800円。同じ CPU・GPU の機種より高い)。`presets/` `results/` は残している
 - **12/25 に確認していない3台**(12/18 の価格のまま):アプライド Katamen-453411、アーク AG-AG8C1TB65MRD7G-AC2、ツクモ GE7A-K261BH/NT1
-- 計算は 2D(sheet-v74-cpucurve、クラウドの headless Chromium)。前からある機種は計算し直して保存済みの温度と一致した。新しい8台の 3D は未実施
+- 同日追加:アプライド Katamen-452754(Ryzen 7 7700+RX 9060 XT 16GB・DDR5 16GB×1、259,800円)。作者が貼った販売ページの内容で、ページは開いていない。ファンは記載どおり背面1基だけで計算(同じケースの Katamen-453411 は前1・背1)。Katamen-453411 は作者の指定で掲載を続ける(価格の日付は 12/18 のまま)。これで21台。自作比較の ASRock B850M Rock WIFI・Cougar CGRBA650 の価格は未調査
+- 計算は 2D(sheet-v74-cpucurve、クラウドの headless Chromium)。前からある機種は計算し直して保存済みの温度と一致した。新しい9台の 3D は未実施
 - 自作比較(`tools/make_compare.py`)に FROZN A410 と「750W 80PLUS BRONZE」の枠を足した。FROZN A410 の価格は未調査
 
 ## BTOと自作の価格比較のページ(2026-12-19)

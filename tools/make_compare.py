@@ -98,6 +98,8 @@ EXACT = [
     ('マザーボード', r'TUF\s*GAMING\s*B850-?PLUS\s*WIFI', 'mb-asus-tuf-gaming-b850-plus-wifi', 'ASUS TUF GAMING B850-PLUS WIFI'),
     ('マザーボード', r'B650\s*GAMING\s*PLUS\s*WIFI', 'mb-msi-b650-gaming-plus-wifi', 'MSI B650 GAMING PLUS WIFI'),
     ('マザーボード', r'B550\s*GAMING\s*PLUS', 'mb-msi-mpg-b550-gaming-plus', 'MSI MPG B550 GAMING PLUS'),
+    ('マザーボード', r'B850M\s*Rock\s*WiFi', 'mb-asrock-b850m-rock-wifi', 'ASRock B850M Rock WIFI'),
+    ('電源', r'CGRBA-?650', 'psu-cougar-cgrba-650', 'Cougar CGRBA650(650W 80PLUS BRONZE)'),
     ('電源', r'CGRVG-?750', 'psu-cougar-cgrvg-750', 'Cougar CGRVG-750(750W 80PLUS BRONZE)'),
     ('電源', r'GR\s*850|GDN-?850', 'psu-cougar-gr-850', 'COUGAR GR 850(CGR GDN-850、850W 80PLUS GOLD)'),
     ('ケース', r'FLUX\s*M', 'case-antec-flux-m', 'Antec FLUX M'),

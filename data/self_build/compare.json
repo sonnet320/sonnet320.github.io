@@ -68,6 +68,21 @@
    ],
    "needsResearch": false
   },
+  "cpu-ryzen-7-7700": {
+   "key": "cpu-ryzen-7-7700",
+   "usedBy": [
+    "applied-katamen-452754-20261225"
+   ],
+   "category": "CPU",
+   "label": "Ryzen 7 7700",
+   "kind": "exact",
+   "condition": "",
+   "ids": [
+    "cpu-ryzen-7-7700"
+   ],
+   "priced": [],
+   "needsResearch": false
+  },
   "cpu-ryzen-7-7800x3d": {
    "key": "cpu-ryzen-7-7800x3d",
    "usedBy": [
@@ -202,7 +217,8 @@
   "cooler-jonsbo-cr-1400-evo": {
    "key": "cooler-jonsbo-cr-1400-evo",
    "usedBy": [
-    "applied-katamen-453409-20261218"
+    "applied-katamen-453409-20261218",
+    "applied-katamen-452754-20261225"
    ],
    "category": "CPUクーラー",
    "label": "JONSBO CR-1400 EVO",
@@ -310,6 +326,21 @@
     "mb-asrock-b650m-pro-x3d-wifi"
    ],
    "needsResearch": false
+  },
+  "mb-asrock-b850m-rock-wifi": {
+   "key": "mb-asrock-b850m-rock-wifi",
+   "usedBy": [
+    "applied-katamen-452754-20261225"
+   ],
+   "category": "マザーボード",
+   "label": "ASRock B850M Rock WIFI",
+   "kind": "exact",
+   "condition": "",
+   "ids": [
+    "mb-asrock-b850m-rock-wifi"
+   ],
+   "priced": [],
+   "needsResearch": true
   },
   "mb-asus-tuf-gaming-b850-plus-wifi": {
    "key": "mb-asus-tuf-gaming-b850-plus-wifi",
@@ -420,6 +451,29 @@
     "mem-corsair-cmk32gx4m2e3200c16",
     "mem-w4u2666cs-16g"
    ],
+   "needsResearch": false
+  },
+  "mem-ddr5-16gb": {
+   "key": "mem-ddr5-16gb",
+   "usedBy": [
+    "applied-katamen-452754-20261225"
+   ],
+   "category": "メモリ",
+   "label": "DDR5 16GB(16GB×1)",
+   "kind": "equivalent",
+   "condition": "DDR5 16GB(2枚組)で一番安いもの(速度は問わない)",
+   "rule": {
+    "category": "メモリ",
+    "group": "DDR5",
+    "capacity": "16GB"
+   },
+   "ids": [
+    "mem-adata-ax5u5600c468g-dtlabrbk",
+    "mem-cfd-ddr5-16gb",
+    "mem-corsair-cmk16gx5m2b5200c40",
+    "mem-gskill-f5-5600j3636c8gh2-fx5"
+   ],
+   "priced": [],
    "needsResearch": false
   },
   "mem-ddr5-32gb": {
@@ -653,7 +707,8 @@
    "key": "gpu-rx-9060-xt-16gb",
    "usedBy": [
     "applied-katamen-453409-20261218",
-    "frontier-frghlb550-gbf-20261123"
+    "frontier-frghlb550-gbf-20261123",
+    "applied-katamen-452754-20261225"
    ],
    "category": "GPU",
    "label": "RX 9060 XT 16GB",
@@ -760,6 +815,7 @@
    "usedBy": [
     "applied-katamen-453409-20261218",
     "frontier-frghlb550-gbf-20261123",
+    "applied-katamen-452754-20261225",
     "applied-katamen-453411-20261218",
     "frontier-frghlmb650-ws1225-20261225",
     "tsukumo-0409093060012-20261218",
@@ -1031,6 +1087,21 @@
    ],
    "needsResearch": false
   },
+  "psu-cougar-cgrba-650": {
+   "key": "psu-cougar-cgrba-650",
+   "usedBy": [
+    "applied-katamen-452754-20261225"
+   ],
+   "category": "電源",
+   "label": "Cougar CGRBA650(650W 80PLUS BRONZE)",
+   "kind": "exact",
+   "condition": "",
+   "ids": [
+    "psu-cougar-cgrba-650"
+   ],
+   "priced": [],
+   "needsResearch": true
+  },
   "psu-cougar-cgrvg-750": {
    "key": "psu-cougar-cgrvg-750",
    "usedBy": [
@@ -1117,6 +1188,7 @@
    "key": "fixed-case-not-sold",
    "usedBy": [
     "applied-katamen-453409-20261218",
+    "applied-katamen-452754-20261225",
     "applied-katamen-453411-20261218"
    ],
    "category": "ケース",
@@ -1133,6 +1205,7 @@
    "usedBy": [
     "applied-katamen-453409-20261218",
     "frontier-frghlb550-gbf-20261123",
+    "applied-katamen-452754-20261225",
     "applied-katamen-453411-20261218",
     "frontier-frghlmb650-ws1225-20261225",
     "tsukumo-0409093060012-20261218",
@@ -1297,6 +1370,67 @@
      "kind": "shipping"
     }
    ]
+  },
+  {
+   "id": "applied-katamen-452754-20261225",
+   "tier": "30",
+   "name": "Ryzen 7 7700＋RX 9060 XT 16GB",
+   "shop": "アプライド",
+   "model": "Katamen-452754",
+   "grade": "標準構成",
+   "price": 259800,
+   "priceDate": "2026-12-25",
+   "url": "https://shop.applied-net.co.jp/view/item/000000452754",
+   "priceNote": "税込・2026-12-25 作者の確認(メモリは16GB×1枚)",
+   "saleNote": "",
+   "parts": [
+    {
+     "category": "CPU",
+     "written": "Ryzen 7 7700",
+     "slot": "cpu-ryzen-7-7700"
+    },
+    {
+     "category": "CPUクーラー",
+     "written": "Jonsbo CR-1400 EVO(空冷)",
+     "slot": "cooler-jonsbo-cr-1400-evo"
+    },
+    {
+     "category": "マザーボード",
+     "written": "ASRock B850M Rock WIFI(MicroATX)",
+     "slot": "mb-asrock-b850m-rock-wifi"
+    },
+    {
+     "category": "メモリ",
+     "written": "DDR5-5600 16GB(16GB×1)",
+     "slot": "mem-ddr5-16gb"
+    },
+    {
+     "category": "GPU",
+     "written": "ASUS DUAL-RX9060XT-16G(Radeon RX 9060 XT 16GB)",
+     "slot": "gpu-rx-9060-xt-16gb"
+    },
+    {
+     "category": "SSD",
+     "written": "WD WDS100T5B0E 1TB M.2 NVMe Gen4",
+     "slot": "ssd-gen4-1tb"
+    },
+    {
+     "category": "電源",
+     "written": "Cougar CGRBA650(650W 80PLUS BRONZE)",
+     "slot": "psu-cougar-cgrba-650"
+    },
+    {
+     "category": "ケース",
+     "written": "GAMDIAS AURA GC8(350×188×430mm)",
+     "slot": "fixed-case-not-sold"
+    },
+    {
+     "category": "OS",
+     "written": "Windows 11 Home(どのBTOにも付属)",
+     "slot": "os-windows-11-home"
+    }
+   ],
+   "options": []
   },
   {
    "id": "applied-katamen-453411-20261218",
