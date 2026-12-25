@@ -107,7 +107,7 @@ EXACT = [
     ('CPUクーラー', r'Skeleton\s*360', 'cooler-antec-skeleton-360-argb', 'Antec Skeleton 360 ARGB'),
     ('CPUクーラー', r'CR-?1400\s*EVO', 'cooler-jonsbo-cr-1400-evo', 'JONSBO CR-1400 EVO'),
     ('CPUクーラー', r'RZ620\s*Pro\s*TC', 'cooler-pccooler-rz620pro-tc', 'PCCOOLER CPS RZ620Pro TC'),
-    ('CPUクーラー', r'FROZN[\s-]*A410', 'cooler-id-cooling-frozn-a410', 'ID-COOLING FROZN A410'),
+    ('CPUクーラー', r'FROZN[\s-]*A410', 'eq-cooler-frozn-a410', 'ID-COOLING FROZN A410(V2 の価格)'),   # 無印は3店で見つからないため、同じシリーズの V2 で比べる(2026-12-25)
 ]
 # 型番の書いていない部品(相当品)。キー → (種類, 名前, 条件, 価格データの候補の製品ID)
 EQUIV = {
