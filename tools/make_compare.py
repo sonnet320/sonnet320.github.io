@@ -187,7 +187,7 @@ def classify(cat, text, prods):
             return None, 'メモリの規格・容量が分からない'
         cap = gb.group(1) + 'GB'
         return f'mem-{gen.lower()}-{cap.lower()}', dict(category=cat, label=f'{gen} {cap}({gb.group(2)}GB×{gb.group(3)})', kind='equivalent',
-                                                        condition=f'{gen} {cap}(2枚組)で一番安いもの(速度は問わない)',
+                                                        condition=f'{gen} {cap}で一番安いもの(1枚・2枚組、速度は問わない)' if gb.group(3) == '1' else f'{gen} {cap}(2枚組)で一番安いもの(速度は問わない)',
                                                         rule={'category': 'メモリ', 'group': gen, 'capacity': cap})
     if cat == 'SSD':
         m = re.search(r'(\d+)\s*(TB|GB)', t, re.I)
