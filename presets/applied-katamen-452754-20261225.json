@@ -10,7 +10,7 @@
   "state": {
     "title": "アプライド Katamen-452754",
     "price": "¥259,800",
-    "note": "税込259,800円(作者の確認、2026-12-25。ページは開いていない)。最短即日出荷。Wi-Fi 6E・Bluetooth 5.3・2.5GbE。",
+    "note": "税込259,800円(作者の確認、2026-12-25。ページは開いていない。メモリは32GB(16GB×2)、差額なし)。最短即日出荷。Wi-Fi 6E・Bluetooth 5.3・2.5GbE。",
     "specs": [
       {
         "label": "CPU",
@@ -29,8 +29,8 @@
       },
       {
         "label": "メモリ",
-        "name": "DDR5-5600 16GB(16GB×1)",
-        "detail": "Acer UD20016GB56001R8"
+        "name": "DDR5-5600 32GB(16GB×2)",
+        "detail": "販売ページの選択肢「今だけメモリが倍」で32GB(16GB×2)(差額なし)。構成表の記載は Acer UD20016GB56001R8 16GB×1"
       },
       {
         "label": "SSD",
@@ -277,14 +277,14 @@
       "CPU": "Ryzen 7 7700",
       "CPUクーラー": "Jonsbo CR-1400 EVO(空冷)",
       "GPU": "ASUS DUAL-RX9060XT-16G(Radeon RX 9060 XT 16GB)",
-      "メモリ": "DDR5-5600 16GB(16GB×1)",
+      "メモリ": "32GB(16GB×2)DDR5-5600(「今だけメモリが倍」の選択肢、差額なし)",
       "SSD": "WD WDS100T5B0E 1TB M.2 NVMe Gen4",
       "マザーボード": "ASRock B850M Rock WIFI(MicroATX)",
       "電源": "Cougar CGRBA650(650W 80PLUS BRONZE)",
       "ケース": "GAMDIAS AURA GC8(350×188×430mm)",
       "ケースファン": "背面120mm×1"
     },
-    "note": "税込259,800円(作者の確認、2026-12-25。ページは開いていない)。最短即日出荷。Wi-Fi 6E・Bluetooth 5.3・2.5GbE。Windows 11 Home。1年センドバック保証。",
+    "note": "税込259,800円(作者の確認、2026-12-25。ページは開いていない。メモリは32GB(16GB×2)、差額なし)。最短即日出荷。Wi-Fi 6E・Bluetooth 5.3・2.5GbE。Windows 11 Home。1年センドバック保証。",
     "informationSource": "2026-12-25 作者の提供情報と価格(アプライドのページは開いていない)",
     "date": "2026-12-25",
     "unknown": [

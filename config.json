@@ -28,7 +28,7 @@
       "name": "Ryzen 7 7700＋RX 9060 XT 16GB",
       "cpu": "Ryzen 7 7700",
       "gpu": "RX 9060 XT 16GB(ASUS DUAL)",
-      "memory": "16GB(16GB×1)DDR5-5600",
+      "memory": "32GB(16GB×2)DDR5-5600",
       "ssd": "1TB WD WDS100T5B0E(NVMe Gen4)",
       "cooler": "Jonsbo CR-1400 EVO(空冷)",
       "motherboard": "ASRock B850M Rock WIFI(MicroATX)",
@@ -48,11 +48,11 @@
       "buildReady": true,
       "preset": "presets/applied-katamen-452754-20261225.json",
       "result": "results/applied-katamen-452754-20261225.json",
-      "priceNote": "税込・2026-12-25 作者の確認(メモリは16GB×1枚)",
+      "priceNote": "税込・2026-12-25 作者の確認(メモリ32GB「今だけメモリが倍」は差額なし)",
       "simulationNote": "仮定による参考計算(2026-12-25):ケースはGAMDIAS AURA GC8(外寸はアプライドの販売ページ)。ファンは提供情報に書かれた背面120mm×1だけで計算。外寸の向き、パネルの種類、電源の位置、ファンの向き(排気と仮定)と性能は仮定。CPUクーラー Jonsbo CR-1400 EVO はシート未登録のため一般的なシングルタワーで計算。GPUはシート登録の ASUS DUAL(RX 9060 XT)。奥行が400mm未満でも、ATX電源で計算。2Dのみで計算し、3Dでの確認は未実施。実機の温度を保証しません",
       "informationSource": "2026-12-25 作者の提供情報と価格(アプライドのページは開いていない)",
       "saleNote": "",
-      "availabilityNote": "最短即日出荷。メモリは16GB×1枚。Wi-Fi 6E・Bluetooth 5.3・2.5GbE。1年センドバック保証。"
+      "availabilityNote": "最短即日出荷。メモリ32GB(16GB×2)は選択肢で差額なし。Wi-Fi 6E・Bluetooth 5.3・2.5GbE。1年センドバック保証。"
     },
     {
       "id": "applied-katamen-453411-20261218",
