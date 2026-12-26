@@ -8000,9 +8000,12 @@ async function websiteApplyParts(input){
   if(!list.length||list.length>12||list.some(id=>!/^[a-z0-9][a-z0-9-]{0,99}$/.test(id||'')))throw new Error('部品の指定が正しくありません。');
   if(websiteComputing)throw new Error('計算中です。少し待ってから読み込んでください。');
   const data=await websitePriceData(), day=data.updated, parts=[];
+  // each part's own newest checked day (not the data's newest day: not every part is checked every time), at most 21 days old, as on the price page
+  const cut=new Date(day+'T00:00:00Z');cut.setUTCDate(cut.getUTCDate()-21);const cutS=cut.toISOString().slice(0,10);
   for(const id of list){
     const prod=data.products.find(p=>p.id===id);if(!prod)throw new Error('部品が見つかりません: '+id);
-    const offers=data.observations.filter(o=>o.id===id&&o.date===day&&o.status==='購入可'&&o.price).sort((a,b)=>a.price-b.price);
+    const seen=data.observations.filter(o=>o.id===id&&o.date>=cutS&&o.status!=='未確認'), last=seen.reduce((m,o)=>o.date>m?o.date:m,'');
+    const offers=seen.filter(o=>o.date===last&&o.status==='購入可'&&o.price).sort((a,b)=>a.price-b.price);
     parts.push({category:prod.category,id,name:prod.category==='GPU'?websiteGpuName(prod.group):prod.name,detail:prod.category==='SSD'?(prod.model||''):prod.category==='GPU'&&prod.capacity?'VRAM '+prod.capacity:'',price:offers.length?offers[0].price:null});
   }
   if(dim3){Air3D.stop();dim3=false;}
