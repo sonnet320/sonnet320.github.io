@@ -7953,6 +7953,10 @@ function websiteImport(data){
         :state.fans.length?`ファン配置は未確認のため、${CASE_PRESETS[k].name}の初期配置を仮に置いています。`
         :`ケースを${CASE_PRESETS[k].name}にしました。付属ファンが分からないため、ファンは置いていません。`;}
   }
+  // the BTO price's parts total is first measured before the graphics card's model is chosen (the chip's lowest price stands in),
+  // which left the difference in the shown price: measure it again once the whole configuration is in
+  const bs=state.pricing&&state.pricing.base, src=cfg.pricing&&cfg.pricing.base;
+  if(bs&&src&&src.parts==null){bs.parts=null;updatePrices();}
   save();warm=70;
   msg(stockMsg?'構成を読み込みました。'+stockMsg:cfg.fans===undefined?'構成を読み込みました。冷却設定はシートの初期値です。':'構成を読み込みました。ファン配置や負荷を変更して確認できます。');
   websiteHeight();
