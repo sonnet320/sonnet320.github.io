@@ -35,7 +35,7 @@ button.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
   <h1>おすすめBTOの 2D・3D 計算</h1>
   <div class="card">
     <div class="status" id="status" role="status">準備中…</div>
-    <p class="hint">このページを開くと、config.json に載っている構成(計算結果があるもの)と、FRONTIER の3台でクーラーを RZ620Pro に変えた構成を、順番に 2D と 3D の両方で計算します。PCの Chrome か Edge で開いてください。終わるまで、このタブを表示したままにしてください(隠れると計算が止まります)。1件あたり1分前後です。終わると結果のファイル(check3d-….json)が自動で保存されます。シートの保存データは計算の前に退避し、終わったら元に戻します。途中で止めたいときは、このタブを閉じてください。</p>
+    <p class="hint">このページを開くと、config.json に載っている構成(計算結果があるもの)と、クーラーを RZ620Pro に変えられる機種の変更後の構成を、順番に 2D と 3D の両方で計算します。アドレスの最後に ?ids=構成ID,構成ID を付けると、その構成だけを計算します。PCの Chrome か Edge で開いてください。終わるまで、このタブを表示したままにしてください(隠れると計算が止まります)。1件あたり1分前後です。終わると結果のファイル(check3d-….json)が自動で保存されます。シートの保存データは計算の前に退避し、終わったら元に戻します。途中で止めたいときは、このタブを閉じてください。</p>
   </div>
   <div class="card tw">
     <table id="table">
@@ -56,7 +56,9 @@ button.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 const $=id=>document.getElementById(id);
 const status=(t,warn)=>{$('status').textContent=t;$('status').classList.toggle('warn',!!warn);};
 const OPT={settle:6,avg:2};
-const EXTRA=['frontier-frghlab850-ws1220-20261219-rz620','frontier-frghlmb650-ws1216-tcg-20261218-rz620','frontier-frghlab850-ws1217-20261218-rz620'];
+/* クーラーを変えられる機種(config.json の coolerOption):標準の構成のクーラーだけを差し替えて、変更後の構成を作る。シート未登録のため一般的なデュアルタワーで計算 */
+const COOLERS=[{re:/RZ620\s*Pro/i,suffix:'-rz620',short:'RZ620Pro',spec:'CPS RZ620Pro TC BK(空冷)',state:{coolerBrand:'generic',coolerModel:'gen-dual',coolerTdp:258}}];
+const ONLY=(new URLSearchParams(location.search).get('ids')||'').split(',').filter(x=>/^[a-zA-Z0-9_-]{1,80}$/.test(x));
 const SAFE=/^presets\/[a-zA-Z0-9_-]{1,64}\.json$/, SAFE_R=/^results\/[a-zA-Z0-9_-]{1,64}\.json$/;
 
 /* keep the sheet's own saved data */
@@ -71,15 +73,18 @@ try{
   status('構成の一覧とシートを読み込み中…');
   const root=new URL('../',location.href).href, base=root+'pc-sheet/';
   const cfg=await (await fetch(root+'config.json',{cache:'no-cache'})).json();
-  const list=[];
+  const list=[],after=[];
   for(const p of (cfg.products||[])){
     if(!p||typeof p.preset!=='string'||!SAFE.test(p.preset)||typeof p.result!=='string'||!SAFE_R.test(p.result))continue;
     let saved=null;try{const r=await fetch(root+p.result,{cache:'no-cache'});if(r.ok)saved=await r.json();}catch(e){}
     if(!saved||!saved.evaluation)continue;   // not computed yet
     list.push({p,saved});
+    const co=p.coolerOption&&p.coolerOption.name, c=co&&COOLERS.find(c=>c.re.test(co));
+    if(c)after.push({p:{id:p.id+c.suffix,shop:p.shop,name:(p.model||p.id)+'(クーラーを '+c.short+' に変更)',preset:p.preset},cooler:c,saved:null});
   }
-  for(const f of EXTRA){const pr=await (await fetch(root+'check-3d/presets/'+f+'.json',{cache:'no-cache'})).json();list.push({p:{id:pr.id,shop:pr.shop,name:(pr.model||pr.id)+'(クーラーを RZ620Pro に変更)',preset:'check-3d/presets/'+f+'.json'},saved:null});}
-  if(!list.length)throw new Error('計算結果がある構成が見つかりませんでした。');
+  list.push(...after);
+  if(ONLY.length){for(let i=list.length-1;i>=0;i--)if(!ONLY.includes(list[i].p.id))list.splice(i,1);}
+  if(!list.length)throw new Error(ONLY.length?'指定された構成が見つかりませんでした(サイトの計算結果がまだない機種は、先に掲載の作業が必要です)。':'計算結果がある構成が見つかりませんでした。');
 
   const r=await fetch(base+'index.html',{cache:'no-cache'});if(!r.ok)throw new Error('シート(pc-sheet/index.html)を開けませんでした。リポジトリのフォルダでローカルサーバーを起動してください。');
   let html=await r.text();
@@ -102,10 +107,14 @@ try{
 
   const f1=v=>v==null?'—':(+v).toFixed(1), f2=v=>v==null?'—':(+v).toFixed(2);
   for(let i=0;i<list.length;i++){
-    const {p,saved}=list[i], label=`${p.shop||''} ${p.name||p.id}`.trim();
+    const {p,saved,cooler}=list[i], label=`${p.shop||''} ${p.name||p.id}`.trim();
     const el=()=>Math.round((performance.now()-t0)/1000);
     status(`${i+1}/${list.length}:${label}(2D)を計算中…(${el()}秒)`);
     const preset=await (await fetch(root+p.preset,{cache:'no-cache'})).json();
+    if(cooler){
+      preset.id=p.id;Object.assign(preset.state,cooler.state);
+      for(const x of preset.state.specs||[])if(x&&x.label==='クーラー')x.name=cooler.spec;
+    }
     W.__preset=preset;
     ev('websiteImport(window.__preset);diagRun=true;running=false;if(needRebuild)rebuild();dim3=false;syncDim();fit();');
     await new Promise(r=>W.requestAnimationFrame(r));
