@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "source": "config.json",
  "order": [
   "CPU",
@@ -186,9 +186,7 @@
    "ids": [
     "cooler-pccooler-cps-da360-v2-argb"
    ],
-   "priced": [
-    "cooler-pccooler-cps-da360-v2-argb"
-   ],
+   "priced": [],
    "needsResearch": false
   },
   "cooler-pccooler-cps-rt400": {
@@ -360,7 +358,6 @@
     "mem-w4u2666cs-16g"
    ],
    "priced": [
-    "mem-bmu43232ud-d22bg",
     "mem-cfd-w4u3200cs-16g",
     "mem-corsair-cmk32gx4m2e3200c16",
     "mem-w4u2666cs-16g"
@@ -395,13 +392,20 @@
    "ids": [
     "mem-ax5u5600c4616g-dtamrbk-dp",
     "mem-cfd-w5u5600cs-16g",
+    "mem-corsair-cmh32gx5m2d6000z38w",
     "mem-corsair-cmk32gx5m2b5600c36",
+    "mem-corsair-cmk32gx5m2d6000z38",
     "mem-dospara-d5d4800-16g2a",
-    "mem-kingston-kf556c40bbak2-32"
+    "mem-kingston-kf556c40bbak2-32",
+    "mem-pny-md32gk2d5560046lp"
    ],
    "priced": [
     "mem-ax5u5600c4616g-dtamrbk-dp",
-    "mem-dospara-d5d4800-16g2a"
+    "mem-cfd-w5u5600cs-16g",
+    "mem-corsair-cmh32gx5m2d6000z38w",
+    "mem-corsair-cmk32gx5m2d6000z38",
+    "mem-dospara-d5d4800-16g2a",
+    "mem-pny-md32gk2d5560046lp"
    ],
    "needsResearch": false
   },
@@ -433,6 +437,7 @@
     "gpu-palit-dual-rtx-5060-ti-16gb",
     "gpu-palit-infinity-3-oc-rtx-5060-ti-16gb",
     "gpu-palit-rtx-5060-ti-infinity-3-16gb",
+    "gpu-palit-white-oc-rtx-5060-ti-16gb",
     "gpu-pny-overclocked-dual-fan-rtx-5060-ti-16gb",
     "gpu-pny-rtx-5060-ti-16gb-vcg5060t16tfxxpb1-o-16gb"
    ],
@@ -440,6 +445,7 @@
     "gpu-asus-dual-oc-rtx-5060-ti-16gb",
     "gpu-asus-dual-rtx5060ti-o16g-white-16gb",
     "gpu-palit-rtx-5060-ti-infinity-3-16gb",
+    "gpu-palit-white-oc-rtx-5060-ti-16gb",
     "gpu-pny-overclocked-dual-fan-rtx-5060-ti-16gb",
     "gpu-pny-rtx-5060-ti-16gb-vcg5060t16tfxxpb1-o-16gb"
    ],
@@ -485,7 +491,7 @@
     "gpu-zotac-twin-edge-oc-rtx-5070"
    ],
    "priced": [
-    "gpu-msi-ventus-2x-oc-rtx-5070",
+    "gpu-msi-gaming-trio-oc-rtx-5070",
     "gpu-palit-rtx-5070-infinity-3",
     "gpu-palit-rtx-5070-white-oc",
     "gpu-pny-vcg507012tfxxpb1-o"
@@ -705,10 +711,12 @@
     "capacity": "1TB"
    },
    "ids": [
+    "ssd-adata-legend-860-1tb",
     "ssd-agi1t0g80ai808",
     "ssd-biwin-nv7200-1tb",
     "ssd-ct1000t500ssd8jp",
     "ssd-kioxia-exceria-plus-g3-1tb",
+    "ssd-lexar-nm790-1tb",
     "ssd-m450-1tb",
     "ssd-mz-v9p1t0b-it",
     "ssd-snv3s-1000g",
@@ -716,7 +724,10 @@
     "ssd-wds100t4x0e"
    ],
    "priced": [
+    "ssd-adata-legend-860-1tb",
     "ssd-agi1t0g80ai808",
+    "ssd-kioxia-exceria-plus-g3-1tb",
+    "ssd-lexar-nm790-1tb",
     "ssd-m450-1tb",
     "ssd-mz-v9p1t0b-it"
    ],
