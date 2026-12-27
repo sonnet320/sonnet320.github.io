@@ -323,8 +323,20 @@ let tf={s:1,x:0,y:0};
 let camOn='all',camPush=0,camAt=0;
 const CAM={temp:1.55,case:1.22,push:1.1};   // 寄る倍率(全体を映す大きさに対して)。case はさらに push 倍までゆっくり寄り続ける
 function chipOf(id){const b=S.document.querySelector(id);return b&&b.closest('.chip');}
+/* 「シートだけ」+「図と温度(大きく)」:構成表を外して、図と温度だけを画面の真ん中に大きく映す。
+   (構成表を残したまま図の列へ寄ると、左に切れた構成表・右に余白が出て、図が左に寄って見えるため)
+   注釈を右下に重ねる動画では、図の列の幅はそのままにして、構成表と枠だけを消す */
+function caseOnly(){
+  const on=LAY.mode==='full'&&LAY.zoom!=='stage',notes=!!(TL&&TL.note.length&&LAY.notes!==false),d=S.document;
+  let st=d.getElementById('shuroku-case-only');if(!st){st=d.createElement('style');st.id='shuroku-case-only';d.head.appendChild(st);}
+  const css=!on?'':notes?'html,body{background:var(--stage)!important}#stage{border-color:transparent!important;box-shadow:none!important}#stage .specs{visibility:hidden!important}#stage .case{border-left-color:transparent!important}'
+    :'@media (min-width:900px){#stage .stage-inner{grid-template-columns:minmax(0,1fr)!important}#stage .specs{display:none!important}#stage .case{border-left:0!important}}';
+  if(st.textContent!==css)st.textContent=css;
+  const bg=on&&notes?getComputedStyle(d.querySelector('#stage')).backgroundColor:'';if($('screen').style.background!==bg)$('screen').style.background=$('sheet').style.background=bg;
+}
 function applyView(){
   if(!S||switching)return;   // 機種を切り替えている途中は、レイアウトが一瞬変わるので枠を動かさない
+  caseOnly();
   // 映す範囲は全部の機種で同じにする:「図と温度」= 右側の列(上のバッジ・図・温度・注意書き)、「シート全体」= 構成表も含めた全体
   let r=LAY.zoom==='stage'?rectIn('#stage'):(rectIn('#stage .case')||rectIn('#cbox'));
   if(!r||!r.w||!r.h)return;
