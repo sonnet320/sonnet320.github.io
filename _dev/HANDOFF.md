@@ -443,8 +443,17 @@ config.json に載せているBTOのケースは、すべてシートの「ケ�
 
 ### 収録モード「シートだけ」の映し方:左右に価格とパーツ構成(2026-12-27)
 - 「シートだけ」+「図と温度」では、真ん中に図と温度(3D)、左に「BTOで買う・自作する」の価格と差、右にパーツ構成を出す(`showInfo`)。前は構成表を残したまま図の列へ寄っていたので、図が左に寄って見えた
-- 自作の合計は `loadCompare`。「BTOと自作の価格比較」(compare-sheet)の derive・pick・total と同じ決め方(OS込み、いまの価格がなければ最後の価格、手入力は使わない)。**compare-sheet の決め方を変えたら、ここも直す**
+- 自作の合計は `loadCompare`。決め方は `assets/diy-price.js`(下の「価格の決め方を1か所に」)。手入力の価格は使わない
 - BTOの価格は compare.json の本体+options(送料・クーラー変更)。`coolerOption` のある機種は、右のクーラーを変更後の名前にして「3Dの計算は標準のクーラー」と添える
 - 図の列の幅(`infoCol`)は、高さを測って真ん中の窓と同じ縦横の比にする
 - 注釈を重ねる動画では左右の情報を出さず、構成表と枠だけを消す。「左右に分ける」「シート全体」は変わらない
 - シートに足すスタイルの id は、シートの部品の id(`rec-case` など)と重ならない名前にする
+
+### 価格の決め方を1か所に(2026-12-27)
+- いまの価格・相当品の選び方・自作の合計の決め方は `assets/diy-price.js` だけに書く。使うのは compare-sheet(BTOと自作の価格比較)・record(収録モード)・pc-sheet(マザーボードと電源)
+- 構成シートのマザーボードと電源は、`data/self_build/prices.json` の値を開いたときに読む(`selfPrice`)。前はシートに直接書いてあり、B650 GAMING PLUS WIFI が 34,800円のまま残っていた
+- ボードや型番のある電源を足すとき:`tools/make_compare.py` の `EXACT` に1行足し、価格を `data/self_build/` に入れて、`make_compare.py` と `make_price_map.py` を実行する。シートの表(`MB_MODEL_PRICE`・`PSU_CLASS_PRICE`)は、価格のファイルを読めないときの控えなので直さない
+- `EXACT` の書き方は、シートが JavaScript の正規表現として読む。Python だけの書き方(`(?P<名前>)`・`\A` など)は使わない
+- 型番の分からない電源は「ワット数とグレードが同じかそれ以上の電源の最安」。単体で売っていない BTO 用の電源(CWT GPW)も同じ扱い(`make_price_map.py` の `PSU_OEM`)。型番のある電源で `EXACT` にないものは、今までどおり容量とグレードからの見積もり
+- BTO価格の基準の版(`pricing.base.pv`)は「prices.json の日+self_build の日」。前の版で保存した構成を開いても、BTO価格は変わらない
+- 価格を確かめるとき:compare-sheet の13台の金額と、シートのボード・電源の目安が同じになること

@@ -107,6 +107,7 @@ html.embedded .head{justify-content:flex-end;padding-bottom:6px;border-bottom-wi
     <li>型番が書かれていない電源は、ワット数と 80PLUS のグレードが同じかそれ以上の ATX 電源のうち、一番安いものと比べています。</li>
   </ul>
 </div>
+<script src="../assets/diy-price.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -114,9 +115,9 @@ const $=id=>document.getElementById(id);
 const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');
 const sgn=n=>(n>0?'+':n<0?'−':'±')+'¥'+Math.abs(Math.round(n)).toLocaleString('ja-JP');
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
-const STORE='compare-manual-v1', WINDOW=21*864e5;
+const STORE='compare-manual-v1';
 const STORES=['Amazon','アーク','ドスパラ','パソコン工房','その他'];
-let C=null,prod={},manual={},sel=null,editing=null;
+let C=null,book={prod:{},last:''},manual={},sel=null,editing=null;
 /* ---------- parent page (same origin only) ---------- */
 function send(type,p){if(window.parent!==window)window.parent.postMessage({channel:'compare-sheet',version:1,type,...(p||{})},location.origin);}
 let ht=0;function height(){clearTimeout(ht);ht=setTimeout(()=>send('height',{height:Math.ceil(document.querySelector('.wrap').getBoundingClientRect().bottom+scrollY+28)}),100);}
@@ -125,42 +126,11 @@ if(typeof ResizeObserver!=='undefined')new ResizeObserver(height).observe(docume
 /* ---------- manual prices (this browser only) ---------- */
 function loadManual(){try{const v=JSON.parse(localStorage.getItem(STORE)||'{}');return v&&typeof v==='object'?v:{};}catch(e){return {};}}
 function saveManual(){try{localStorage.setItem(STORE,JSON.stringify(manual));}catch(e){$('err').hidden=false;$('err').textContent='このブラウザでは手入力を保存できません(ページを閉じると消えます)。';}}
-/* ---------- prices: same rule as the parts price page ---------- */
-function derive(sets){
-  const obs=[];prod={};
-  for(const d of sets){for(const p of d.products)prod[p.id]={...p,days:{}};obs.push(...d.observations);}
-  for(const o of obs){if(prod[o.id])(prod[o.id].days[o.date]=prod[o.id].days[o.date]||[]).push(o);}
-  const last=obs.reduce((m,o)=>o.date>m?o.date:m,''), tLast=new Date(last).getTime();
-  for(const id in prod){const p=prod[id], ds=Object.keys(p.days).sort().reverse();
-    p.now=null;p.old=null;
-    for(const d of ds){const os=p.days[d];if(!os.some(o=>o.status!=='未確認'))continue;if(tLast-new Date(d).getTime()>WINDOW)break;
-      const ok=os.filter(o=>o.status==='購入可'&&o.price);if(ok.length){const b=ok.reduce((a,o)=>o.price<a.price?o:a);p.now={price:b.price,date:d,store:b.store,url:b.url,note:b.note,oname:b.name};}break;}
-    for(const d of ds){const ok=p.days[d].filter(o=>o.status==='購入可'&&o.price);if(ok.length){const b=ok.reduce((a,o)=>o.price<a.price?o:a);p.old={price:b.price,date:d,store:b.store,url:b.url,note:b.note,oname:b.name};break;}}
-  }
-  return last;
-}
-/* the price a slot uses: manual > now (cheapest candidate) > last in-stock (when allowed) */
-function pick(slot){
-  const m=manual[slot.key];
-  if(m&&m.price>0)return {price:m.price,how:'manual',name:m.name||slot.label,store:m.store||'',date:m.date||'',url:m.url||''};
-  if(slot.fixed!=null)return {price:slot.fixed,how:'fixed',name:slot.label,store:'',date:'',url:''};   /* the site's fixed price (BTO-only cases) */
-  let best=null;
-  for(const id of slot.ids){const p=prod[id];if(p&&p.now&&(!best||p.now.price<best.price))best={...p.now,how:'now',name:p.now.oname||p.name,id};}
-  if(best)return best;
-  if($('opt-old').checked)for(const id of slot.ids){const p=prod[id];if(p&&p.old&&(!best||p.old.price<best.price))best={...p.old,how:'old',name:p.old.oname||p.name,id};}
-  return best;
-}
-/* the BTO price compared: the listed price plus the options the comparison assumes (e.g. a better CPU cooler on FRONTIER) */
-const optSum=b=>(b.options||[]).reduce((a,o)=>a+o.price,0);
-const btoPrice=b=>b.price?b.price+optSum(b):null;
-function total(b){
-  let sum=0,miss=[],old=0,man=0;
-  for(const pt of b.parts){if(pt.category==='OS'&&!$('opt-os').checked)continue;
-    const s=C.slots[pt.slot],x=s&&pick(s);
-    if(!x){miss.push(pt.category);continue;}
-    sum+=x.price;if(x.how==='old')old++;if(x.how==='manual')man++;}
-  return {sum,miss,old,man};
-}
+/* ---------- prices: the rules are in assets/diy-price.js (shared with the recording page and the PC sheet) ---------- */
+const opt=()=>({manual,old:$('opt-old').checked,os:$('opt-os').checked});
+const pick=slot=>DiyPrice.pick(slot,book,opt());
+const total=b=>DiyPrice.total(b,C.slots,book,opt());
+const {optSum,btoPrice}=DiyPrice;
 /* ---------- summary ---------- */
 function renderSum(){
   const tb=$('sum');tb.replaceChildren();
@@ -262,7 +232,7 @@ manual=loadManual();
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 Promise.all([get('../data/self_build/compare.json'),get('../data/prices.json'),get('../data/self_build/prices.json')]).then(([c,p,s])=>{
   if(!c||!p){$('err').hidden=false;$('err').textContent='データを読み込めませんでした。時間をおいて開き直してください。';return;}
-  C=c;const last=derive([p,s].filter(Boolean));
+  C=c;book=DiyPrice.derive([p,s]);const last=book.last;
   $('updated').textContent='部品の価格 '+last+' 更新 / BTO '+(c.btos.map(b=>b.priceDate).filter(Boolean).sort().pop()||'')+' 確認';
   sel=c.btos[0]&&c.btos[0].id;renderAll();
 });

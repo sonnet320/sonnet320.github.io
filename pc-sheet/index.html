@@ -786,6 +786,7 @@ body.present .row{grid-template-columns:clamp(66px,7.4cqw,100px) minmax(0,1fr) a
 <div class="diag-pill" id="diag-pill" hidden role="status"><span id="diag-pt">自動診断</span><button class="btn" id="diag-pstop" type="button">中止</button></div>
 
 <script src="../assets/three.min.js"></script>
+<script src="../assets/diy-price.js"></script>
 <script>
 /* ===== Airflow solver: 2D incompressible flow on a MAC grid (side view of a PC case) =====
    Units: positions in mm (scene), velocities in m/s, pressure in Pa (relative to room), temperature in K above room.
@@ -6114,6 +6115,21 @@ const fanRefPrice=f=>{if(f.model==='custom')return 1500;if(FAN_PRICE[f.model]!=n
   return m&&m.noTrack?null:1000;};
 const CASE_PRICE={mid:12000,wide:15000,micro:9000,full:25000,itx:13000,custom:12000,
   haf2500:27091};   // HAF II 500 (H500G2-KGNN-S00): 2026-10-09 lowest in-stock price (Dospara / PC Koubou)
+/* boards and power supplies (2026-12-27): once the price files are loaded, SELF gives their prices by the same data and the same rule
+   as the BTO / self-build comparison (assets/diy-price.js, data/self_build/prices.json; names → products: data/price_map.json "self",
+   written from tools/make_compare.py EXACT). To add a board or change a price, change the data there, not the two tables below:
+   those are only what is used when the files cannot be read (and what sheets saved before 2026-12-27 were measured in). */
+let SELF=null;   // {book, mb:[[RegExp, id]], psu:[…], oem:[RegExp]}
+/* a supply named only by output and grade (as BTO pages list them): nothing is left of the name without those words */
+const psuUnnamed=n=>!/SFX|TFX/i.test(n)&&!tidy(n).replace(/\d{3,4}\s*W/gi,'').replace(/80\s*PLUS|titanium|platinum|gold|silver|bronze|standard|チタン|プラチナ|ゴールド|シルバー|ブロンズ|スタンダード|ATX(?:\s*[23]\.\d)?|静音|認証|電源|ユニット/gi,'').replace(/[\s()()\[\]【】・、,\/+\-:]/g,'');
+function selfPrice(cat,name,detail){   // → {price, date, store} or null
+  if(!SELF)return null;
+  const s=tidy(name||''), hit=(SELF[cat]||[]).find(([re])=>re.test(s));
+  if(hit)return DiyPrice.pick({ids:[hit[1]]},SELF.book);
+  if(cat!=='psu'||!(psuUnnamed(s)||SELF.oem.some(re=>re.test(s))))return null;
+  const all=s+' '+tidy(detail||'');
+  return DiyPrice.pick({ids:DiyPrice.psuIds(SELF.book,psuWatt(all),DiyPrice.psuGrade(all))},SELF.book);
+}
 /* boards priced one by one (checked prices win over the chipset estimate below). [pattern, price, {d: date checked, s: shop}, note] */
 const MB_MODEL_PRICE=[
   [/B550\s*GAMING\s*PLUS(?![\s-]*WI-?FI)/i,18980,{d:'2026-11-29',s:'ドスパラ'},'MSI B550 GAMING PLUS(確認済み)'],
@@ -6182,6 +6198,7 @@ function ssdPrice(t){
   return r100(Math.max(3000,interp(tab,tb)));
 }
 function mbPrice(t){
+  const live=selfPrice('mb',t);if(live)return live.price;
   const s=tidy(t), cs=((s.match(/\b([ABHXZ]\d{3}E?)\b/i)||[])[1]||'').toUpperCase();
   for(const [re,price] of MB_MODEL_PRICE)if(re.test(s))return price;
   const base=MB_PRICE[cs];if(base==null)return null;
@@ -6191,9 +6208,10 @@ function mbPrice(t){
 const psuWatt=s=>+((tidy(s).match(/(\d{3,4})\s*W/i)||[])[1]||0);
 const psuGradeOf=s=>/titanium|チタン/i.test(s)?1.7:/platinum|プラチナ/i.test(s)?1.35:/gold|ゴールド/i.test(s)?1.1:/bronze|ブロンズ/i.test(s)?0.9:/silver|シルバー/i.test(s)?1:null;   // null: no 80PLUS grade named
 const psuGrade=s=>psuGradeOf(s)||0.85;
-function psuPrice(t){
-  const s=tidy(t), w=psuWatt(s);if(!w)return null;
-  const c=psuClass(s);if(c)return c[2];
+function psuPrice(n,detail){
+  const live=selfPrice('psu',n,detail);if(live)return live.price;
+  const s=tidy(n+' '+(detail||'')), w=psuWatt(s);if(!w)return null;
+  const c=SELF?null:psuClass(s);if(c)return c[2];   // the class table: only without the price files
   return r100(interp({550:6500,650:8000,750:11000,850:14000,1000:20000,1200:30000,1500:45000},w)*psuGrade(s));
 }
 const caseFans=()=>state.fans.filter(f=>f.auto!=='rad');
@@ -6221,7 +6239,7 @@ function refPrice(r){
   if(cat==='mem')return memPrice(n+' '+(r.detail||''));
   if(cat==='ssd')return ssdPrice(n+' '+(r.detail||''));
   if(cat==='mb')return mbPrice(n);
-  if(cat==='psu')return psuPrice(n+' '+(r.detail||''));
+  if(cat==='psu')return psuPrice(n,r.detail);
   if(cat==='case'){let k=null;for(const [re,kk] of CASE_WORDS)if(re.test(n)){k=kk;break;}return CASE_PRICE[k||state.caseDim.preset]||CASE_PRICE.mid;}
   if(cat==='fan'||cat==='fanpos'){const fs=rowFans(r);if(!fs.length)return cat==='fanpos'?null:0;const ps=fs.map(fanRefPrice);return ps.includes(null)?null:ps.reduce((s,v)=>s+v,0);}
   return null;
@@ -6239,6 +6257,7 @@ function refSource(r){
     return PRICE_SRC['gpuChip:'+chipPriceKey(chip,v)]||null;
   }
   if(cat==='cooler'){if(r!==state.specs.find(s=>catOf(s.label)==='cooler')||state.coolerBrand==='custom')return null;return PRICE_SRC['cooler:'+state.coolerModel]||null;}
+  if((cat==='mb'||cat==='psu')&&SELF){const x=selfPrice(cat,n,r.detail);if(x)return {d:x.date,s:x.store};if(cat==='psu')return null;}
   if(cat==='mb'){const t=tidy(n);for(const [re,,src] of MB_MODEL_PRICE)if(re.test(t))return src||null;return null;}
   if(cat==='mem'){const k=memKey(n+' '+(r.detail||''));return k?PRICE_SRC['mem:'+k]||null:null;}
   if(cat==='ssd'){const k=ssdKey(n+' '+(r.detail||''));return k?PRICE_SRC['ssd:'+k]||null:null;}
@@ -6371,7 +6390,7 @@ function effPrice(r){
   const v=refPrice(r);return v==null?{v:null,kind:'none'}:{v,kind:'ref'};
 }
 const partsTotal=()=>state.specs.reduce((s,r)=>s+(effPrice(r).v||0),0);
-const priceVer=()=>PRICE_LIVE?PRICE_LIVE.date:'ref';   // which prices a BTO base was measured in (see the live price loader)
+const priceVer=()=>PRICE_LIVE?PRICE_LIVE.ver:'ref';   // which prices a BTO base was measured in (see the live price loader)
 function headerPrice(){const pr=state.pricing, t=partsTotal();return pr.base?pr.base.price+(pr.base.parts==null||(pr.base.pv||'ref')!==priceVer()?0:t-pr.base.parts):t+(pr.other||0);}
 function parseYen(t){
   const s=tidy(t).replace(/[¥,円\s]/g,'');if(!s)return null;
@@ -6603,7 +6622,7 @@ pricesReady=true;
 (async()=>{
   try{
     const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();});
-    const [pd,pm]=await Promise.all([get('../data/prices.json'),get('../data/price_map.json')]);
+    const [pd,pm,sd]=await Promise.all([get('../data/prices.json'),get('../data/price_map.json'),get('../data/self_build/prices.json').catch(()=>null)]);
     if(!pd||!Array.isArray(pd.observations)||!/^\d{4}-\d{2}-\d{2}$/.test(pd.updated||''))return;
     const cut=new Date(pd.updated+'T00:00:00Z');cut.setUTCDate(cut.getUTCDate()-21);const cutS=cut.toISOString().slice(0,10);
     // the lowest in-stock price of each part on the latest day it was in stock, up to a given day
@@ -6629,16 +6648,23 @@ pricesReady=true;
     const now=lows(pd.updated);if(!Object.keys(now).length)return;
     // a BTO price typed earlier was measured against the prices of that time: move its parts total along with the prices,
     // so only changed parts (not price movements) shift the sheet's price
+    // the version is "prices.json's day" or, with the board / supply data, "prices.json's day+self_build's day"
+    const day=/^\d{4}-\d{2}-\d{2}$/, selfOk=sd&&Array.isArray(sd.observations)&&day.test(sd.updated||'')&&pm&&pm.self&&typeof DiyPrice!=='undefined';
+    const ver=pd.updated+(selfOk?'+'+sd.updated:'');
+    const upTo=(d,a)=>({products:d.products,observations:d.observations.filter(o=>o.date<=a)}), res=l=>(l||[]).map(([re,id])=>[new RegExp(re,'i'),id]);
+    const selfAt=(a,c)=>({book:DiyPrice.derive([upTo(pd,a),upTo(sd,c)]),mb:res(pm.self.mb),psu:res(pm.self.psu),oem:(pm.self.psuOem||[]).map(x=>new RegExp(x,'i'))});
     const b=state.pricing&&state.pricing.base;let before=null;
-    if(b&&b.parts!=null&&(b.pv||'ref')!==pd.updated){
-      if(/^\d{4}-\d{2}-\d{2}$/.test(b.pv||''))use(lows(b.pv));
+    if(b&&b.parts!=null&&(b.pv||'ref')!==ver){
+      const [a,c]=(b.pv||'').split('+');
+      if(day.test(a))use(lows(a));
+      SELF=selfOk&&day.test(a)&&day.test(c||'')?selfAt(a,c):null;
       before=partsTotal();
     }
-    const n=use(now);
-    PRICE_LIVE={date:pd.updated,n};
-    if(before!=null){b.parts+=partsTotal()-before;b.pv=pd.updated;save();}
+    const n=use(now);SELF=selfOk?selfAt(pd.updated,sd.updated):null;
+    PRICE_LIVE={date:pd.updated,ver,n};
+    if(before!=null){b.parts+=partsTotal()-before;b.pv=ver;save();}
     const d=pd.updated, jd=`${+d.slice(0,4)}年${+d.slice(5,7)}月${+d.slice(8,10)}日`, shops=(pd.stores||[]).join('・')||'通販3店';
-    const basis=`CPU・グラフィックボード・CPUクーラー・ケースファン・一部のケース・メモリ(2枚組の容量ごと)・SSD(規格と容量ごと)は、価格シートの最新データ(${jd}更新)の通販${(pd.stores||[]).length||3}店(${shops})の、在庫ありだったいちばん新しい日の最安値(それより前の日の価格は使いません)、一部のマザーボードと、容量とグレードだけが書かれた電源(600W・850W・1000W のプラチナ)は2026年11月29日に確かめた販売価格`;
+    const basis=`CPU・グラフィックボード・CPUクーラー・ケースファン・一部のケース・メモリ(2枚組の容量ごと)・SSD(規格と容量ごと)は、価格シートの最新データ(${jd}更新)の通販${(pd.stores||[]).length||3}店(${shops})の、在庫ありだったいちばん新しい日の最安値(それより前の日の価格は使いません)、${selfOk?`登録のあるマザーボードと、容量とグレードだけが書かれた電源(同じかそれ以上の電源の最安値)は「BTOと自作の価格比較」と同じデータ(${+sd.updated.slice(0,4)}年${+sd.updated.slice(5,7)}月${+sd.updated.slice(8,10)}日更新)`:'一部のマザーボードと、容量とグレードだけが書かれた電源(600W・850W・1000W のプラチナ)は2026年11月29日に確かめた販売価格'}`;
     const b1=$('price-basis'), b2=$('price-basis2');
     if(b1)b1.textContent=`目安は、${basis}、そのほかは2026年9月下旬の秋葉原の最安値・実売価格をもとにしています。`;
     if(b2)b2.textContent=`目安の価格は、${basis}、そのほかは2026年9月下旬時点の秋葉原の最安値・実売価格をもとにしており、現在の販売価格とは異なる場合があります。`;

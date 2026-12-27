@@ -7,10 +7,14 @@
 - シート(pc-sheet/index.html)に登録されたCPU・グラボ・CPUクーラー・ファン・ケースと、メモリ(2枚組を規格・合計容量で)と、
   価格データの製品名を照らし合わせます。名前が完全に一致したものだけを結びつけます(推測で結びつけない)。
 - シートは開いたときに prices.json と price_map.json を読み、最新の「在庫ありの最安値」を目安の価格に使います。
+- マザーボードと電源は、「BTOと自作の価格比較」と同じデータ(data/self_build/prices.json)と同じ決め方(assets/diy-price.js)で決めます。
+  名前と製品の対応は make_compare.py の EXACT をそのまま書き出すので、ボードを足すときは EXACT に1行足して、このスクリプトを実行します。
 - 価格データやシートのパーツを増やしたら、このスクリプトを実行し直します(価格の自動更新でも実行されます)。
 """
 import json, re, sys
 from pathlib import Path
+
+from make_compare import EXACT
 
 ROOT = Path(__file__).resolve().parent.parent
 SHEET = ROOT / 'pc-sheet' / 'index.html'
@@ -28,6 +32,9 @@ CHIP_TEXT = {v: k for k, v in CHIPS.items()}
 CASE_MODELS = {  # 価格データの型番 → シートのケースのキー
     'H500G2-KGNN-S00': 'haf2500', 'CC-H52FB-01': 'h5flow24', 'CA-1Q9-00S1WN-00': 's100tg',
 }
+
+# メーカー名があっても単体で売っていない電源(BTO用)。型番の分からない電源と同じく、ワット数とグレードで決める
+PSU_OEM = [r'CWT\s*GPW']
 
 
 def words(t):
@@ -103,8 +110,11 @@ def main():
         if key is None and cat not in ('SSD', 'メモリ'):
             miss.setdefault(cat, []).append(name)
 
+    out['self'] = {'source': 'data/self_build/prices.json',
+                   'mb': [[rx, pid] for c, rx, pid, _ in EXACT if c == 'マザーボード'],
+                   'psu': [[rx, pid] for c, rx, pid, _ in EXACT if c == '電源'], 'psuOem': PSU_OEM}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    n = {k: len(v) for k, v in out.items() if isinstance(v, dict)}
+    n = {k: len(v) for k, v in out.items() if isinstance(v, dict) and k != 'self'}
     print('結びつけた数:', n)
     for cat, names in miss.items():
         print(f'シートにない/名前が一致しない {cat}: {len(names)}件', '、'.join(names[:8]) + ('…' if len(names) > 8 else ''))

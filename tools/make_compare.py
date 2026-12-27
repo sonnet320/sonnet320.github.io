@@ -88,17 +88,19 @@ COOLER_ALIAS = [
 ]
 # 型番の書いていない空冷:価格データにある 120mm シングルタワーのどれか(一番安いもの)を相当品とする
 AIR_BASIC = ['DeepCool AK400', 'PCCOOLER CPS RT400', 'Thermalright Assassin X 120 Refined SE', 'DeepCool AG400 G2']
+# マザーボードと電源の行は、PC構成シートの目安の価格にも使う(make_price_map.py が data/price_map.json に書き出し、シートが JavaScript の正規表現として読む)
 # BTOの書き方 → 指定品の製品ID(マザーボード・電源・ケース・クーラーで、価格データの名前と書き方が違うもの)
 EXACT = [
-    ('マザーボード', r'ASRock製\s*B850|B850\s*Rock\s*WiFi', 'mb-asrock-b850-rock-wifi7', 'ASRock B850 Rock WiFi7'),   # FRONTIER AB850 のボード(運営者の確認、2026-12-19)
-    ('マザーボード', r'PRO\s*B860-S01|MSI製\s*B860|B860\s*GAMING\s*PLUS\s*WIFI', 'mb-msi-b860-gaming-plus-wifi', 'MSI B860 GAMING PLUS WIFI'),   # FRONTIER の Intel 機のボードは MSI PRO B860-S01 WIFI(販売ページの表記、2026-12-20)。市販されていないので、M.2(5.0 x4・4.0 x4・4.0 x2)・PCIe・5GbE の構成が同じ B860 GAMING PLUS WIFI で比べる。同じ構成の PRO B860-P WIFI は 12/20 に3店とも在庫なし
-    ('マザーボード', r'B550M\s*WiFi', 'mb-asrock-b550m-wifi', 'ASRock B550M WiFi'),
-    ('マザーボード', r'PRIME\s*B550M-A\s*WIFI\s*II', 'mb-asus-prime-b550m-a-wifi-ii', 'ASUS PRIME B550M-A WIFI II'),
-    ('マザーボード', r'B650M\s*Pro\s*X3D\s*WiFi', 'mb-asrock-b650m-pro-x3d-wifi', 'ASRock B650M Pro X3D WiFi'),
-    ('マザーボード', r'TUF\s*GAMING\s*B850-?PLUS\s*WIFI', 'mb-asus-tuf-gaming-b850-plus-wifi', 'ASUS TUF GAMING B850-PLUS WIFI'),
-    ('マザーボード', r'B650\s*GAMING\s*PLUS\s*WIFI', 'mb-msi-b650-gaming-plus-wifi', 'MSI B650 GAMING PLUS WIFI'),
-    ('マザーボード', r'B550\s*GAMING\s*PLUS', 'mb-msi-mpg-b550-gaming-plus', 'MSI MPG B550 GAMING PLUS'),
-    ('マザーボード', r'B850M\s*Rock\s*WiFi', 'mb-asrock-b850m-rock-wifi', 'ASRock B850M Rock WIFI'),
+    ('マザーボード', r'ASRock製\s*B850(?![A-Z0-9])|B850\s*Rock[\s-]*Wi-?Fi', 'mb-asrock-b850-rock-wifi7', 'ASRock B850 Rock WiFi7'),   # FRONTIER AB850 のボード(運営者の確認、2026-12-19)
+    ('マザーボード', r'PRO\s*B860-S01|MSI製\s*B860(?![A-Z0-9])|B860\s*GAMING\s*PLUS[\s-]*Wi-?Fi', 'mb-msi-b860-gaming-plus-wifi', 'MSI B860 GAMING PLUS WIFI'),   # FRONTIER の Intel 機のボードは MSI PRO B860-S01 WIFI(販売ページの表記、2026-12-20)。市販されていないので、M.2(5.0 x4・4.0 x4・4.0 x2)・PCIe・5GbE の構成が同じ B860 GAMING PLUS WIFI で比べる。同じ構成の PRO B860-P WIFI は 12/20 に3店とも在庫なし
+    ('マザーボード', r'ASRock\s*B550M[\s-]*Wi-?Fi|^B550M[\s-]*Wi-?Fi', 'mb-asrock-b550m-wifi', 'ASRock B550M WiFi'),
+    ('マザーボード', r'PRIME\s*B550M-A[\s-]*Wi-?Fi\s*II', 'mb-asus-prime-b550m-a-wifi-ii', 'ASUS PRIME B550M-A WIFI II'),
+    ('マザーボード', r'B650M\s*Pro\s*X3D[\s-]*Wi-?Fi', 'mb-asrock-b650m-pro-x3d-wifi', 'ASRock B650M Pro X3D WiFi'),
+    ('マザーボード', r'TUF\s*GAMING\s*B850-?PLUS[\s-]*Wi-?Fi', 'mb-asus-tuf-gaming-b850-plus-wifi', 'ASUS TUF GAMING B850-PLUS WIFI'),
+    ('マザーボード', r'B650\s*GAMING\s*PLUS[\s-]*Wi-?Fi', 'mb-msi-b650-gaming-plus-wifi', 'MSI B650 GAMING PLUS WIFI'),
+    ('マザーボード', r'B550\s*GAMING\s*PLUS(?![\s-]*Wi-?Fi)', 'mb-msi-mpg-b550-gaming-plus', 'MSI MPG B550 GAMING PLUS'),
+    ('マザーボード', r'B550-?A\s*PRO', 'mb-msi-b550-a-pro', 'MSI B550-A PRO'),
+    ('マザーボード', r'B850M\s*Rock[\s-]*Wi-?Fi', 'mb-asrock-b850m-rock-wifi', 'ASRock B850M Rock WIFI'),
     ('電源', r'CGRBA-?650', 'psu-cougar-cgrba-650', 'Cougar CGRBA650(650W 80PLUS BRONZE)'),
     ('電源', r'CGRVG-?750', 'psu-cougar-cgrvg-750', 'Cougar CGRVG-750(750W 80PLUS BRONZE)'),
     ('電源', r'GR\s*850|GDN-?850', 'psu-cougar-gr-850', 'COUGAR GR 850(CGR GDN-850、850W 80PLUS GOLD)'),
