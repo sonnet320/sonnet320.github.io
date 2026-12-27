@@ -28,16 +28,19 @@ frame.addEventListener('load',()=>send('request-height'));
 if('IntersectionObserver'in window)new IntersectionObserver(entries=>{send('visibility',{visible:entries[0].isIntersecting});},{rootMargin:'200px'}).observe(frame);
 function displayLink(id,url,label){const a=$(id),u=safeURL(url);a.hidden=!url||!u;if(u){a.href=u.href;if(label)a.textContent=label;}}
 function tierOf(p){if(Number.isFinite(p.price)&&p.price>0)return p.price<=200000?'20':p.price<=300000?'30':p.price<=400000?'40':'plus';return String(p.tier);}
+/* sold out (config.json の soldOut に確認した日付): the card and the result say so; the date is shown because stock can come back */
+const soldOutText=p=>/^\d{4}-\d{2}-\d{2}$/.test(p.soldOut||'')?'在庫切れ('+p.soldOut+' 確認)':'';
 function renderCards(){
   const list=$('product-list');list.replaceChildren();
   const products=config.products.filter(p=>currentTier==='all'||tierOf(p)===currentTier);
   $('card-count').textContent=products.length+'件の構成'+(products.every(p=>p.sample)?' · 表示サンプル':'');
   for(const p of products){
-    const b=node('button','product-card');b.type='button';b.dataset.id=p.id;b.setAttribute('aria-pressed',String(selected?.id===p.id));
-    b.setAttribute('aria-label',p.name+'の計算結果を見る');
-    const top=node('div','card-top');top.append(node('span','tier-badge tier-'+tierOf(p),tiers[tierOf(p)]||'価格未登録'),node('span','sample-label',p.sample?p.model:p.pr?'PR':''));b.append(top,node('h3','',p.name),node('p','card-shop',p.shop+(p.sample?'':' · '+p.model)));
+    const out=soldOutText(p),b=node('button','product-card'+(out?' sold-out':''));b.type='button';b.dataset.id=p.id;b.setAttribute('aria-pressed',String(selected?.id===p.id));
+    b.setAttribute('aria-label',p.name+(out?'('+out+')':'')+'の計算結果を見る');
+    const top=node('div','card-top');top.append(node('span','tier-badge tier-'+tierOf(p),tiers[tierOf(p)]||'価格未登録'),node('span','sample-label',p.sample?p.model:p.pr?'PR':''));if(out)top.lastChild.before(node('span','soldout-badge','在庫切れ'));b.append(top,node('h3','',p.name),node('p','card-shop',p.shop+(p.sample?'':' · '+p.model)));
     const dl=node('dl','card-specs');for(const [k,v]of [['CPU',p.cpu],['GPU',p.gpu],['RAM',p.memory],['SSD',p.ssd]])dl.append(node('dt','',k),node('dd','',v));b.append(dl);
     const bottom=node('div','card-bottom');bottom.append(node('span','price',p.price?'¥'+p.price.toLocaleString('ja-JP'):'価格未登録'),node('span','select-label',selected?.id===p.id?'選択中':'結果を見る'));b.append(bottom);
+    if(out)b.append(node('p','soldout-note',out+'。再入荷したときに、価格や構成が変わることがあります。'));
     // a price that went up: the earlier price under the current one
     if(p.price&&p.priceBefore>0&&p.priceBefore<p.price)b.append(node('p','price-before','値上がり前 ¥'+p.priceBefore.toLocaleString('ja-JP')+(p.priceBeforeDate?'('+p.priceBeforeDate+'時点)':'')));
     if(p.price&&p.priceDate)b.append(node('p','price-date',p.priceDate+'時点・'+(p.priceTaxConfirmed===false?'税込区分未確認':'税込')+(p.priceNote?' · '+p.priceNote:'')));
@@ -49,7 +52,7 @@ function renderCards(){
 function showTemp(id,value){const n=$(id);n.replaceChildren();if(Number.isFinite(value))n.append(document.createTextNode(value.toFixed(1)),node('small','','°C'));else n.textContent='—';}
 async function selectProduct(p){
   selected=p;document.querySelector('.saved-tag').textContent='冷却結果は未計算';const seq=++resultSequence;renderCards();$('result-title').textContent=p.name;
-  $('result-subtitle').textContent=p.cpu+' / '+p.gpu;
+  $('result-subtitle').textContent=p.cpu+' / '+p.gpu+(soldOutText(p)?' · '+soldOutText(p):'');
   $('result-error').hidden=true;$('result-image').hidden=true;$('result-placeholder').hidden=false;$('result-placeholder').textContent='計算結果を読み込み中';
   ['temp-cpu','temp-gpu','temp-vrm','result-grade'].forEach(id=>$(id).textContent='—');$('result-conditions').replaceChildren();
   $('load-build').disabled=!sheetReady||loadingBuild||!canLoadBuild(p);$('load-build').textContent=canLoadBuild(p)?'上のシートで詳しく見る':'構成データがありません';$('load-status').textContent='';
