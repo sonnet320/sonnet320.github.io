@@ -167,6 +167,7 @@ body.rec{cursor:none}
   <div id="list"></div>
 </section>
 
+<script src="../assets/diy-price.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -362,19 +363,13 @@ function caseOnly(){
   const bg=on?getComputedStyle(d.querySelector('#stage')).backgroundColor:'';if($('screen').style.background!==bg)$('screen').style.background=$('sheet').style.background=bg;
   showInfo();
 }
-/* 自作の合計:「BTOと自作の価格比較」(compare-sheet)の derive・pick・total と同じ決め方(手入力の価格は使わない) */
+/* 自作の合計:決め方は assets/diy-price.js(「BTOと自作の価格比較」のページと同じ。手入力の価格は使わない) */
 let CMPD=null;
 async function loadCompare(){
   const get=u=>fetch(root+u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
   const [c,...sets]=await Promise.all(['data/self_build/compare.json','data/prices.json','data/self_build/prices.json'].map(get));if(!c)return;
-  const prod={},obs=[];for(const d of sets)if(d){for(const p of d.products)prod[p.id]={days:{}};obs.push(...d.observations);}
-  let last='';for(const o of obs){if(o.date>last)last=o.date;if(prod[o.id])(prod[o.id].days[o.date]=prod[o.id].days[o.date]||[]).push(o);}
-  const tLast=new Date(last).getTime(),best=os=>os.filter(o=>o.status==='購入可'&&o.price).reduce((a,o)=>!a||o.price<a.price?o:a,null);
-  for(const id in prod){const p=prod[id],ds=Object.keys(p.days).sort().reverse();p.now=p.old=null;
-    for(const d of ds){if(!p.days[d].some(o=>o.status!=='未確認'))continue;if(tLast-new Date(d).getTime()>21*864e5)break;p.now=best(p.days[d]);break;}
-    for(const d of ds){const b=best(p.days[d]);if(b){p.old=b;break;}}}
-  const price=slot=>{if(!slot)return null;if(slot.fixed!=null)return slot.fixed;for(const k of ['now','old']){const v=slot.ids.map(id=>prod[id]&&prod[id][k]).filter(Boolean).map(o=>o.price);if(v.length)return Math.min(...v);}return null;};
-  CMPD={last,btos:new Map(c.btos.map(b=>{const ps=b.parts.map(x=>price(c.slots[x.slot]));return [b.id,{b,pay:b.price?b.price+(b.options||[]).reduce((a,o)=>a+o.price,0):null,diy:ps.some(x=>x==null)?null:ps.reduce((a,x)=>a+x,0)}];}))};
+  const book=DiyPrice.derive(sets);
+  CMPD={last:book.last,btos:new Map(c.btos.map(b=>{const t=DiyPrice.total(b,c.slots,book);return [b.id,{b,pay:DiyPrice.btoPrice(b),diy:t.miss.length?null:t.sum}];}))};
 }
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=n=>Math.round(n).toLocaleString('ja-JP'), jday=d=>{const m=/^\d+-(\d+)-(\d+)$/.exec(d||'');return m?`${+m[1]}月${+m[2]}日`:'';};

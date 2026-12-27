@@ -52,6 +52,7 @@ YouTubeチャンネル「そねっとの趣味部屋」の Web ツールです�
 
 - GPT が調べた価格の CSV は、`data/incoming/` に直接置かず、Claude が手元で変換して(載せない店舗の行を消してから)`data/prices.json` と `data/prices_long.csv` を作り直し、PR にします(手順は `data/incoming/README.md`)。
 - PC構成シートの目安の価格も、開いたときに `data/prices.json` の最新の在庫ありの最安値を読みます。部品の対応は `data/price_map.json`(`tools/make_price_map.py` が作る)で、価格の自動更新のたびに作り直されます。シートに部品を追加したときは、このスクリプトを実行し直します。
+- マザーボードと電源の目安は、「BTOと自作の価格比較」と同じ `data/self_build/prices.json` から決めます。自作の合計などの決め方は `assets/diy-price.js` の1か所にあります。
 - 価格グラフに使うのは購入可能価格(在庫あり)だけです。
 
 ## 注意

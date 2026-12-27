@@ -556,5 +556,67 @@
   "ssd-mz-vap2t0b-it": "Gen5-2TB",
   "ssd-zp1000gm3a004": "Gen5-1TB",
   "ssd-zp2000gm3a004": "Gen5-2TB"
+ },
+ "self": {
+  "source": "data/self_build/prices.json",
+  "mb": [
+   [
+    "ASRock製\\s*B850(?![A-Z0-9])|B850\\s*Rock[\\s-]*Wi-?Fi",
+    "mb-asrock-b850-rock-wifi7"
+   ],
+   [
+    "PRO\\s*B860-S01|MSI製\\s*B860(?![A-Z0-9])|B860\\s*GAMING\\s*PLUS[\\s-]*Wi-?Fi",
+    "mb-msi-b860-gaming-plus-wifi"
+   ],
+   [
+    "ASRock\\s*B550M[\\s-]*Wi-?Fi|^B550M[\\s-]*Wi-?Fi",
+    "mb-asrock-b550m-wifi"
+   ],
+   [
+    "PRIME\\s*B550M-A[\\s-]*Wi-?Fi\\s*II",
+    "mb-asus-prime-b550m-a-wifi-ii"
+   ],
+   [
+    "B650M\\s*Pro\\s*X3D[\\s-]*Wi-?Fi",
+    "mb-asrock-b650m-pro-x3d-wifi"
+   ],
+   [
+    "TUF\\s*GAMING\\s*B850-?PLUS[\\s-]*Wi-?Fi",
+    "mb-asus-tuf-gaming-b850-plus-wifi"
+   ],
+   [
+    "B650\\s*GAMING\\s*PLUS[\\s-]*Wi-?Fi",
+    "mb-msi-b650-gaming-plus-wifi"
+   ],
+   [
+    "B550\\s*GAMING\\s*PLUS(?![\\s-]*Wi-?Fi)",
+    "mb-msi-mpg-b550-gaming-plus"
+   ],
+   [
+    "B550-?A\\s*PRO",
+    "mb-msi-b550-a-pro"
+   ],
+   [
+    "B850M\\s*Rock[\\s-]*Wi-?Fi",
+    "mb-asrock-b850m-rock-wifi"
+   ]
+  ],
+  "psu": [
+   [
+    "CGRBA-?650",
+    "psu-cougar-cgrba-650"
+   ],
+   [
+    "CGRVG-?750",
+    "psu-cougar-cgrvg-750"
+   ],
+   [
+    "GR\\s*850|GDN-?850",
+    "psu-cougar-gr-850"
+   ]
+  ],
+  "psuOem": [
+   "CWT\\s*GPW"
+  ]
  }
 }
