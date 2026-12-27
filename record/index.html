@@ -27,6 +27,29 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 #notes.toLeft img{transform:translateX(-1215px)}   /* 左右に分けてシートが右のときは、注釈を左下(Webの上)に出す */
 #media{background:transparent}
 #media.on{background:var(--bg)}
+/* 「シートだけ」のときの左右の情報(左:BTOと自作の価格/右:パーツ構成) */
+#info{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;color:#141C28}
+#info.on{opacity:1}
+#info-l,#info-r{position:absolute;top:0;width:460px;height:1080px;background:#F9FAFC;overflow:hidden}
+#info-l{left:0;border-right:2px solid #D5DBE3;padding:56px 36px 0 48px}
+#info-r{right:0;border-left:2px solid #D5DBE3;padding:44px 40px 0 36px}
+#info .sh{font-size:25px;color:#5A6675}
+#info .a{font-size:32px;font-weight:700;margin-top:10px;white-space:nowrap}
+#info .n{font-size:66px;font-weight:700;line-height:1.15;margin-bottom:34px;white-space:nowrap}
+#info .pr{border-top:3px solid #141C28;padding:18px 0 22px}
+#info .pr span,#info .df span{display:block;font-size:28px;font-weight:700}
+#info .pr b,#info .df b{display:block;font-size:72px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#info .df b{font-size:58px}
+#info b small{font-size:31px;margin-left:4px}
+#info em{display:block;font-style:normal;font-size:20px;color:#5A6675;line-height:1.4}
+#info .pr.x{color:#5A6675}
+#info .df{background:#0B6E86;color:#fff;padding:18px 22px 22px;margin-top:2px}
+#info .df.diy{background:#B8463A}
+#info .q{font-size:20px;color:#5A6675;line-height:1.55;margin:22px 0 0}
+#info .h{font-size:30px;font-weight:700;padding-bottom:12px;border-bottom:3px solid #141C28}
+#info .i{padding:9px 0 10px;border-bottom:1px solid #D5DBE3}
+#info .i span{display:block;font-size:20px;color:#5A6675;line-height:1.35}
+#info .i b{display:block;font-size:27px;line-height:1.28}
 .ring{position:absolute;border:6px solid var(--hot);border-radius:14px;box-shadow:0 0 0 6px rgba(203,93,80,.18),0 0 24px rgba(203,93,80,.45);opacity:0;transition:opacity .3s;animation:pulse 1.4s ease-in-out infinite}
 .ring.on{opacity:1}
 @keyframes pulse{50%{box-shadow:0 0 0 12px rgba(203,93,80,.10),0 0 32px rgba(203,93,80,.55)}}
@@ -57,6 +80,7 @@ body.rec{cursor:none}
   <iframe id="site" title="サイトのおすすめBTO" tabindex="-1"></iframe>
   <iframe id="sheet" title="PC構成シート" tabindex="-1"></iframe>
   <div id="webblank"></div>
+  <div id="info" aria-hidden="true"><div id="info-l"></div><div id="info-r"></div></div>
   <div class="layer" id="rings"></div>
   <div class="layer" id="notes"></div>
   <div class="layer" id="mbs"></div>
@@ -87,7 +111,7 @@ body.rec{cursor:none}
     <label><input type="radio" name="lay" value="split" checked> 左右に分ける</label>
     <label><input type="radio" name="lay" value="full"> シートだけ</label>
   </div>
-  <div class="row"><label>シートの映し方 <select id="zoom"><option value="case">図と温度(大きく)</option><option value="stage">シート全体(構成表も)</option></select></label></div>
+  <div class="row"><label>シートの映し方 <select id="zoom"><option value="case">図と温度(「シートだけ」では左右に価格とパーツ構成)</option><option value="stage">シート全体(構成表も)</option></select></label></div>
   <p class="muted">映す範囲は全部の機種で同じです(台本の「図を大きく」に関係なく、ここで選んだ大きさにそろえます)。</p>
   <div class="row"><label><input type="checkbox" id="camon" checked> 話に合わせてゆっくり寄る(温度を言うときは温度の欄へ、ケースや冷え方の話ではケースの図へ)</label></div>
   <label class="muted">機種の切り替えを早める <span id="leadv"></span></label><input type="range" id="lead" min="0" max="5" step="0.5" value="1.5">
@@ -298,7 +322,7 @@ async function loadProduct(id){
 }
 async function loadProduct2(id){
   const p=config.products.find(x=>x.id===id);if(!p)return;
-  const data=await preset(p);S.__p=data;
+  const data=await preset(p);presetData.set(id,data);S.__p=data;
   // 3Dのまま機種を変える:websiteImport は3Dを止めて作り直すので(切り替えのたびにGPUを作り直すと止まりやすい)、
   // 3Dの計算はそのまま残して、新しい構成で続きを計算させる
   await withTimeout(ev(`(async()=>{
@@ -323,14 +347,85 @@ let tf={s:1,x:0,y:0};
 let camOn='all',camPush=0,camAt=0;
 const CAM={temp:1.55,case:1.22,push:1.1};   // 寄る倍率(全体を映す大きさに対して)。case はさらに push 倍までゆっくり寄り続ける
 function chipOf(id){const b=S.document.querySelector(id);return b&&b.closest('.chip');}
+/* 「シートだけ」+「図と温度」:真ん中に図と温度、左に「BTOで買う・自作する」の価格、右にパーツ構成を出す。
+   シートの構成表は隠し、図の列の幅を真ん中の窓(INFO_W)に合わせる。
+   注釈を右下に重ねる動画では左右の情報は出さず、構成表と枠だけを消す(注釈の場所を空けるため) */
+const INFO_W=460;   // 左右の情報の幅
+let infoCol=720,infoTry=0;   // シートの図の列の幅。真ん中の窓と同じ縦横の比になるように、高さを測って決める(applyView)
+const caseMode=()=>LAY.mode==='full'&&LAY.zoom!=='stage', hasNotes=()=>!!(TL&&TL.note.length&&LAY.notes!==false), infoOn=()=>caseMode()&&!hasNotes();
+function caseOnly(){
+  const on=caseMode(),d=S.document;
+  let st=d.getElementById('shuroku-case-only');if(!st){st=d.createElement('style');st.id='shuroku-case-only';d.head.appendChild(st);}
+  const css=!on?'':'html,body{background:var(--stage)!important}#stage{border-color:transparent!important;box-shadow:none!important}#stage .specs{visibility:hidden!important}#stage .case{border-left-color:transparent!important}'
+    +(infoOn()?'@media (min-width:900px){#stage .stage-inner{grid-template-columns:minmax(0,1fr) '+infoCol+'px!important}#stage .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important}}':'');
+  if(st.textContent!==css)st.textContent=css;
+  const bg=on?getComputedStyle(d.querySelector('#stage')).backgroundColor:'';if($('screen').style.background!==bg)$('screen').style.background=$('sheet').style.background=bg;
+  showInfo();
+}
+/* 自作の合計:「BTOと自作の価格比較」(compare-sheet)の derive・pick・total と同じ決め方(手入力の価格は使わない) */
+let CMPD=null;
+async function loadCompare(){
+  const get=u=>fetch(root+u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const [c,...sets]=await Promise.all(['data/self_build/compare.json','data/prices.json','data/self_build/prices.json'].map(get));if(!c)return;
+  const prod={},obs=[];for(const d of sets)if(d){for(const p of d.products)prod[p.id]={days:{}};obs.push(...d.observations);}
+  let last='';for(const o of obs){if(o.date>last)last=o.date;if(prod[o.id])(prod[o.id].days[o.date]=prod[o.id].days[o.date]||[]).push(o);}
+  const tLast=new Date(last).getTime(),best=os=>os.filter(o=>o.status==='購入可'&&o.price).reduce((a,o)=>!a||o.price<a.price?o:a,null);
+  for(const id in prod){const p=prod[id],ds=Object.keys(p.days).sort().reverse();p.now=p.old=null;
+    for(const d of ds){if(!p.days[d].some(o=>o.status!=='未確認'))continue;if(tLast-new Date(d).getTime()>21*864e5)break;p.now=best(p.days[d]);break;}
+    for(const d of ds){const b=best(p.days[d]);if(b){p.old=b;break;}}}
+  const price=slot=>{if(!slot)return null;if(slot.fixed!=null)return slot.fixed;for(const k of ['now','old']){const v=slot.ids.map(id=>prod[id]&&prod[id][k]).filter(Boolean).map(o=>o.price);if(v.length)return Math.min(...v);}return null;};
+  CMPD={last,btos:new Map(c.btos.map(b=>{const ps=b.parts.map(x=>price(c.slots[x.slot]));return [b.id,{b,pay:b.price?b.price+(b.options||[]).reduce((a,o)=>a+o.price,0):null,diy:ps.some(x=>x==null)?null:ps.reduce((a,x)=>a+x,0)}];}))};
+}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=n=>Math.round(n).toLocaleString('ja-JP'), jday=d=>{const m=/^\d+-(\d+)-(\d+)$/.exec(d||'');return m?`${+m[1]}月${+m[2]}日`:'';};
+const splitName=t=>{const m=/^([^((]+?)\s*[((](.*)[))]?$/.exec(t||'');return m?[m[1],m[2].replace(/[))]$/,'')]:[t||'',''];};   // 「名前(補足)」を2行に分ける
+function partRows(id,e,p){
+  const specs=((presetData.get(id)||{}).state?.specs)||[],rows=[],of=re=>specs.find(s=>re.test(s.label||''));
+  const short={'クーラー':t=>t.replace(/^PCCOOLER\s+/i,''),'グラボ':t=>t.replace(/(GeForce|Radeon)\s+(?=G?R?TX|RX)/i,''),'SSD':t=>t.replace(/\s*M\.2 NVMe SSD\s*/,' NVMe ').trim()};   // 幅に収まるように、決まった言葉だけ短くする
+  const add=(k,name,sub)=>{if(name)rows.push([k,name,sub||'']);};
+  const W=c=>e&&(e.b.parts.find(x=>x.category===c)||{}).written;
+  for(const [k,c,re] of [['CPU','CPU',/^CPU$/],['クーラー','CPUクーラー',/クーラー/],['グラボ','GPU',/GPU|グラ/],['メモリ','メモリ',/メモリ/],['SSD','SSD',/SSD|ストレージ/],['マザーボード','マザーボード',/マザ/],['電源','電源',/電源/],['ケース','ケース',/^ケース$/]]){
+    if(k==='クーラー'&&p.coolerOption){const sp=of(re);add(k,short[k](splitName(p.coolerOption.name)[0]),`+${num(p.coolerOption.price)}円で変更${sp?`(標準は${splitName(sp.name)[0]})`:''}\n3Dの計算は標準のクーラー`);continue;}
+    const s=of(re),[n,d]=splitName(k==='メモリ'||k==='SSD'||!W(c)?(s?s.name:W(c)):W(c));let [N,D]=[(short[k]||(t=>t))(n),d];
+    if(k==='電源'){const m=/^(.*?\d{3,4}W)\s*(?:ATX\s*)?(80PLUS.*)$/.exec(N);if(m){N=m[1];D=m[2];}}
+    if(k==='ケース'||k==='マザーボード'||(k==='グラボ'&&!/RTX|RX/.test(D)))D='';   // 大きさや規格は、図とシートで分かるので省く
+    if(k==='メモリ'&&/メモリが倍/.test(W(c)||''))D+='(「メモリが倍」を選択)';
+    add(k,N,D);
+  }
+  const fans=specs.filter(s=>/ファン/.test(s.label||''));
+  if(fans.length){const t=fans.map(f=>{const m=/[((]((?:前面|背面|天面|底面|側面)[^))]*)[))]/.exec(f.name);return m?m[1]:(f.label.replace('ファン','')+splitName(f.name)[0].replace(/^\s*120mm\s*/,''));}).join('・');add('ケースファン',t+(fans.some(f=>/GHL.*仮定/.test(f.name))?'(想定)':''));}
+  return rows;
+}
+const presetData=new Map();let infoKey='';
+function showInfo(){
+  const box=$('info'),on=infoOn()&&!!loadedProduct;box.classList.toggle('on',on);if(!on)return;
+  const id=loadedProduct,key=id+(CMPD?1:0)+(presetData.has(id)?1:0);if(key===infoKey)return;infoKey=key;
+  const p=config.products.find(x=>x.id===id);if(!p)return;
+  const e=CMPD&&CMPD.btos.get(id),pay=e?e.pay:p.price,diy=e?e.diy:null,diff=pay&&diy?pay-diy:null,bto=diff==null||diff<=0;
+  const mm=/^(.*?)[\/\s-]*((?:WS\d+|CP\d+|[A-Z0-9]*\d{4,}))(?:\/[A-Z]+)?$/i.exec(p.model||''),big=mm?mm[2]:p.model,small=mm?mm[1].replace(/[\/\s-]+$/,''):'';
+  const ship=e&&(e.b.options||[]).some(o=>o.kind==='shipping'&&o.price>0),cool=e&&(e.b.options||[]).some(o=>o.kind!=='shipping');
+  const terms='税込'+(ship&&cool?'・送料とクーラー変更込み':ship?'・送料込み':cool?'・クーラー変更込み':'の支払額');
+  const br=t=>esc(t).replace(/\n/g,'<br>');
+  $('info-l').innerHTML=`<div class="sh">${esc(p.shop)}</div><div class="a">${esc(small)}</div><div class="n">${esc(big)}</div>
+    <div class="pr${bto?'':' x'}"><span>BTOで買う</span><b>${pay?num(pay):'—'}<small>円</small></b><em>${terms}</em></div>`
+    +(diy?`<div class="pr${bto?' x':''}"><span>自作する</span><b>${num(diy)}<small>円</small></b><em>同じような部品で計算</em></div>
+    <div class="df${bto?'':' diy'}"><span>${diff===0?'価格は同じ':bto?'BTOのほうが':'自作のほうが'}</span>${diff?`<b>${num(Math.abs(diff))}<small>円安い</small></b>`:''}</div>`:'')
+    +`<p class="q">${e&&e.b.priceDate?`BTOは${jday(e.b.priceDate)}`:''}${diy?`、自作の部品は<br>${jday(CMPD.last)}までに確認した価格です。`:'に確認した価格です。'}</p>`;
+  $('info-r').innerHTML='<div class="w"><div class="h">パーツ構成</div>'+partRows(id,e,p).map(([k,n,d])=>`<div class="i"><span>${esc(k)}</span><b>${br(n)}</b>${d?`<em>${br(d)}</em>`:''}</div>`).join('')+'</div>';
+  for(const el of $('info').querySelectorAll('.n,.a')){el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth&&f>24){f-=2;el.style.fontSize=f+'px';}}
+  for(const b of $('info-r').querySelectorAll('.i b')){b.style.whiteSpace='nowrap';let f=27;while(b.scrollWidth>b.clientWidth&&f>22)b.style.fontSize=(--f)+'px';if(b.scrollWidth>b.clientWidth){b.style.whiteSpace='';b.style.fontSize='25px';}}   // 少し小さくすれば1行に入る名前は、1行にする
+  const w=$('info-r').firstElementChild,h=w.offsetHeight;if(h>1000){const z=1000/h;w.style.width=(100/z)+'%';w.style.transformOrigin='0 0';w.style.transform=`scale(${z.toFixed(3)})`;}   // 項目が多いときは、少し縮めて収める
+}
 function applyView(){
   if(!S||switching)return;   // 機種を切り替えている途中は、レイアウトが一瞬変わるので枠を動かさない
+  caseOnly();
   // 映す範囲は全部の機種で同じにする:「図と温度」= 右側の列(上のバッジ・図・温度・注意書き)、「シート全体」= 構成表も含めた全体
   let r=LAY.zoom==='stage'?rectIn('#stage'):(rectIn('#stage .case')||rectIn('#cbox'));
   if(!r||!r.w||!r.h)return;
+  if(infoOn()&&infoTry<4){const c=Math.min(900,Math.max(560,Math.round((r.h+32)*(W-INFO_W*2)/H-32)));if(Math.abs(c-infoCol)>8){infoTry++;infoCol=c;caseOnly();r=rectIn('#stage .case')||r;}}
   const pad=16;r={x:r.x-pad,y:r.y-pad,w:r.w+pad*2,h:r.h+pad*2};
   const SR=sheetRect();
-  const area=LAY.mode==='split'?SR:(cur.left?{x:0,y:0,w:W*0.655,h:H}:{x:0,y:0,w:W,h:H});   // シートだけのときは、注釈(右下)のあいだシートを左に寄せる
+  const area=LAY.mode==='split'?SR:(cur.left?{x:0,y:0,w:W*0.655,h:H}:infoOn()?{x:INFO_W,y:0,w:W-INFO_W*2,h:H}:{x:0,y:0,w:W,h:H});   // シートだけのときは、注釈(右下)のあいだシートを左に寄せる
   let s=Math.min(area.w/r.w,area.h/r.h),cx=r.x+r.w/2,cy=r.y+r.h/2;
   let f=null,z=1;
   if(camOn==='temp'){const a=chipOf('#m-ctemp'),b=chipOf('#m-gtemp');f=union(a&&rectIn(a),b&&rectIn(b));z=CAM.temp;}
@@ -425,10 +520,10 @@ function syncLayUI(){
   $('side').value=LAY.side;$('webview').value=LAY.webview;$('zoom').value=LAY.zoom||'case';$('camon').checked=LAY.cam!==false;$('lead').value=LAY.lead??1.5;$('leadv').textContent=(LAY.lead??1.5)+'秒';$('notesrec').checked=LAY.notes!==false;$('notes').style.visibility=LAY.notes===false?'hidden':'';$('mbrec').checked=LAY.mbs!==false;$('mbs').style.visibility=LAY.mbs===false?'hidden':'';$('ratio').value=LAY.ratio;$('webz').value=LAY.webz;
   $('ratiov').textContent=LAY.ratio+'%';$('webzv').textContent=LAY.webz+'%';
 }
-document.querySelectorAll('input[name=lay]').forEach(r=>r.onchange=()=>{LAY.mode=r.value;saveLay();syncLayUI();layoutSite();});
+document.querySelectorAll('input[name=lay]').forEach(r=>r.onchange=()=>{LAY.mode=r.value;infoTry=0;saveLay();syncLayUI();layoutSite();});
 $('lead').oninput=()=>{LAY.lead=+$('lead').value;saveLay();syncLayUI();};
 $('camon').onchange=()=>{LAY.cam=$('camon').checked;saveLay();};
-$('zoom').onchange=()=>{LAY.zoom=$('zoom').value;saveLay();applyView();};
+$('zoom').onchange=()=>{LAY.zoom=$('zoom').value;infoTry=0;saveLay();applyView();};
 $('side').onchange=()=>{LAY.side=$('side').value;saveLay();syncLayUI();layoutSite();};
 $('webview').onchange=()=>{LAY.webview=$('webview').value;if(LAY.webview==='none'){LAY.notes=false;LAY.mbs=false;}saveLay();syncLayUI();layoutSite();setTimeout(()=>siteSelect(siteSel),200);};
 $('notesrec').onchange=()=>{LAY.notes=$('notesrec').checked;saveLay();syncLayUI();};
@@ -737,7 +832,7 @@ $('pick').onchange=async e=>{
     $('seek').max=String(dur);$('seek').disabled=false;showTime();$('prep').disabled=!S;
   }catch(err){$('pickmsg').innerHTML='<span class="warn">'+(err.message||err)+'</span>';}
 };
-$('fz').onchange=()=>{if(S){ev(`rec.fz=${+$('fz').value||1};recSave();recApply();`);setTimeout(applyView,300);}};
+$('fz').onchange=()=>{infoTry=0;if(S){ev(`rec.fz=${+$('fz').value||1};recSave();recApply();`);setTimeout(applyView,300);}};
 $('prep').onclick=async()=>{
   $('prep').disabled=true;$('prepmsg').textContent='最初の機種を読み込んで、3Dで計算しています…(シートの中に確認が出たら答えてください)';
   try{
@@ -754,7 +849,7 @@ $('prep').onclick=async()=>{
 (async()=>{
   try{
     $('site').src=root+'index.html#recommendations';
-    await Promise.all([loadSheet(),loadConfig()]);
+    await Promise.all([loadSheet(),loadConfig(),loadCompare().catch(e=>console.warn(e))]);
     cur.view=null;layoutSite();
     if(TL)$('prep').disabled=false;
     $('prepmsg').textContent='';
